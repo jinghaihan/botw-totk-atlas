@@ -1,0 +1,56 @@
+{
+  "source": "https://www.zeldaxtreme.com/tears-of-the-kingdom/map/",
+  "note": "Monster-category and generic boss vectors adapted from Notes-style markers. Underlying Zelda character artwork belongs to Nintendo; no separate open-source artwork license is claimed.",
+  "icons": [
+    {
+      "name": "hinox",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/hinox.png",
+      "sha256": "26c4e31e7622623e2cab789f7e463b4333a3119c80a46958d612898578d3108a"
+    },
+    {
+      "name": "talus",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/stoneTalus.png",
+      "sha256": "c0d07808f17f9946520b024aaf6c227d0ed026b34bc6a55d71ac522b06282da6"
+    },
+    {
+      "name": "molduga",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/molduga.png",
+      "sha256": "b783d1bf26eb15a965bbbe46b06816aa2a1910d8b935b9b96aeecdec509b6df0"
+    },
+    {
+      "name": "lynel",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/lynel.png",
+      "sha256": "78c6a016771007c0bc2721be05690e9c6f3d0dcbfd856a8ec92a4e47f5b8ad5a"
+    },
+    {
+      "name": "frox",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/frox.png",
+      "sha256": "3b2c0786f585b6d6ead2267e6fd8dbffb457f02d2e6556675e3800de896e1faf"
+    },
+    {
+      "name": "flux",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/blockGolem.png",
+      "sha256": "a194f64e1e979722ebf5172502a715f61de1f2025b94545497d7166e2e4f60b4"
+    },
+    {
+      "name": "gleeok",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/gleeok.png",
+      "sha256": "cecddeb06cdb0f3121ec5f2f3e023dd0d21cc175b010f9f54e0e2cf3bd98a004"
+    },
+    {
+      "name": "gloom",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/gloomSpawn.png",
+      "sha256": "b8cdcf9fd705ea147a8806bc525ac26f1ac29453724e9658d5fd0871cc26e7f9"
+    },
+    {
+      "name": "bubbul",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/mayoi.png",
+      "sha256": "39d8d1dd86f27e4360f349ad3dbb3aff869e6a985889f5bd4f1446afb33b24fd"
+    },
+    {
+      "name": "rematch",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/villageBoss.png",
+      "sha256": "bcb78e40f704fe09daee202dccd92631176299c884d3382988f0409e5622740d"
+    }
+  ]
+}
