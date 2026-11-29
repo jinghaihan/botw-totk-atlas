@@ -146,10 +146,13 @@ for (const game of ['botw', 'totk']) {
   }
   if (game === 'totk')
     rows.push(...JSON.parse(await readFile(new URL('./totk-supplements.json', import.meta.url), 'utf8')))
+  if (game === 'botw')
+    rows.push(...JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8')).points)
   if (new Set(rows.map(p => p.id)).size !== rows.length)
     throw new Error(`Duplicate IDs in ${game}`)
   await writeFile(`public/catalogs/${game}.json`, JSON.stringify(rows))
   manifest.push({ game, source: url, sha256: createHash('sha256').update(text).digest('hex'), points: rows.length, note: 'Normalized flag semantics and shrine/chest relationships. Catalog coverage differs from official map percentage.' })
   console.log(game, rows.length, 'points;', rows.filter(p => p.category === 'shrine').length, 'shrines')
 }
-await writeFile('public/catalogs/sources.json', JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest }, null, 2))
+const { source, sha256, points } = JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8'))
+await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }] }, null, 2)}\n`)

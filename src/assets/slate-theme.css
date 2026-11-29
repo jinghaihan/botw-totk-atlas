@@ -183,21 +183,21 @@ html[data-game='botw'] .category-symbol {
   color: #8e96a2;
 }
 .shrine-chest-summary {
-  background: #abc19b0a;
-  border-color: #a9b29529;
+  background: #d8bd7f0a;
+  border-color: #d8bd7f29;
 }
 .shrine-chest-summary strong {
-  color: #c1ccae;
+  color: var(--ink);
 }
 .shrine-chest-summary div span {
-  color: #8ea983;
+  color: var(--muted);
 }
 .shrine-chest-summary b {
-  color: #b9cfa2;
+  color: var(--gold);
 }
 .child-list button {
   border-color: var(--line);
-  color: #a8b99a;
+  color: var(--gold);
 }
 .button.primary {
   background: #cdb887;

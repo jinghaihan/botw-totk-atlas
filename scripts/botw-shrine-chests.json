@@ -1,0 +1,1851 @@
+{
+  "source": "https://radar.zeldamods.org/objs/CDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+  "sha256": "5ababac8a12a82ac1f6f59f97df7d283ffac74e06c0872bf4a05af6e54a61116",
+  "points": [
+    {
+      "id": "chest:Dungeon000:1015560256",
+      "category": "chest",
+      "name": "Ruby",
+      "key": "CDungeon_TBox_Dungeon_Stone_1015560256",
+      "interior": true,
+      "parentId": "shrine:Dungeon000",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon000:1061208573",
+      "category": "chest",
+      "name": "Opal",
+      "key": "CDungeon_TBox_Dungeon_Wood_1061208573",
+      "interior": true,
+      "parentId": "shrine:Dungeon000",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon000:3853713592",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Wood_3853713592",
+      "interior": true,
+      "parentId": "shrine:Dungeon000",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon000:79753044",
+      "category": "chest",
+      "name": "Cobble Crusher",
+      "key": "CDungeon_TBox_Dungeon_Stone_79753044",
+      "interior": true,
+      "parentId": "shrine:Dungeon000",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon001:3852730446",
+      "category": "chest",
+      "name": "Opal",
+      "key": "CDungeon_TBox_Dungeon_Iron_3852730446",
+      "interior": true,
+      "parentId": "shrine:Dungeon001",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon002:2489506180",
+      "category": "chest",
+      "name": "Knight's Bow",
+      "key": "CDungeon_TBox_Dungeon_Iron_2489506180",
+      "interior": true,
+      "parentId": "shrine:Dungeon002",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon003:2441275272",
+      "category": "chest",
+      "name": "Gold Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_2441275272",
+      "interior": true,
+      "parentId": "shrine:Dungeon003",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon003:3284159718",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Iron_3284159718",
+      "interior": true,
+      "parentId": "shrine:Dungeon003",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon003:638977289",
+      "category": "chest",
+      "name": "Sapphire",
+      "key": "CDungeon_TBox_Dungeon_Stone_638977289",
+      "interior": true,
+      "parentId": "shrine:Dungeon003",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon004:3918894197",
+      "category": "chest",
+      "name": "Knight's Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_3918894197",
+      "interior": true,
+      "parentId": "shrine:Dungeon004",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon005:4248817833",
+      "category": "chest",
+      "name": "Zora Spear",
+      "key": "CDungeon_TBox_Dungeon_Stone_4248817833",
+      "interior": true,
+      "parentId": "shrine:Dungeon005",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon006:1735097170",
+      "category": "chest",
+      "name": "Knight's Broadsword",
+      "key": "CDungeon_TBox_Dungeon_Iron_1735097170",
+      "interior": true,
+      "parentId": "shrine:Dungeon006",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon006:4049467582",
+      "category": "chest",
+      "name": "Opal",
+      "key": "CDungeon_TBox_Dungeon_Stone_4049467582",
+      "interior": true,
+      "parentId": "shrine:Dungeon006",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon007:2677842568",
+      "category": "chest",
+      "name": "Amber",
+      "key": "CDungeon_TBox_Dungeon_Stone_2677842568",
+      "interior": true,
+      "parentId": "shrine:Dungeon007",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon007:4073483487",
+      "category": "chest",
+      "name": "Soldier's Claymore",
+      "key": "CDungeon_TBox_Dungeon_Stone_4073483487",
+      "interior": true,
+      "parentId": "shrine:Dungeon007",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon008:159148495",
+      "category": "chest",
+      "name": "Swallow Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_159148495",
+      "interior": true,
+      "parentId": "shrine:Dungeon008",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon008:3513544036",
+      "category": "chest",
+      "name": "Diamond",
+      "key": "CDungeon_TBox_Dungeon_Stone_3513544036",
+      "interior": true,
+      "parentId": "shrine:Dungeon008",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon009:1182477274",
+      "category": "chest",
+      "name": "Traveler's Shield",
+      "key": "CDungeon_TBox_Dungeon_Stone_1182477274",
+      "interior": true,
+      "parentId": "shrine:Dungeon009",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon010:1396031621",
+      "category": "chest",
+      "name": "Gerudo Scimitar",
+      "key": "CDungeon_TBox_Dungeon_Iron_1396031621",
+      "interior": true,
+      "parentId": "shrine:Dungeon010",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon010:3287407663",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Stone_3287407663",
+      "interior": true,
+      "parentId": "shrine:Dungeon010",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon011:2144851240",
+      "category": "chest",
+      "name": "Thunderblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_2144851240",
+      "interior": true,
+      "parentId": "shrine:Dungeon011",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon012:2260374746",
+      "category": "chest",
+      "name": "Flameblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_2260374746",
+      "interior": true,
+      "parentId": "shrine:Dungeon012",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon012:2875625519",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Stone_2875625519",
+      "interior": true,
+      "parentId": "shrine:Dungeon012",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon013:130001776",
+      "category": "chest",
+      "name": "Great Frostblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_130001776",
+      "interior": true,
+      "parentId": "shrine:Dungeon013",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon014:2374996813",
+      "category": "chest",
+      "name": "Soldier's Spear",
+      "key": "CDungeon_TBox_Dungeon_Stone_2374996813",
+      "interior": true,
+      "parentId": "shrine:Dungeon014",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon014:3513966293",
+      "category": "chest",
+      "name": "Opal",
+      "key": "CDungeon_TBox_Dungeon_Stone_3513966293",
+      "interior": true,
+      "parentId": "shrine:Dungeon014",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon015:1319070279",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Stone_1319070279",
+      "interior": true,
+      "parentId": "shrine:Dungeon015",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon015:1345302867",
+      "category": "chest",
+      "name": "Shield of the Mind's Eye",
+      "key": "CDungeon_TBox_Dungeon_Stone_1345302867",
+      "interior": true,
+      "parentId": "shrine:Dungeon015",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon016:1708460808",
+      "category": "chest",
+      "name": "Opal",
+      "key": "CDungeon_TBox_Dungeon_Iron_1708460808",
+      "interior": true,
+      "parentId": "shrine:Dungeon016",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon016:2731610075",
+      "category": "chest",
+      "name": "Silver Bow",
+      "key": "CDungeon_TBox_Dungeon_Iron_2731610075",
+      "interior": true,
+      "parentId": "shrine:Dungeon016",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon017:4140941963",
+      "category": "chest",
+      "name": "Eightfold Longblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_4140941963",
+      "interior": true,
+      "parentId": "shrine:Dungeon017",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon018:1203458803",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Stone_1203458803",
+      "interior": true,
+      "parentId": "shrine:Dungeon018",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon018:4120858762",
+      "category": "chest",
+      "name": "Drillshaft",
+      "key": "CDungeon_TBox_Dungeon_Iron_4120858762",
+      "interior": true,
+      "parentId": "shrine:Dungeon018",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon019:1114850190",
+      "category": "chest",
+      "name": "Zora Sword",
+      "key": "CDungeon_TBox_Dungeon_Iron_1114850190",
+      "interior": true,
+      "parentId": "shrine:Dungeon019",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon019:1961782765",
+      "category": "chest",
+      "name": "Amber",
+      "key": "CDungeon_TBox_Dungeon_Iron_1961782765",
+      "interior": true,
+      "parentId": "shrine:Dungeon019",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon019:896824088",
+      "category": "chest",
+      "name": "Opal",
+      "key": "CDungeon_TBox_Dungeon_Iron_896824088",
+      "interior": true,
+      "parentId": "shrine:Dungeon019",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon020:2966651740",
+      "category": "chest",
+      "name": "Great Thunderblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_2966651740",
+      "interior": true,
+      "parentId": "shrine:Dungeon020",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon021:1608635741",
+      "category": "chest",
+      "name": "Opal",
+      "key": "CDungeon_TBox_Dungeon_Wood_1608635741",
+      "interior": true,
+      "parentId": "shrine:Dungeon021",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon021:651697158",
+      "category": "chest",
+      "name": "Rubber Armor",
+      "key": "CDungeon_TBox_Dungeon_Iron_651697158",
+      "interior": true,
+      "parentId": "shrine:Dungeon021",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon022:944710900",
+      "category": "chest",
+      "name": "Knight's Claymore",
+      "key": "CDungeon_TBox_Dungeon_Stone_944710900",
+      "interior": true,
+      "parentId": "shrine:Dungeon022",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon023:1274382149",
+      "category": "chest",
+      "name": "Giant Boomerang",
+      "key": "CDungeon_TBox_Dungeon_Stone_1274382149",
+      "interior": true,
+      "parentId": "shrine:Dungeon023",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon023:3463086557",
+      "category": "chest",
+      "name": "Opal",
+      "key": "CDungeon_TBox_Dungeon_Stone_3463086557",
+      "interior": true,
+      "parentId": "shrine:Dungeon023",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon024:114738522",
+      "category": "chest",
+      "name": "Thunderblade",
+      "key": "CDungeon_TBox_Dungeon_Iron_114738522",
+      "interior": true,
+      "parentId": "shrine:Dungeon024",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon025:2928701109",
+      "category": "chest",
+      "name": "Ruby",
+      "key": "CDungeon_TBox_Dungeon_Stone_2928701109",
+      "interior": true,
+      "parentId": "shrine:Dungeon025",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon025:3410031031",
+      "category": "chest",
+      "name": "Bomb Arrow x5",
+      "key": "CDungeon_TBox_Dungeon_Stone_3410031031",
+      "interior": true,
+      "parentId": "shrine:Dungeon025",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon026:1306359972",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Stone_1306359972",
+      "interior": true,
+      "parentId": "shrine:Dungeon026",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon026:1749408352",
+      "category": "chest",
+      "name": "Ruby",
+      "key": "CDungeon_TBox_Dungeon_Stone_1749408352",
+      "interior": true,
+      "parentId": "shrine:Dungeon026",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon026:2775322850",
+      "category": "chest",
+      "name": "Stone Smasher",
+      "key": "CDungeon_TBox_Dungeon_Stone_2775322850",
+      "interior": true,
+      "parentId": "shrine:Dungeon026",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon026:2783782463",
+      "category": "chest",
+      "name": "Ice Arrow x10",
+      "key": "CDungeon_TBox_Dungeon_Stone_2783782463",
+      "interior": true,
+      "parentId": "shrine:Dungeon026",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon027:2001786182",
+      "category": "chest",
+      "name": "Feathered Edge",
+      "key": "CDungeon_TBox_Dungeon_Iron_2001786182",
+      "interior": true,
+      "parentId": "shrine:Dungeon027",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon027:3566506040",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Stone_3566506040",
+      "interior": true,
+      "parentId": "shrine:Dungeon027",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon028:1249330112",
+      "category": "chest",
+      "name": "Ice Arrow x10",
+      "key": "CDungeon_TBox_Dungeon_Stone_1249330112",
+      "interior": true,
+      "parentId": "shrine:Dungeon028",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon028:223462799",
+      "category": "chest",
+      "name": "Silver Rupee",
+      "key": "CDungeon_TBox_Dungeon_Iron_223462799",
+      "interior": true,
+      "parentId": "shrine:Dungeon028",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon028:304910307",
+      "category": "chest",
+      "name": "Great Flameblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_304910307",
+      "interior": true,
+      "parentId": "shrine:Dungeon028",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon028:3281368662",
+      "category": "chest",
+      "name": "Giant Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_3281368662",
+      "interior": true,
+      "parentId": "shrine:Dungeon028",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon028:3826616279",
+      "category": "chest",
+      "name": "Forest Dweller's Sword",
+      "key": "CDungeon_TBox_Dungeon_Stone_3826616279",
+      "interior": true,
+      "parentId": "shrine:Dungeon028",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon028:4196993938",
+      "category": "chest",
+      "name": "Royal Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_4196993938",
+      "interior": true,
+      "parentId": "shrine:Dungeon028",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon029:2545300147",
+      "category": "chest",
+      "name": "Ice Arrow x5",
+      "key": "CDungeon_TBox_Dungeon_Wood_2545300147",
+      "interior": true,
+      "parentId": "shrine:Dungeon029",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon029:771359327",
+      "category": "chest",
+      "name": "Opal",
+      "key": "CDungeon_TBox_Dungeon_Iron_771359327",
+      "interior": true,
+      "parentId": "shrine:Dungeon029",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon030:2758576440",
+      "category": "chest",
+      "name": "Golden Claymore",
+      "key": "CDungeon_TBox_Dungeon_Stone_2758576440",
+      "interior": true,
+      "parentId": "shrine:Dungeon030",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon030:296010651",
+      "category": "chest",
+      "name": "Gerudo Spear",
+      "key": "CDungeon_TBox_Dungeon_Iron_296010651",
+      "interior": true,
+      "parentId": "shrine:Dungeon030",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon031:4073019342",
+      "category": "chest",
+      "name": "Knight's Broadsword",
+      "key": "CDungeon_TBox_Dungeon_Stone_4073019342",
+      "interior": true,
+      "parentId": "shrine:Dungeon031",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon031:418217937",
+      "category": "chest",
+      "name": "Ruby",
+      "key": "CDungeon_TBox_Dungeon_Iron_418217937",
+      "interior": true,
+      "parentId": "shrine:Dungeon031",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon032:1366576292",
+      "category": "chest",
+      "name": "Silver Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_1366576292",
+      "interior": true,
+      "parentId": "shrine:Dungeon032",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon032:2298702348",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_2298702348",
+      "interior": true,
+      "parentId": "shrine:Dungeon032",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon032:2917484848",
+      "category": "chest",
+      "name": "Radiant Shield",
+      "key": "CDungeon_TBox_Dungeon_Stone_2917484848",
+      "interior": true,
+      "parentId": "shrine:Dungeon032",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon032:4223476174",
+      "category": "chest",
+      "name": "Moonlight Scimitar",
+      "key": "CDungeon_TBox_Dungeon_Stone_4223476174",
+      "interior": true,
+      "parentId": "shrine:Dungeon032",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon033:1852894353",
+      "category": "chest",
+      "name": "Silver Longsword",
+      "key": "CDungeon_TBox_Dungeon_Stone_1852894353",
+      "interior": true,
+      "parentId": "shrine:Dungeon033",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon034:1223731997",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Stone_1223731997",
+      "interior": true,
+      "parentId": "shrine:Dungeon034",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon034:445242426",
+      "category": "chest",
+      "name": "Knight's Claymore",
+      "key": "CDungeon_TBox_Dungeon_Stone_445242426",
+      "interior": true,
+      "parentId": "shrine:Dungeon034",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon035:2699775799",
+      "category": "chest",
+      "name": "Feathered Spear",
+      "key": "CDungeon_TBox_Dungeon_Stone_2699775799",
+      "interior": true,
+      "parentId": "shrine:Dungeon035",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon035:4270154666",
+      "category": "chest",
+      "name": "Sapphire",
+      "key": "CDungeon_TBox_Dungeon_Stone_4270154666",
+      "interior": true,
+      "parentId": "shrine:Dungeon035",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon035:450234134",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_450234134",
+      "interior": true,
+      "parentId": "shrine:Dungeon035",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon036:962037740",
+      "category": "chest",
+      "name": "Silver Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_962037740",
+      "interior": true,
+      "parentId": "shrine:Dungeon036",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon037:3612472744",
+      "category": "chest",
+      "name": "Topaz",
+      "key": "CDungeon_TBox_Dungeon_Stone_3612472744",
+      "interior": true,
+      "parentId": "shrine:Dungeon037",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon037:3658282587",
+      "category": "chest",
+      "name": "Falcon Bow",
+      "key": "CDungeon_TBox_Dungeon_Iron_3658282587",
+      "interior": true,
+      "parentId": "shrine:Dungeon037",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon038:3375369818",
+      "category": "chest",
+      "name": "Traveler's Bow",
+      "key": "CDungeon_TBox_Dungeon_Iron_3375369818",
+      "interior": true,
+      "parentId": "shrine:Dungeon038",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon039:2175434126",
+      "category": "chest",
+      "name": "Phrenic Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_2175434126",
+      "interior": true,
+      "parentId": "shrine:Dungeon039",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon040:1402060224",
+      "category": "chest",
+      "name": "Knight's Broadsword",
+      "key": "CDungeon_TBox_Dungeon_Stone_1402060224",
+      "interior": true,
+      "parentId": "shrine:Dungeon040",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon040:2202095126",
+      "category": "chest",
+      "name": "Diamond",
+      "key": "CDungeon_TBox_Dungeon_Stone_2202095126",
+      "interior": true,
+      "parentId": "shrine:Dungeon040",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon040:2914122144",
+      "category": "chest",
+      "name": "Silver Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_2914122144",
+      "interior": true,
+      "parentId": "shrine:Dungeon040",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon040:3497573834",
+      "category": "chest",
+      "name": "Edge of Duality",
+      "key": "CDungeon_TBox_Dungeon_Stone_3497573834",
+      "interior": true,
+      "parentId": "shrine:Dungeon040",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon040:616546705",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_616546705",
+      "interior": true,
+      "parentId": "shrine:Dungeon040",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon041:235083489",
+      "category": "chest",
+      "name": "Traveler's Claymore",
+      "key": "CDungeon_TBox_Dungeon_Stone_235083489",
+      "interior": true,
+      "parentId": "shrine:Dungeon041",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon041:4192706961",
+      "category": "chest",
+      "name": "Amber",
+      "key": "CDungeon_TBox_Dungeon_Stone_4192706961",
+      "interior": true,
+      "parentId": "shrine:Dungeon041",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon042:2081482182",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_2081482182",
+      "interior": true,
+      "parentId": "shrine:Dungeon042",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon043:294526304",
+      "category": "chest",
+      "name": "Frostblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_294526304",
+      "interior": true,
+      "parentId": "shrine:Dungeon043",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon044:1221975918",
+      "category": "chest",
+      "name": "Serpentine Spear",
+      "key": "CDungeon_TBox_Dungeon_Stone_1221975918",
+      "interior": true,
+      "parentId": "shrine:Dungeon044",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon045:787648808",
+      "category": "chest",
+      "name": "Purple Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_787648808",
+      "interior": true,
+      "parentId": "shrine:Dungeon045",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon046:2733670140",
+      "category": "chest",
+      "name": "Great Frostblade",
+      "key": "CDungeon_TBox_Dungeon_Iron_2733670140",
+      "interior": true,
+      "parentId": "shrine:Dungeon046",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon047:1203109046",
+      "category": "chest",
+      "name": "Climber's Bandanna",
+      "key": "CDungeon_TBox_Dungeon_Stone_1203109046",
+      "interior": true,
+      "parentId": "shrine:Dungeon047",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon048:2075859436",
+      "category": "chest",
+      "name": "Silverscale Spear",
+      "key": "CDungeon_TBox_Dungeon_Stone_2075859436",
+      "interior": true,
+      "parentId": "shrine:Dungeon048",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon049:4012296241",
+      "category": "chest",
+      "name": "Knight's Broadsword",
+      "key": "CDungeon_TBox_Dungeon_Stone_4012296241",
+      "interior": true,
+      "parentId": "shrine:Dungeon049",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon049:4214849996",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Wood_4214849996",
+      "interior": true,
+      "parentId": "shrine:Dungeon049",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon050:3173256521",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_3173256521",
+      "interior": true,
+      "parentId": "shrine:Dungeon050",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon050:923248764",
+      "category": "chest",
+      "name": "Traveler's Sword",
+      "key": "CDungeon_TBox_Dungeon_Iron_050_923248764",
+      "interior": true,
+      "parentId": "shrine:Dungeon050",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon051:1297119120",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Iron_1297119120",
+      "interior": true,
+      "parentId": "shrine:Dungeon051",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon051:2905879506",
+      "category": "chest",
+      "name": "Diamond",
+      "key": "CDungeon_TBox_Dungeon_Iron_2905879506",
+      "interior": true,
+      "parentId": "shrine:Dungeon051",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon051:4272783493",
+      "category": "chest",
+      "name": "Bomb Arrow x10",
+      "key": "CDungeon_TBox_Dungeon_Stone_4272783493",
+      "interior": true,
+      "parentId": "shrine:Dungeon051",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon052:2975470194",
+      "category": "chest",
+      "name": "Diamond",
+      "key": "CDungeon_TBox_Dungeon_Stone_2975470194",
+      "interior": true,
+      "parentId": "shrine:Dungeon052",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon053:287351360",
+      "category": "chest",
+      "name": "Knight's Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_287351360",
+      "interior": true,
+      "parentId": "shrine:Dungeon053",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon053:699967431",
+      "category": "chest",
+      "name": "Purple Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_699967431",
+      "interior": true,
+      "parentId": "shrine:Dungeon053",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon054:2042129072",
+      "category": "chest",
+      "name": "Traveler's Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_2042129072",
+      "interior": true,
+      "parentId": "shrine:Dungeon054",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon054:3705447709",
+      "category": "chest",
+      "name": "Gold Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_3705447709",
+      "interior": true,
+      "parentId": "shrine:Dungeon054",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon054:393155234",
+      "category": "chest",
+      "name": "Opal",
+      "key": "CDungeon_TBox_Dungeon_Iron_393155234",
+      "interior": true,
+      "parentId": "shrine:Dungeon054",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon055:2319591679",
+      "category": "chest",
+      "name": "Great Thunderblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_2319591679",
+      "interior": true,
+      "parentId": "shrine:Dungeon055",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon055:3047743907",
+      "category": "chest",
+      "name": "Falcon Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_3047743907",
+      "interior": true,
+      "parentId": "shrine:Dungeon055",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon056:1168499415",
+      "category": "chest",
+      "name": "Giant Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_1168499415",
+      "interior": true,
+      "parentId": "shrine:Dungeon056",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon056:2340212918",
+      "category": "chest",
+      "name": "Iron Sledgehammer",
+      "key": "CDungeon_TBox_Dungeon_Stone_2340212918",
+      "interior": true,
+      "parentId": "shrine:Dungeon056",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon056:309690636",
+      "category": "chest",
+      "name": "Iron Sledgehammer",
+      "key": "CDungeon_TBox_Dungeon_Stone_309690636",
+      "interior": true,
+      "parentId": "shrine:Dungeon056",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon057:322360761",
+      "category": "chest",
+      "name": "Amber",
+      "key": "CDungeon_TBox_Dungeon_Stone_322360761",
+      "interior": true,
+      "parentId": "shrine:Dungeon057",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon058:359699135",
+      "category": "chest",
+      "name": "Gold Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_359699135",
+      "interior": true,
+      "parentId": "shrine:Dungeon058",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon058:3819328534",
+      "category": "chest",
+      "name": "Forest Dweller's Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_3819328534",
+      "interior": true,
+      "parentId": "shrine:Dungeon058",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon058:718693766",
+      "category": "chest",
+      "name": "Forest Dweller's Spear",
+      "key": "CDungeon_TBox_Dungeon_Stone_718693766",
+      "interior": true,
+      "parentId": "shrine:Dungeon058",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon059:2150412173",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Stone_2150412173",
+      "interior": true,
+      "parentId": "shrine:Dungeon059",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon059:2402635144",
+      "category": "chest",
+      "name": "Korok Leaf",
+      "key": "CDungeon_TBox_Dungeon_Stone_2402635144",
+      "interior": true,
+      "parentId": "shrine:Dungeon059",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon059:3055684308",
+      "category": "chest",
+      "name": "Giant Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_3055684308",
+      "interior": true,
+      "parentId": "shrine:Dungeon059",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon059:3147218512",
+      "category": "chest",
+      "name": "Forest Dweller's Sword",
+      "key": "CDungeon_TBox_Dungeon_Stone_3147218512",
+      "interior": true,
+      "parentId": "shrine:Dungeon059",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon059:3495362814",
+      "category": "chest",
+      "name": "Thunderspear",
+      "key": "CDungeon_TBox_Dungeon_Stone_3495362814",
+      "interior": true,
+      "parentId": "shrine:Dungeon059",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon059:889586639",
+      "category": "chest",
+      "name": "Gold Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_889586639",
+      "interior": true,
+      "parentId": "shrine:Dungeon059",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon060:32387787",
+      "category": "chest",
+      "name": "Thunderblade",
+      "key": "CDungeon_TBox_Dungeon_Iron_32387787",
+      "interior": true,
+      "parentId": "shrine:Dungeon060",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon061:3299660229",
+      "category": "chest",
+      "name": "Ice Arrow x5",
+      "key": "CDungeon_TBox_Dungeon_Wood_3299660229",
+      "interior": true,
+      "parentId": "shrine:Dungeon061",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon061:3647020470",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Wood_3647020470",
+      "interior": true,
+      "parentId": "shrine:Dungeon061",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon062:2591211974",
+      "category": "chest",
+      "name": "Royal Broadsword",
+      "key": "CDungeon_TBox_Dungeon_Stone_2591211974",
+      "interior": true,
+      "parentId": "shrine:Dungeon062",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon062:654507101",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Stone_654507101",
+      "interior": true,
+      "parentId": "shrine:Dungeon062",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon063:987962398",
+      "category": "chest",
+      "name": "Moonlight Scimitar",
+      "key": "CDungeon_TBox_Dungeon_Stone_987962398",
+      "interior": true,
+      "parentId": "shrine:Dungeon063",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon064:3884443295",
+      "category": "chest",
+      "name": "Silver Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_3884443295",
+      "interior": true,
+      "parentId": "shrine:Dungeon064",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon065:1490683918",
+      "category": "chest",
+      "name": "Traveler's Spear",
+      "key": "CDungeon_TBox_Dungeon_Stone_1490683918",
+      "interior": true,
+      "parentId": "shrine:Dungeon065",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon066:215071769",
+      "category": "chest",
+      "name": "Diamond",
+      "key": "CDungeon_TBox_Dungeon_Stone_215071769",
+      "interior": true,
+      "parentId": "shrine:Dungeon066",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon067:2541023350",
+      "category": "chest",
+      "name": "Knight's Claymore",
+      "key": "CDungeon_TBox_Dungeon_Stone_2541023350",
+      "interior": true,
+      "parentId": "shrine:Dungeon067",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon067:3617692800",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Wood_3617692800",
+      "interior": true,
+      "parentId": "shrine:Dungeon067",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon068:319620032",
+      "category": "chest",
+      "name": "Eightfold Blade",
+      "key": "CDungeon_TBox_Dungeon_Stone_319620032",
+      "interior": true,
+      "parentId": "shrine:Dungeon068",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon069:1505890884",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_1505890884",
+      "interior": true,
+      "parentId": "shrine:Dungeon069",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon069:582159315",
+      "category": "chest",
+      "name": "Topaz",
+      "key": "CDungeon_TBox_Dungeon_Stone_582159315",
+      "interior": true,
+      "parentId": "shrine:Dungeon069",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon070:3032109463",
+      "category": "chest",
+      "name": "Knight's Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_3032109463",
+      "interior": true,
+      "parentId": "shrine:Dungeon070",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon071:3450862395",
+      "category": "chest",
+      "name": "Boomerang",
+      "key": "CDungeon_TBox_Dungeon_Stone_3450862395",
+      "interior": true,
+      "parentId": "shrine:Dungeon071",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon072:992999892",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_992999892",
+      "interior": true,
+      "parentId": "shrine:Dungeon072",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon073:628803076",
+      "category": "chest",
+      "name": "Royal Halberd",
+      "key": "CDungeon_TBox_Dungeon_Stone_628803076",
+      "interior": true,
+      "parentId": "shrine:Dungeon073",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon074:821435950",
+      "category": "chest",
+      "name": "Knight's Shield",
+      "key": "CDungeon_TBox_Dungeon_Stone_821435950",
+      "interior": true,
+      "parentId": "shrine:Dungeon074",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon075:1908915428",
+      "category": "chest",
+      "name": "Giant Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_1908915428",
+      "interior": true,
+      "parentId": "shrine:Dungeon075",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon076:1835622564",
+      "category": "chest",
+      "name": "Frostblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_1835622564",
+      "interior": true,
+      "parentId": "shrine:Dungeon076",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon077:3073200707",
+      "category": "chest",
+      "name": "Sapphire",
+      "key": "CDungeon_TBox_Dungeon_Stone_3073200707",
+      "interior": true,
+      "parentId": "shrine:Dungeon077",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon078:246330360",
+      "category": "chest",
+      "name": "Frostblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_246330360",
+      "interior": true,
+      "parentId": "shrine:Dungeon078",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon079:2855684808",
+      "category": "chest",
+      "name": "Frostspear",
+      "key": "CDungeon_TBox_Dungeon_Stone_2855684808",
+      "interior": true,
+      "parentId": "shrine:Dungeon079",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon080:396797432",
+      "category": "chest",
+      "name": "Royal Broadsword",
+      "key": "CDungeon_TBox_Dungeon_Stone_396797432",
+      "interior": true,
+      "parentId": "shrine:Dungeon080",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon081:3517324741",
+      "category": "chest",
+      "name": "Knight's Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_3517324741",
+      "interior": true,
+      "parentId": "shrine:Dungeon081",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon082:2231710576",
+      "category": "chest",
+      "name": "Climbing Gear",
+      "key": "CDungeon_TBox_Dungeon_Stone_2231710576",
+      "interior": true,
+      "parentId": "shrine:Dungeon082",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon083:3776874027",
+      "category": "chest",
+      "name": "Knight's Halberd",
+      "key": "CDungeon_TBox_Dungeon_Stone_3776874027",
+      "interior": true,
+      "parentId": "shrine:Dungeon083",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon084:1101189494",
+      "category": "chest",
+      "name": "Flamespear",
+      "key": "CDungeon_TBox_Dungeon_Stone_1101189494",
+      "interior": true,
+      "parentId": "shrine:Dungeon084",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon085:4153981767",
+      "category": "chest",
+      "name": "Silver Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_4153981767",
+      "interior": true,
+      "parentId": "shrine:Dungeon085",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon086:289382806",
+      "category": "chest",
+      "name": "Royal Claymore",
+      "key": "CDungeon_TBox_Dungeon_Stone_289382806",
+      "interior": true,
+      "parentId": "shrine:Dungeon086",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon087:56897618",
+      "category": "chest",
+      "name": "Diamond",
+      "key": "CDungeon_TBox_Dungeon_Stone_56897618",
+      "interior": true,
+      "parentId": "shrine:Dungeon087",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon088:262007905",
+      "category": "chest",
+      "name": "Sapphire",
+      "key": "CDungeon_TBox_Dungeon_Stone_262007905",
+      "interior": true,
+      "parentId": "shrine:Dungeon088",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon089:1249779666",
+      "category": "chest",
+      "name": "Flameblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_1249779666",
+      "interior": true,
+      "parentId": "shrine:Dungeon089",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon090:3298610380",
+      "category": "chest",
+      "name": "Moonlight Scimitar",
+      "key": "CDungeon_TBox_Dungeon_Iron_3298610380",
+      "interior": true,
+      "parentId": "shrine:Dungeon090",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon091:1597604003",
+      "category": "chest",
+      "name": "Great Frostblade",
+      "key": "CDungeon_TBox_Dungeon_Iron_1597604003",
+      "interior": true,
+      "parentId": "shrine:Dungeon091",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon092:682054227",
+      "category": "chest",
+      "name": "Silver Rupee",
+      "key": "CDungeon_TBox_Dungeon_Iron_682054227",
+      "interior": true,
+      "parentId": "shrine:Dungeon092",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon093:3003260476",
+      "category": "chest",
+      "name": "Radiant Shield",
+      "key": "CDungeon_TBox_Dungeon_Iron_3003260476",
+      "interior": true,
+      "parentId": "shrine:Dungeon093",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon094:3348821939",
+      "category": "chest",
+      "name": "Golden Bow",
+      "key": "CDungeon_TBox_Dungeon_Iron_3348821939",
+      "interior": true,
+      "parentId": "shrine:Dungeon094",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon095:1547680732",
+      "category": "chest",
+      "name": "Giant Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Iron_1547680732",
+      "interior": true,
+      "parentId": "shrine:Dungeon095",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon096:731998508",
+      "category": "chest",
+      "name": "Rubber Tights",
+      "key": "CDungeon_TBox_Dungeon_Iron_731998508",
+      "interior": true,
+      "parentId": "shrine:Dungeon096",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon097:2953061699",
+      "category": "chest",
+      "name": "Gold Rupee",
+      "key": "CDungeon_TBox_Dungeon_Iron_2953061699",
+      "interior": true,
+      "parentId": "shrine:Dungeon097",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon098:3264264754",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Iron_3264264754",
+      "interior": true,
+      "parentId": "shrine:Dungeon098",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon099:1648376382",
+      "category": "chest",
+      "name": "Eightfold Blade",
+      "key": "CDungeon_TBox_Dungeon_Stone_1648376382",
+      "interior": true,
+      "parentId": "shrine:Dungeon099",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon099:2577142135",
+      "category": "chest",
+      "name": "Shield of the Mind's Eye",
+      "key": "CDungeon_TBox_Dungeon_Stone_2577142135",
+      "interior": true,
+      "parentId": "shrine:Dungeon099",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon099:3163225088",
+      "category": "chest",
+      "name": "Opal",
+      "key": "CDungeon_TBox_Dungeon_Stone_3163225088",
+      "interior": true,
+      "parentId": "shrine:Dungeon099",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon100:2835421124",
+      "category": "chest",
+      "name": "Diamond",
+      "key": "CDungeon_TBox_Dungeon_Stone_2835421124",
+      "interior": true,
+      "parentId": "shrine:Dungeon100",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon101:849632171",
+      "category": "chest",
+      "name": "Silver Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_849632171",
+      "interior": true,
+      "parentId": "shrine:Dungeon101",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon102:1161464155",
+      "category": "chest",
+      "name": "Flameblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_1161464155",
+      "interior": true,
+      "parentId": "shrine:Dungeon102",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon103:3735012660",
+      "category": "chest",
+      "name": "Barbarian Armor",
+      "key": "CDungeon_TBox_Dungeon_Stone_3735012660",
+      "interior": true,
+      "parentId": "shrine:Dungeon103",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon104:2852596923",
+      "category": "chest",
+      "name": "Gold Rupee",
+      "key": "CDungeon_TBox_Dungeon_Stone_2852596923",
+      "interior": true,
+      "parentId": "shrine:Dungeon104",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon105:832725204",
+      "category": "chest",
+      "name": "Barbarian Helm",
+      "key": "CDungeon_TBox_Dungeon_Stone_832725204",
+      "interior": true,
+      "parentId": "shrine:Dungeon105",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon106:1178382884",
+      "category": "chest",
+      "name": "Giant Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_1178382884",
+      "interior": true,
+      "parentId": "shrine:Dungeon106",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon107:3717856843",
+      "category": "chest",
+      "name": "Diamond",
+      "key": "CDungeon_TBox_Dungeon_Stone_3717856843",
+      "interior": true,
+      "parentId": "shrine:Dungeon107",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon108:2936889658",
+      "category": "chest",
+      "name": "Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_2936889658",
+      "interior": true,
+      "parentId": "shrine:Dungeon108",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon109:883436885",
+      "category": "chest",
+      "name": "Giant Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_883436885",
+      "interior": true,
+      "parentId": "shrine:Dungeon109",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon110:1956105793",
+      "category": "chest",
+      "name": "Flamespear",
+      "key": "CDungeon_TBox_Dungeon_Stone_1956105793",
+      "interior": true,
+      "parentId": "shrine:Dungeon110",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon111:4013064750",
+      "category": "chest",
+      "name": "Great Thunderblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_4013064750",
+      "interior": true,
+      "parentId": "shrine:Dungeon111",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon112:2561429726",
+      "category": "chest",
+      "name": "Edge of Duality",
+      "key": "CDungeon_TBox_Dungeon_Stone_2561429726",
+      "interior": true,
+      "parentId": "shrine:Dungeon112",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon113:50928817",
+      "category": "chest",
+      "name": "Thunderspear",
+      "key": "CDungeon_TBox_Dungeon_Stone_50928817",
+      "interior": true,
+      "parentId": "shrine:Dungeon113",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon114:2006054206",
+      "category": "chest",
+      "name": "Great Flameblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_2006054206",
+      "interior": true,
+      "parentId": "shrine:Dungeon114",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon115:3962878289",
+      "category": "chest",
+      "name": "Great Flameblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_3962878289",
+      "interior": true,
+      "parentId": "shrine:Dungeon115",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon116:2611637153",
+      "category": "chest",
+      "name": "Barbarian Leg Wraps",
+      "key": "CDungeon_TBox_Dungeon_Stone_2611637153",
+      "interior": true,
+      "parentId": "shrine:Dungeon116",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon117:993230",
+      "category": "chest",
+      "name": "Frostspear",
+      "key": "CDungeon_TBox_Dungeon_Stone_993230",
+      "interior": true,
+      "parentId": "shrine:Dungeon117",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon118:1922807999",
+      "category": "chest",
+      "name": "Royal Claymore",
+      "key": "CDungeon_TBox_Dungeon_Stone_1922807999",
+      "interior": true,
+      "parentId": "shrine:Dungeon118",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon119:3913217232",
+      "category": "chest",
+      "name": "Climbing Boots",
+      "key": "CDungeon_TBox_Dungeon_Stone_3913217232",
+      "interior": true,
+      "parentId": "shrine:Dungeon119",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon120:1562844085",
+      "category": "chest",
+      "name": "Bomb Arrow x5",
+      "key": "CDungeon_TBox_Dungeon_Iron_1562844085",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon120",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon120:777293012",
+      "category": "chest",
+      "name": "Phrenic Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_777293012",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon120",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon121:1235062787",
+      "category": "chest",
+      "name": "Thunderspear",
+      "key": "CDungeon_TBox_Dungeon_Stone_1235062787",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon121",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon122:4075460597",
+      "category": "chest",
+      "name": "Gold Rupee",
+      "key": "CDungeon_TBox_Dungeon_Iron_4075460597",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon122",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon123:2785472328",
+      "category": "chest",
+      "name": "Forest Dweller's Shield",
+      "key": "CDungeon_TBox_Dungeon_Stone_2785472328",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon123",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon124:1836215605",
+      "category": "chest",
+      "name": "Giant Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_1836215605",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon124",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon125:3263521738",
+      "category": "chest",
+      "name": "Frostblade",
+      "key": "CDungeon_TBox_Dungeon_Stone_3263521738",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon125",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon126:1344934344",
+      "category": "chest",
+      "name": "Royal Shield",
+      "key": "CDungeon_TBox_Dungeon_Iron_1344934344",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon126",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon127:1095169988",
+      "category": "chest",
+      "name": "Shield of the Mind's Eye",
+      "key": "CDungeon_TBox_Dungeon_Stone_1095169988",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon127",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon128:1082925680",
+      "category": "chest",
+      "name": "Falcon Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_1082925680",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon128",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon129:3187836279",
+      "category": "chest",
+      "name": "Bomb Arrow x10",
+      "key": "CDungeon_TBox_Dungeon_Stone_3187836279",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon129",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon130:2937439544",
+      "category": "chest",
+      "name": "Diamond",
+      "key": "CDungeon_TBox_Dungeon_Iron_2937439544",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon130",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon131:4057292846",
+      "category": "chest",
+      "name": "Stone Smasher",
+      "key": "CDungeon_TBox_Dungeon_Stone_4057292846",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon131",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon132:1630334883",
+      "category": "chest",
+      "name": "Great Flameblade",
+      "key": "CDungeon_TBox_Dungeon_Iron_1630334883",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon132",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon133:1178751663",
+      "category": "chest",
+      "name": "Radiant Shield",
+      "key": "CDungeon_TBox_Dungeon_Stone_1178751663",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon133",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon134:2056438385",
+      "category": "chest",
+      "name": "Royal Bow",
+      "key": "CDungeon_TBox_Dungeon_Stone_2056438385",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon134",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon135:2691561845",
+      "category": "chest",
+      "name": "Small Key",
+      "key": "CDungeon_TBox_Dungeon_Stone_2691561845",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon135",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon135:3155326400",
+      "category": "chest",
+      "name": "Bomb Arrow x10",
+      "key": "CDungeon_TBox_Dungeon_Stone_3155326400",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon135",
+      "rule": "boolean"
+    },
+    {
+      "id": "chest:Dungeon135:3694474462",
+      "category": "chest",
+      "name": "Giant Ancient Core",
+      "key": "CDungeon_TBox_Dungeon_Stone_3694474462",
+      "interior": true,
+      "parentId": "dlc-shrine:Dungeon135",
+      "rule": "boolean"
+    }
+  ]
+}

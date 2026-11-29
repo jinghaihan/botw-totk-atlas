@@ -97,7 +97,9 @@
     "totk-master-mode": "TOTK에는 마스터 모드가 없습니다.",
     "totk-missing-data-boundary": "TOTK 저장 데이터의 데이터 범위를 찾을 수 없습니다.",
     "totk-missing-field": "저장 데이터에 {name} 항목이 없습니다.",
-    "hero-path-invalid": "발자국 데이터가 올바르지 않습니다. 전체 저장 폴더를 다시 선택해 주세요."
+    "hero-path-invalid": "발자국 데이터가 올바르지 않습니다. 전체 저장 폴더를 다시 선택해 주세요.",
+    "profile-mode-locked": "세이브 파일을 가져온 기록의 게임 모드는 변경할 수 없습니다.",
+    "import-mode-mismatch": "세이브 파일과 대상 기록의 게임 모드가 다릅니다."
   },
   "explore": {
     "checklist": "목록",
@@ -122,7 +124,8 @@
     "master-mode": "마스터 모드",
     "normal-mode": "일반 모드",
     "select": "게임 선택",
-    "totk": "티어스 오브 더 킹덤"
+    "totk": "티어스 오브 더 킹덤",
+    "mode": "게임 모드"
   },
   "import": {
     "close": "가져오기 창 닫기",
@@ -138,7 +141,12 @@
     "select-other-save": "다른 저장 데이터 선택",
     "single-file": "파일 가져오기",
     "target": "가져오기 대상",
-    "update-profile": "업데이트: {name}"
+    "update-profile": "업데이트: {name}",
+    "newly-complete": "새로 완료 {count}개",
+    "newly-incomplete": "미완료로 변경 {count}개",
+    "replace-manual": "수동 표시 덮어쓰기 {count}개",
+    "keep-manual": "수동 표시 유지 {count}개",
+    "update-progress": "진행 상황 업데이트"
   },
   "map": {
     "accessible-name": "하이랄 지도. 옆 목록에서도 장소를 선택할 수 있습니다",
@@ -197,7 +205,9 @@
     "shrines-cleared": "사당 클리어",
     "shrines-with-all-chests": "보물상자를 모두 연 사당",
     "tab": "수집",
-    "trial-of-the-sword": "검의 시련"
+    "trial-of-the-sword": "검의 시련",
+    "imported-game-progress": "가져올 당시의 게임 진행 상황",
+    "back-to-overview": "수집 현황으로 돌아가기"
   },
   "status": {
     "chests-all-opened": "모두 획득",

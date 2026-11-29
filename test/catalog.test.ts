@@ -44,6 +44,16 @@ describe('bundled catalogs', () => {
     expect(chests).toHaveLength(166)
     expect(chests.every(p => String(p.key).startsWith('IsTreasureBoxOpen.'))).toBe(true)
   })
+  it('links all 205 BOTW shrine chests to the 136 shrines and their opening flags', () => {
+    const catalog = read('botw')
+    const shrineIds = new Set(catalog.filter(point => point.category === 'shrine').map(point => point.id))
+    const chests = catalog.filter(point => point.category === 'chest' && point.interior)
+    expect(chests).toHaveLength(205)
+    expect(new Set(chests.map(point => point.parentId)).size).toBe(136)
+    expect(chests.every(point => shrineIds.has(point.parentId!) && String(point.key).startsWith('CDungeon_TBox_'))).toBe(true)
+    expect(chests.find(point => point.key === 'CDungeon_TBox_Dungeon_Stone_79753044')?.name).toBe('Cobble Crusher')
+    expect(chests.some(point => point.name === 'Small Key')).toBe(true)
+  })
   it('leaves unused location fields manual instead of declaring them missing', () => {
     expect(read('totk').find(p => p.key === 'IsVisitLocation.Circuit_Ichikara')?.rule).toBe('manual')
   })

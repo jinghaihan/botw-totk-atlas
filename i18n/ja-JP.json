@@ -97,7 +97,9 @@
     "totk-master-mode": "TOTK にはマスターモードがありません。",
     "totk-missing-data-boundary": "TOTK セーブデータの範囲を特定できません。",
     "totk-missing-field": "セーブデータに {name} がありません。",
-    "hero-path-invalid": "足跡データが無効です。セーブデータのフォルダーを選び直してください。"
+    "hero-path-invalid": "足跡データが無効です。セーブデータのフォルダーを選び直してください。",
+    "profile-mode-locked": "セーブデータを読み込んだ記録のゲームモードは変更できません。",
+    "import-mode-mismatch": "セーブデータと記録のゲームモードが一致しません。"
   },
   "explore": {
     "checklist": "リスト",
@@ -122,7 +124,8 @@
     "master-mode": "マスターモード",
     "normal-mode": "通常モード",
     "select": "ゲームを選択",
-    "totk": "ティアーズ オブ ザ キングダム"
+    "totk": "ティアーズ オブ ザ キングダム",
+    "mode": "ゲームモード"
   },
   "import": {
     "close": "インポート画面を閉じる",
@@ -138,7 +141,12 @@
     "select-other-save": "別のセーブを選択",
     "single-file": "ファイルを読み込む",
     "target": "インポート先",
-    "update-profile": "更新：{name}"
+    "update-profile": "更新：{name}",
+    "newly-complete": "新たに完了 {count} 件",
+    "newly-incomplete": "未完了に変更 {count} 件",
+    "replace-manual": "手動マークを上書き {count} 件",
+    "keep-manual": "手動マークを保持 {count} 件",
+    "update-progress": "進行状況を更新"
   },
   "map": {
     "accessible-name": "ハイラルの地図。隣のリストからも場所を選べます",
@@ -197,7 +205,9 @@
     "shrines-cleared": "祠のクリア",
     "shrines-with-all-chests": "宝箱をすべて開けた祠",
     "tab": "収集",
-    "trial-of-the-sword": "剣の試練"
+    "trial-of-the-sword": "剣の試練",
+    "imported-game-progress": "読み込み時のゲーム進行状況",
+    "back-to-overview": "収集状況に戻る"
   },
   "status": {
     "chests-all-opened": "回収済み",

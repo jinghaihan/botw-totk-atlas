@@ -4,17 +4,18 @@ import type { FolderSaveGroup } from '@/games/import-folder'
 import type { SaveProfile } from '@/storage/profiles'
 import { CheckboxIndicator, CheckboxRoot, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 import { AppError } from '@/domain/errors'
+import { planProgressImport } from '@/domain/import-progress'
 import { loadCatalog } from '@/games/catalog'
 import { readBotwHeroPath, readTotkHeroPath } from '@/games/hero-path'
 import { inspectSaveFolder } from '@/games/import-folder'
 import { readSave } from '@/games/read-save'
 import { currentLocale, tr as t } from '@/modules/i18n'
 import { backupSchema, restoreBackup } from '@/storage/backup'
-import { db, saveProfile } from '@/storage/profiles'
+import { db, listAnnotations, saveProfile } from '@/storage/profiles'
 import AtlasSelect from './atlas-select.vue'
 
 type ImportSource = 'file' | 'folder'
-const props = defineProps<{ profiles: SaveProfile[] }>()
+const props = defineProps<{ profiles: SaveProfile[], activeId: string }>()
 const emit = defineEmits<{ selected: [], imported: [profileId: string] }>()
 const open = defineModel<boolean>('open', { required: true })
 const fileInput = ref<HTMLInputElement>()
@@ -26,6 +27,10 @@ const singleSave = shallowRef<GameSnapshot>()
 const groups = shallowRef<FolderSaveGroup[]>([])
 const selected = ref<Record<string, string>>({})
 const targets = ref<Record<string, string>>({})
+const modes = ref<Record<string, string>>({})
+const previews = shallowRef<Record<string, ReturnType<typeof planProgressImport>>>({})
+const previewing = ref(false)
+let parsedFiles = new WeakMap<File, Promise<GameSnapshot>>()
 const enabled = ref<Record<string, boolean>>({})
 const error = shallowRef<AppError>()
 const busy = ref(false)
@@ -50,8 +55,39 @@ defineExpose({ chooseFile })
 async function parseSave(file: File, path: string) {
   if (file.size > 8_000_000)
     throw new AppError('error.save-too-large')
-  return readSave(await file.arrayBuffer(), path)
+  if (!parsedFiles.has(file))
+    parsedFiles.set(file, file.arrayBuffer().then(buffer => readSave(buffer, path)))
+  return parsedFiles.get(file)!
 }
+watch(() => [groups.value, { ...selected.value }, { ...targets.value }, { ...enabled.value }, { ...modes.value }], async (_, __, cleanup) => {
+  let cancelled = false
+  cleanup(() => {
+    cancelled = true
+  })
+  previewing.value = true
+  previews.value = {}
+  try {
+    const entries = await Promise.all(groups.value.filter(group => enabled.value[group.id] && targets.value[group.id] !== 'new').map(async (group) => {
+      const target = props.profiles.find(profile => profile.id === targets.value[group.id])
+      const candidate = group.candidates.find(item => item.path === selected.value[group.id])
+      if (!target || !candidate)
+        throw new AppError('error.import-target-missing')
+      const mode = group.mode === 'unknown' ? target.mode : group.mode
+      const [snapshot, catalog, annotations] = await Promise.all([parseSave(candidate.file, candidate.path), loadCatalog(group.game, mode), listAnnotations(target.id)])
+      return [group.id, planProgressImport(snapshot, catalog, annotations, target.snapshot)] as const
+    }))
+    if (!cancelled)
+      previews.value = Object.fromEntries(entries)
+  }
+  catch (e) {
+    if (!cancelled)
+      error.value = AppError.from(e, 'error.save-read')
+  }
+  finally {
+    if (!cancelled)
+      previewing.value = false
+  }
+})
 async function previewBackup(file: File) {
   if (file.size > 30_000_000)
     throw new AppError('error.backup-too-large')
@@ -76,6 +112,7 @@ async function choose(event: Event) {
   groups.value = []
   backup.value = undefined
   singleSave.value = undefined
+  parsedFiles = new WeakMap()
   try {
     let found: FolderSaveGroup[] = []
     if (fromFolder) {
@@ -99,7 +136,8 @@ async function choose(event: Event) {
     groups.value = found
     selected.value = Object.fromEntries(found.map(group => [group.id, group.candidates[0]!.path]))
     enabled.value = Object.fromEntries(found.map(group => [group.id, true]))
-    targets.value = Object.fromEntries(found.map(group => [group.id, 'new']))
+    targets.value = Object.fromEntries(found.map(group => [group.id, options(group).some(option => option.value === props.activeId) ? props.activeId : 'new']))
+    modes.value = Object.fromEntries(found.map(group => [group.id, 'normal']))
   }
   catch (e) {
     error.value = AppError.from(e, 'error.save-read')
@@ -110,7 +148,7 @@ async function choose(event: Event) {
   }
 }
 async function save() {
-  if (busy.value || (!backup.value && count.value === 0))
+  if (busy.value || previewing.value || (!backup.value && count.value === 0))
     return
   busy.value = true
   error.value = undefined
@@ -129,19 +167,20 @@ async function save() {
         const selectedTarget = targets.value[group.id] ?? 'new'
         if (selectedTarget !== 'new') {
           const target = props.profiles.find(profile => profile.id === selectedTarget)
-          const catalog = await loadCatalog(snapshot.game)
-          return { group, snapshot, heroPath, catalog, targetId: selectedTarget, name: target?.name }
+          if (!target)
+            throw new AppError('error.import-target-missing')
+          const mode = group.mode === 'unknown' ? target.mode : group.mode
+          const catalog = await loadCatalog(snapshot.game, mode)
+          return { group, mode, snapshot, heroPath, catalog, targetId: selectedTarget, name: target.name }
         }
-        const matches = props.profiles.filter(profile => profile.game === snapshot.game && profile.snapshot?.fingerprint === snapshot.fingerprint
-          && (profile.mode === group.mode || profile.mode === 'unknown' || group.mode === 'unknown'))
-        const target = matches.length === 1 ? matches[0] : undefined
-        return { group, snapshot, heroPath, targetId: target?.id, name: target?.name }
+        const mode = group.mode === 'unknown' ? modes.value[group.id] === 'master' ? 'master' : 'normal' : group.mode
+        return { group, mode, snapshot, heroPath, targetId: undefined, name: undefined }
       }))
       const id = await db.transaction('rw', [db.profiles, db.annotations], async () => {
         let last: SaveProfile | undefined
-        for (const { group, snapshot, heroPath, catalog, targetId, name } of imports) {
-          const defaultName = group.mode === 'unknown' ? gameLabel(group) : [gameLabel(group), modeLabel(group)].join(' · ')
-          last = await saveProfile(snapshot, name ?? defaultName, targetId, group.mode, catalog, heroPath)
+        for (const { group, mode, snapshot, heroPath, catalog, targetId, name } of imports) {
+          const defaultName = [gameLabel(group), modeLabel({ ...group, mode })].join(' · ')
+          last = await saveProfile(snapshot, name ?? defaultName, targetId, mode, catalog, heroPath)
         }
         return last?.id
       })
@@ -186,6 +225,13 @@ async function save() {
               <AtlasSelect v-model="selected[group.id]" :label="t('import.file')" :options="group.candidates.map(candidate => ({ value: candidate.path, label: candidate.path }))" :disabled="busy" />
             </details>
             <AtlasSelect v-if="options(group).length > 1" v-model="targets[group.id]" :label="t('import.target')" :options="options(group)" :disabled="busy" />
+            <AtlasSelect v-if="group.game === 'botw' && group.mode === 'unknown' && targets[group.id] === 'new'" v-model="modes[group.id]" :label="t('game.mode')" :options="[{ value: 'normal', label: t('game.normal-mode') }, { value: 'master', label: t('game.master-mode') }]" :disabled="busy" />
+            <div v-if="previews[group.id]" class="import-preview" aria-live="polite">
+              <span>{{ t('import.newly-complete', { count: previews[group.id]!.completed }) }}</span>
+              <span>{{ t('import.newly-incomplete', { count: previews[group.id]!.incomplete }) }}</span>
+              <span>{{ t('import.replace-manual', { count: previews[group.id]!.replaced }) }}</span>
+              <span v-if="previews[group.id]!.preserved">{{ t('import.keep-manual', { count: previews[group.id]!.preserved }) }}</span>
+            </div>
           </div>
           <p v-if="error" role="alert" class="error-message">
             {{ t(error.key, error.values) }}
@@ -194,8 +240,8 @@ async function save() {
             <button type="button" class="button secondary" :disabled="busy" @click="chooseFile(source)">
               {{ t(source === 'folder' ? 'import.reselect-folder' : 'import.reselect-file') }}
             </button>
-            <button class="button primary" type="submit" :disabled="busy || (!backup && count === 0)">
-              {{ busy ? t('common.processing') : backup ? t('import.restore-backup') : source === 'folder' ? t('import.save-count', { count }) : t('import.save') }}
+            <button class="button primary" type="submit" :disabled="busy || previewing || (!backup && count === 0)">
+              {{ busy || previewing ? t('common.processing') : backup ? t('import.restore-backup') : count === 1 && groups.some(group => enabled[group.id] && targets[group.id] !== 'new') ? t('import.update-progress') : source === 'folder' ? t('import.save-count', { count }) : t('import.save') }}
             </button>
           </div>
         </form>

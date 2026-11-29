@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { ProgressRow } from '@/domain/exploration'
-import type { CatalogPoint, GameId, PointAnnotation } from '@/domain/game'
+import type { CatalogPoint, GameId, GameMode, PointAnnotation } from '@/domain/game'
 import type { ProfileView, SaveProfile } from '@/storage/profiles'
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, PaginationEllipsis, PaginationList, PaginationListItem, PaginationNext, PaginationPrev, PaginationRoot, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
 import { useGameLabels } from '@/composables/game-labels'
 import { AppError } from '@/domain/errors'
-import { filterRows, resolveRows } from '@/domain/exploration'
+import { categoryProgress as countProgress, filterRows, resolveRows, trackableRows } from '@/domain/exploration'
 import { categoryDisplayOrder, categoryLabel, loadCatalog } from '@/games/catalog'
 import { categoryIcon, pointIcon } from '@/games/category-icons'
 import { isExChest } from '@/games/chests'
@@ -15,7 +15,7 @@ import CategoryPicker from './category-picker.vue'
 import PointDetail from './point-detail.vue'
 import WorldMap from './world-map.vue'
 
-const props = defineProps<{ profile?: SaveProfile, game: GameId, mobilePage: string, active: boolean }>()
+const props = defineProps<{ profile?: SaveProfile, game: GameId, mode: GameMode, mobilePage: string, active: boolean }>()
 const emit = defineEmits<{ navigate: [page: 'atlas' | 'checklist'], profileCreated: [profile: SaveProfile] }>()
 const gameLabels = useGameLabels(() => props.game)
 const catalog = shallowRef<CatalogPoint[]>([])
@@ -54,9 +54,20 @@ watch(() => props.active, (active) => {
     filtersOpen.value = false
   }
 })
-watch(() => props.mobilePage, (page) => {
+watch(() => props.mobilePage, async (page, previous) => {
   if (page !== 'atlas')
     detailOpen.value = false
+  const profileId = props.profile?.id
+  if (previous !== 'progress' || !profileId)
+    return
+  try {
+    const records = await listAnnotations(profileId)
+    if (props.profile?.id === profileId)
+      annotations.value = records
+  }
+  catch (e) {
+    error.value = AppError.from(e, 'error.exploration-load')
+  }
 })
 const detailFromChecklist = ref(false)
 const focus = ref<[number, number]>()
@@ -73,26 +84,11 @@ async function openPathControls() {
 }
 const points = computed(() => catalog.value.map(gameLabels.localize))
 const rows = computed(() => resolveRows(props.profile?.snapshot, points.value, annotations.value))
-const explorationRows = computed(() => rows.value.filter(({ point, automatic }) =>
-  point.at && !point.interior && (point.category !== 'location' || !props.profile?.snapshot || automatic !== undefined),
-))
+const explorationRows = computed(() => trackableRows(rows.value).filter(row => row.point.at))
 const categories = computed(() => [...new Set(explorationRows.value.map(row => row.point.category))].sort((a, b) => categoryName(a).localeCompare(categoryName(b), currentLocale.value)))
 const activeView = computed(() => ({ ...view.value, search: panelTab.value === 'results' ? view.value.search : '' }))
 const filtered = computed(() => filterRows(explorationRows.value, activeView.value))
-const categoryProgress = computed(() => {
-  const counts = new Map<string, { done: number, total: number }>()
-  if (!props.profile)
-    return counts
-  const matching = filterRows(explorationRows.value, { ...view.value, categories: null, status: 'all', search: '' })
-  for (const row of matching) {
-    const count = counts.get(row.point.category) ?? { done: 0, total: 0 }
-    count.total++
-    if (row.status === 'complete')
-      count.done++
-    counts.set(row.point.category, count)
-  }
-  return counts
-})
+const categoryProgress = computed(() => countProgress(rows.value))
 function formatCategoryProgress(category: string) {
   const count = categoryProgress.value.get(category)
   return count ? `${count.done.toLocaleString(currentLocale.value)} / ${count.total.toLocaleString(currentLocale.value)}` : ''
@@ -118,11 +114,13 @@ async function load() {
   const revision = ++generation
   const profileId = props.profile?.id
   loading.value = true
-  selected.value = ''
-  detailOpen.value = false
+  if (!creatingProfile.value) {
+    selected.value = ''
+    detailOpen.value = false
+  }
   error.value = undefined
   try {
-    const [data, records, savedView] = await Promise.all([loadCatalog(props.game, props.profile?.mode), profileId ? listAnnotations(profileId) : [], profileId ? db.views.get(profileId) : undefined])
+    const [data, records, savedView] = await Promise.all([loadCatalog(props.game, props.mode), profileId ? listAnnotations(profileId) : [], profileId ? db.views.get(profileId) : undefined])
     if (revision !== generation)
       return
     catalog.value = data
@@ -135,7 +133,7 @@ async function load() {
       view.value = defaultView(profileId ?? (`browse:${props.game}`))
     }
     if (view.value.categories?.length) {
-      const available = new Set(data.filter(point => point.at && !point.interior).map(point => point.category))
+      const available = new Set(trackableRows(resolveRows(undefined, data, [])).filter(row => row.point.at).map(row => row.point.category))
       const selected = view.value.categories.filter(category => available.has(category))
       view.value.categories = selected.length ? selected : defaultView(view.value.profileId).categories
     }
@@ -150,7 +148,7 @@ async function load() {
       loading.value = false
   }
 }
-watch(() => [props.profile?.id, props.profile?.updatedAt, props.game], load, { immediate: true })
+watch(() => [props.profile?.id, props.profile?.updatedAt, props.game, props.mode], load, { immediate: true })
 watch(() => [view.value.search, view.value.categories?.join(), view.value.layer, view.value.status], () => {
   page.value = 1
 })
@@ -179,13 +177,13 @@ watchDebounced(view, async (value) => {
 function select(id: string, fromChecklist = false) {
   selected.value = id
   detailFromChecklist.value = fromChecklist
-  if (compact.value)
-    emit('navigate', 'atlas')
   detailOpen.value = true
   const point = points.value.find(p => p.id === id)
   const parent = point?.parentId ? points.value.find(p => p.id === point.parentId) : undefined
   const target = parent ?? point
   if (target?.at) {
+    if (compact.value)
+      emit('navigate', 'atlas')
     view.value.layer = target.layer ?? 'surface'
     focus.value = [...target.at]
   }
@@ -228,13 +226,16 @@ async function toggleChecklistCompletion(row: ProgressRow) {
     const savedView = structuredClone(toRaw(view.value))
     try {
       const profile = await db.transaction('rw', [db.profiles, db.annotations, db.views], async () => {
-        const profile = await createProfile(game, t(game === 'botw' ? 'game.botw' : 'game.totk'))
+        const profile = await createProfile(game, t(game === 'botw' ? 'game.botw' : 'game.totk'), props.mode)
         await putAnnotation({ profileId: profile.id, pointId, status: 'complete', updatedAt: new Date().toISOString() })
         await db.views.put({ ...savedView, profileId: profile.id })
         return profile
       })
-      if (revision === generation)
+      if (revision === generation) {
         emit('profileCreated', profile)
+        if (selected.value === pointId)
+          detailOpen.value = false
+      }
       await nextTick()
     }
     catch (e) {
@@ -406,6 +407,6 @@ async function toggleChecklistCompletion(row: ProgressRow) {
         </DialogContent>
       </DialogPortal>
     </DialogRoot>
-    <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="compact || !detailFromChecklist || !panelOpen" :busy="creatingProfile || (current && saving.has(current.point.id))" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" @select="select" />
+    <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="compact || !detailFromChecklist || !panelOpen" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" />
   </div>
 </template>

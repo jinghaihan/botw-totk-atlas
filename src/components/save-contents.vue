@@ -1,47 +1,88 @@
 <script setup lang="ts">
+import type { ProgressRow } from '@/domain/exploration'
+import type { CatalogPoint, PointAnnotation } from '@/domain/game'
 import type { MessageKey } from '@/modules/i18n'
 import type { SaveProfile } from '@/storage/profiles'
 import { TabsContent } from 'reka-ui'
-import { resolveRows } from '@/domain/exploration'
+import { useGameLabels } from '@/composables/game-labels'
+import { AppError } from '@/domain/errors'
+import { categoryProgress, resolveRows, trackableRows } from '@/domain/exploration'
 import { masterCycleName } from '@/domain/game'
 import { categoryDisplayOrder, categoryLabel, loadCatalog } from '@/games/catalog'
 import { currentLocale, tr as t } from '@/modules/i18n'
-import { listAnnotations } from '@/storage/profiles'
+import { listAnnotations, putAnnotation } from '@/storage/profiles'
+import CollectionChecklist from './collection-checklist.vue'
 
 const props = defineProps<{ profile: SaveProfile }>()
-const manualProgress = shallowRef<{ id: string, label: string, done: number, total: number }[]>([])
+const catalog = shallowRef<CatalogPoint[]>([])
+const annotations = shallowRef<PointAnnotation[]>([])
+const labels = useGameLabels(() => props.profile.game)
+const rows = computed(() => resolveRows(props.profile.snapshot, catalog.value.map(labels.localize), annotations.value))
+const collection = ref('')
+const collectionRows = computed(() => trackableRows(rows.value).filter(row => row.point.category === collection.value))
+const collectionCategories = computed(() => new Set(trackableRows(rows.value).filter(row => !row.point.at).map(row => row.point.category)))
+const saving = ref(false)
+const error = shallowRef<AppError>()
 const loading = ref(false)
 const failed = ref(false)
-const progress = computed(() => props.profile.snapshot?.progress ?? manualProgress.value)
-
-onMounted(async () => {
-  const { id, game, snapshot } = props.profile
-  if (snapshot)
+const progress = computed(() => {
+  const counts = categoryProgress(rows.value)
+  const records = categoryDisplayOrder.flatMap((category) => {
+    const count = counts.get(category)
+    return count ? [{ id: category, ...count }] : []
+  })
+  const shrines = rows.value.filter(row => row.point.category === 'shrine' && row.chests?.total)
+  if (shrines.length)
+    records.push({ id: 'shrine-chests', total: shrines.length, done: shrines.filter(row => row.chests?.complete).length })
+  return records
+})
+async function toggleComplete(row: ProgressRow) {
+  if (saving.value)
     return
-  loading.value = true
+  saving.value = true
+  error.value = undefined
+  const profileId = props.profile.id
   try {
-    const [catalog, annotations] = await Promise.all([loadCatalog(game, props.profile.mode), listAnnotations(id)])
-    const counts = new Map<string, { done: number, total: number }>()
-    for (const { point, status } of resolveRows(undefined, catalog, annotations)) {
-      if (!point.at || point.interior)
-        continue
-      const count = counts.get(point.category) ?? { done: 0, total: 0 }
-      count.total += 1
-      count.done += Number(status === 'complete')
-      counts.set(point.category, count)
+    const status = row.status === 'incomplete' ? 'complete' : row.automatic === 'complete' ? 'incomplete' : undefined
+    const record = await putAnnotation({ profileId, pointId: row.point.id, status, updatedAt: new Date().toISOString() })
+    if (props.profile.id === profileId) {
+      const others = annotations.value.filter(annotation => annotation.pointId !== row.point.id)
+      annotations.value = record ? [...others, record] : others
     }
-    manualProgress.value = categoryDisplayOrder.flatMap((category) => {
-      const count = counts.get(category)
-      return count ? [{ id: category, label: category, ...count }] : []
-    })
   }
-  catch {
-    failed.value = true
+  catch (e) {
+    error.value = AppError.from(e, 'error.annotation-save')
   }
   finally {
-    loading.value = false
+    saving.value = false
   }
+}
+watch(() => props.profile.id, () => {
+  collection.value = ''
 })
+
+let revision = 0
+watch(() => [props.profile.id, props.profile.updatedAt, props.profile.mode], async () => {
+  const request = ++revision
+  const { id, game } = props.profile
+  loading.value = true
+  failed.value = false
+  try {
+    const [data, records] = await Promise.all([loadCatalog(game, props.profile.mode), listAnnotations(id)])
+    if (request !== revision)
+      return
+    catalog.value = data
+    annotations.value = records
+  }
+  catch {
+    if (request === revision)
+      failed.value = true
+  }
+  finally {
+    if (request === revision)
+      loading.value = false
+  }
+}, { immediate: true })
 const progressKeys: Partial<Record<string, MessageKey>> = {
   'koroks': 'category.korok',
   'hinoxes': 'category.hinox',
@@ -77,8 +118,8 @@ const milestoneKeys = new Map<string, MessageKey>([
   ['大师摩托 Zero', 'progress.master-cycle'],
   ['通关记录', 'progress.game-clear'],
 ])
-function progressName(id: string, fallback: string) {
-  if (!props.profile.snapshot)
+function progressName(id: string, fallback = '') {
+  if (categoryDisplayOrder.includes(id))
     return categoryLabel(props.profile.game, id)
   const key = Object.hasOwn(progressKeys, id) ? progressKeys[id] : undefined
   return key ? t(key) : fallback
@@ -92,35 +133,66 @@ const number = (n: number) => n.toLocaleString(currentLocale.value)
 
 <template>
   <TabsContent value="progress">
-    <div class="section-heading">
-      <h2>{{ t('progress.exploration-records') }}</h2>
-    </div>
-    <p v-if="loading" role="status">
-      {{ t('common.loading') }}
-    </p>
-    <p v-else-if="failed" role="alert" class="error-message">
-      {{ t('error.exploration-load') }}
-    </p>
-    <section v-else class="progress-grid">
-      <article v-for="p in progress" :key="p.id" class="progress-card">
-        <div class="card-heading">
-          <span>{{ progressName(p.id, p.label) }}</span><span class="complete-mark">{{ p.done === p.total ? t('status.complete') : t('status.incomplete') }}</span>
-        </div><div class="progress-number">
-          {{ number(p.done) }}<span>/ {{ number(p.total) }}</span>
-        </div><div class="progress-track">
-          <span :style="{ width: `${p.done / p.total * 100}%` }" />
-        </div><p>
-          {{ p.total - p.done === 0 ? t('progress.all-complete') : t('progress.remaining-count', { count: p.total - p.done }) }}
-        </p>
-      </article>
-    </section>
-    <div v-if="profile.snapshot" class="section-heading">
-      <h2>{{ t('progress.challenges-and-unlocks') }}</h2>
-    </div>
-    <section v-if="profile.snapshot" class="milestones">
-      <div v-for="m in profile.snapshot.milestones" :key="m.label">
-        <strong>{{ milestoneName(m.label) }}</strong><span class="milestone-state" :data-complete="m.complete">{{ milestoneKeys.get(m.label) === 'progress.master-cycle' ? (m.complete ? t('status.unlocked') : t('status.locked')) : (m.complete ? t('status.complete') : t('status.not-yet-complete')) }}</span>
+    <template v-if="collection">
+      <div class="section-heading">
+        <h2>{{ categoryLabel(profile.game, collection) }}</h2><button class="button secondary" @click="collection = ''">
+          <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('progress.back-to-overview') }}
+        </button>
       </div>
-    </section>
+      <p v-if="error" role="alert" class="error-message">
+        {{ t(error.key, error.values) }}
+      </p>
+      <CollectionChecklist :key="collection" :rows="collectionRows" :game="profile.game" :busy="saving" @toggle-complete="toggleComplete" />
+    </template>
+    <template v-else>
+      <div class="section-heading">
+        <h2>{{ t('progress.exploration-records') }}</h2>
+      </div>
+      <p v-if="loading" role="status">
+        {{ t('common.loading') }}
+      </p>
+      <p v-else-if="failed" role="alert" class="error-message">
+        {{ t('error.exploration-load') }}
+      </p>
+      <section v-else class="progress-grid">
+        <article v-for="p in progress" :key="p.id" class="progress-card">
+          <div class="card-heading">
+            <button v-if="collectionCategories.has(p.id)" class="progress-category" :aria-label="`${progressName(p.id)} · ${t('explore.checklist')}`" @click="collection = p.id">
+              {{ progressName(p.id) }}<span class="i-lucide:chevron-right" aria-hidden="true" />
+            </button><span v-else>{{ progressName(p.id) }}</span><span class="complete-mark">{{ p.done === p.total ? t('status.complete') : t('status.incomplete') }}</span>
+          </div><div class="progress-number">
+            {{ number(p.done) }}<span>/ {{ number(p.total) }}</span>
+          </div><div class="progress-track">
+            <span :style="{ width: `${p.done / p.total * 100}%` }" />
+          </div><p>
+            {{ p.total - p.done === 0 ? t('progress.all-complete') : t('progress.remaining-count', { count: p.total - p.done }) }}
+          </p>
+        </article>
+      </section>
+      <details v-if="profile.snapshot" class="imported-progress">
+        <summary>{{ t('progress.imported-game-progress') }}</summary>
+        <section class="progress-grid">
+          <article v-for="p in profile.snapshot.progress" :key="p.id" class="progress-card">
+            <div class="card-heading">
+              <span>{{ progressName(p.id, p.label) }}</span>
+            </div>
+            <div class="progress-number">
+              {{ number(p.done) }}<span>/ {{ number(p.total) }}</span>
+            </div>
+            <div class="progress-track">
+              <span :style="{ width: `${p.done / p.total * 100}%` }" />
+            </div>
+          </article>
+        </section>
+        <div class="section-heading">
+          <h2>{{ t('progress.challenges-and-unlocks') }}</h2>
+        </div>
+        <section class="milestones">
+          <div v-for="m in profile.snapshot.milestones" :key="m.label">
+            <strong>{{ milestoneName(m.label) }}</strong><span class="milestone-state" :data-complete="m.complete">{{ milestoneKeys.get(m.label) === 'progress.master-cycle' ? (m.complete ? t('status.unlocked') : t('status.locked')) : (m.complete ? t('status.complete') : t('status.not-yet-complete')) }}</span>
+          </div>
+        </section>
+      </details>
+    </template>
   </TabsContent>
 </template>

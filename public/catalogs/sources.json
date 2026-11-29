@@ -6,7 +6,7 @@
       "game": "botw",
       "source": "https://raw.githubusercontent.com/jv-prado/hyrule-tracker/master/data/botw-world.json",
       "sha256": "2110bf326fcffe8465e2437b4675cd739f667621fd25c211e4318d62b62c70fe",
-      "points": 3739,
+      "points": 3944,
       "note": "Normalized flag semantics and shrine/chest relationships. Catalog coverage differs from official map percentage."
     },
     {
@@ -15,6 +15,15 @@
       "sha256": "88d50a6d8102f05a798380fdc6aed44bcc1adcf60f335c30c7163c11053d945e",
       "points": 6010,
       "note": "Normalized flag semantics and shrine/chest relationships. Catalog coverage differs from official map percentage."
+    }
+  ],
+  "supplements": [
+    {
+      "game": "botw",
+      "source": "https://radar.zeldamods.org/objs/CDungeon/?q=actor%3A%5E%22TBox_%22&withMapNames=true&limit=-1",
+      "sha256": "5ababac8a12a82ac1f6f59f97df7d283ffac74e06c0872bf4a05af6e54a61116",
+      "points": 205,
+      "note": "CDungeon chest contents, individual opening flags and parent shrine IDs."
     }
   ]
 }

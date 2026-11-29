@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import type { GameId } from '@/domain/game'
+import type { GameId, GameMode } from '@/domain/game'
 import type { SaveProfile } from '@/storage/profiles'
 import { AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogOverlay, AlertDialogPortal, AlertDialogRoot, AlertDialogTitle, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 import { AppError } from '@/domain/errors'
 import { tr as t } from '@/modules/i18n'
 import { downloadBackup } from '@/storage/backup'
-import { createProfile, deleteProfile, renameProfile } from '@/storage/profiles'
+import { createProfile, deleteProfile, renameProfile, setProfileMode } from '@/storage/profiles'
 import AtlasSelect from './atlas-select.vue'
 
-const props = defineProps<{ profiles: SaveProfile[], activeId: string, game: GameId }>()
+const props = defineProps<{ profiles: SaveProfile[], activeId: string, game: GameId, mode: GameMode }>()
 const emit = defineEmits<{ changed: [], created: [profileId: string], import: [source?: 'folder'], select: [profileId: string] }>()
 const open = defineModel<boolean>('open', { required: true })
 const error = shallowRef<AppError>()
@@ -18,6 +18,7 @@ const confirm = ref(false)
 const editing = ref('')
 const creating = ref(false)
 const selectedGame = ref<string>(props.game)
+const selectedMode = ref('normal')
 const createNameInput = ref<HTMLInputElement>()
 const name = ref('')
 const nameInput = ref<HTMLInputElement[]>([])
@@ -47,6 +48,7 @@ function selectProfile(id: string) {
 }
 async function startCreate() {
   selectedGame.value = props.game
+  selectedMode.value = props.mode === 'master' ? 'master' : 'normal'
   name.value = ''
   editing.value = ''
   error.value = undefined
@@ -56,7 +58,7 @@ async function startCreate() {
 }
 function create() {
   return action(async () => {
-    const profile = await createProfile(selectedGame.value === 'totk' ? 'totk' : 'botw', name.value)
+    const profile = await createProfile(selectedGame.value === 'totk' ? 'totk' : 'botw', name.value, selectedGame.value === 'botw' && selectedMode.value === 'master' ? 'master' : 'normal')
     emit('created', profile.id)
     open.value = false
   })
@@ -89,6 +91,12 @@ function remove() {
 function backup(profileId?: string) {
   return action(() => downloadBackup(profileId))
 }
+function changeMode(profile: SaveProfile, mode: string) {
+  return action(async () => {
+    await setProfileMode(profile.id, mode === 'master' ? 'master' : 'normal')
+    emit('changed')
+  })
+}
 </script>
 
 <template>
@@ -118,6 +126,7 @@ function backup(profileId?: string) {
         </header>
         <form v-if="creating" @submit.prevent="create">
           <AtlasSelect v-model="selectedGame" :label="t('game.select')" :options="[{ value: 'botw', label: t('game.botw') }, { value: 'totk', label: t('game.totk') }]" :disabled="busy" />
+          <AtlasSelect v-if="selectedGame === 'botw'" v-model="selectedMode" :label="t('game.mode')" :options="[{ value: 'normal', label: t('game.normal-mode') }, { value: 'master', label: t('game.master-mode') }]" :disabled="busy" />
           <label>
             {{ t('profile.name') }}
             <input ref="createNameInput" v-model="name" name="profile-name" autocomplete="off" required maxlength="80" :disabled="busy">
@@ -154,6 +163,7 @@ function backup(profileId?: string) {
                 <span class="profile-manager-name">{{ profile.name }}</span>
               </button>
               <div class="profile-row-actions">
+                <AtlasSelect v-if="profile.game === 'botw' && !profile.snapshot" :model-value="profile.mode === 'master' ? 'master' : 'normal'" :label="t('game.mode')" :options="[{ value: 'normal', label: t('game.normal-mode') }, { value: 'master', label: t('game.master-mode') }]" :disabled="busy" @update:model-value="changeMode(profile, $event)" />
                 <button class="button secondary" :disabled="busy" :aria-label="t('profile.rename-save')" @click="editName(profile)">
                   {{ t('profile.rename') }}
                 </button>

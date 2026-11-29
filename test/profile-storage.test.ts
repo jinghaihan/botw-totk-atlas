@@ -1,7 +1,7 @@
 import type { CatalogPoint } from '@/domain/game'
 import { afterEach, describe, expect, it } from 'vitest'
 import { resolveRows } from '@/domain/exploration'
-import { createProfile, db, deleteProfile, listAnnotations, listProfiles, putAnnotation, renameProfile, saveProfile } from '../src/storage/profiles'
+import { createProfile, db, deleteProfile, listAnnotations, listProfiles, putAnnotation, renameProfile, saveProfile, setProfileMode } from '../src/storage/profiles'
 import { snapshot } from './helpers/snapshot'
 
 afterEach(async () => {
@@ -25,7 +25,7 @@ describe('profile isolation', () => {
     expect((await listProfiles()).map(p => p.id)).toEqual([master.id])
   })
   it('keeps manual progress when adding the first game save', async () => {
-    const profile = await createProfile('botw', '  Manual playthrough  ')
+    const profile = await createProfile('botw', '  Manual playthrough  ', 'master')
     const annotation = { profileId: profile.id, pointId: 'chest:1', status: 'complete' as const, updatedAt: profile.updatedAt }
     await putAnnotation(annotation)
     expect(profile.name).toBe('Manual playthrough')
@@ -73,5 +73,18 @@ describe('profile isolation', () => {
     const profile = await saveProfile(snapshot(), 'normal')
     await expect(saveProfile(snapshot({ game: 'totk' }), 'wrong', profile.id)).rejects.toThrow('error.import-game-mismatch')
     expect((await listProfiles())[0]?.snapshot?.game).toBe('botw')
+  })
+
+  it('changes the mode of manual profiles without losing marks, and rejects incompatible saves', async () => {
+    const profile = await createProfile('botw', 'manual')
+    expect(profile.mode).toBe('normal')
+    await putAnnotation({ profileId: profile.id, pointId: 'lynel:1', status: 'complete', updatedAt: profile.updatedAt })
+    await setProfileMode(profile.id, 'master')
+    expect((await db.profiles.get(profile.id))?.mode).toBe('master')
+    expect(await listAnnotations(profile.id)).toHaveLength(1)
+    await expect(saveProfile(snapshot(), profile.name, profile.id, 'normal')).rejects.toThrow('error.import-mode-mismatch')
+    await saveProfile(snapshot(), profile.name, profile.id, 'master')
+    await expect(setProfileMode(profile.id, 'normal')).rejects.toThrow('error.profile-mode-locked')
+    await expect(createProfile('totk', 'invalid', 'master')).rejects.toThrow('error.totk-master-mode')
   })
 })

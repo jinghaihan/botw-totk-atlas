@@ -2,9 +2,9 @@ import type { EntityTable, Table } from 'dexie'
 import type { CatalogPoint, GameId, GameMode, GameSnapshot, PointAnnotation } from '@/domain/game'
 import type { HeroPath } from '@/games/hero-path'
 import { Dexie } from 'dexie'
-import { createProgressReader } from '@/domain/completion'
 import { AppError } from '@/domain/errors'
 import { collectionSnapshot } from '@/domain/game'
+import { planProgressImport } from '@/domain/import-progress'
 
 export interface SaveProfile {
   id: string
@@ -74,16 +74,31 @@ function validateProfileName(name: string) {
   return trimmed
 }
 
-export async function createProfile(game: GameId, name: string) {
+export async function createProfile(game: GameId, name: string, mode: GameMode = 'normal') {
+  if (game === 'totk' && mode === 'master')
+    throw new AppError('error.totk-master-mode')
   const profile: SaveProfile = {
     id: crypto.randomUUID(),
     name: validateProfileName(name),
     game,
-    mode: game === 'totk' ? 'normal' : 'unknown',
+    mode: mode === 'master' ? 'master' : 'normal',
     updatedAt: new Date().toISOString(),
   }
   await db.profiles.add(profile)
   return profile
+}
+
+export async function setProfileMode(id: string, mode: 'normal' | 'master') {
+  return db.transaction('rw', db.profiles, async () => {
+    const profile = await db.profiles.get(id)
+    if (!profile)
+      throw new AppError('error.profile-missing')
+    if (profile.game === 'totk' && mode === 'master')
+      throw new AppError('error.totk-master-mode')
+    if (profile.snapshot)
+      throw new AppError('error.profile-mode-locked')
+    await db.profiles.update(id, { mode, updatedAt: new Date().toISOString() })
+  })
 }
 
 export function saveProfile(snapshot: GameSnapshot, name: string, id?: string, mode: GameMode = 'unknown', updateCatalog?: CatalogPoint[], heroPath?: HeroPath) {
@@ -93,20 +108,17 @@ export function saveProfile(snapshot: GameSnapshot, name: string, id?: string, m
       throw new AppError('error.import-target-missing')
     if (existing && existing.game !== snapshot.game)
       throw new AppError('error.import-game-mismatch')
+    if (existing && existing.mode !== 'unknown' && mode !== 'unknown' && existing.mode !== mode)
+      throw new AppError('error.import-mode-mismatch')
     if (mode === 'master' && snapshot.game === 'totk')
       throw new AppError('error.totk-master-mode')
     const normalizedName = name.trim() || `${snapshot.game.toUpperCase()} · ${mode === 'master' ? '大师模式' : mode === 'normal' ? '普通模式' : '存档'}`
     if (normalizedName.length > 80)
       throw new AppError('error.profile-name-too-long')
     if (existing && updateCatalog) {
-      const points = new Map(updateCatalog.flatMap(point =>
-        [point.id, ...point.alternateIds ?? []].map(id => [id, point] as const),
-      ))
-      const { status } = createProgressReader(snapshot)
-      await db.annotations.where('profileId').equals(existing.id).and(({ pointId }) => {
-        const point = points.get(pointId)
-        return point !== undefined && status(point) !== undefined
-      }).delete()
+      const annotations = await db.annotations.where('profileId').equals(existing.id).toArray()
+      const plan = planProgressImport(snapshot, updateCatalog, annotations, existing.snapshot)
+      await db.annotations.bulkDelete(plan.removed.map(pointId => [existing.id, pointId]))
     }
     const profile = {
       id: id ?? crypto.randomUUID(),

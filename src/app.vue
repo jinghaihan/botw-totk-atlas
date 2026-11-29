@@ -27,9 +27,10 @@ const importOpen = ref(false)
 const importer = ref<InstanceType<typeof ImportDialog>>()
 const browseGame = useLocalStorage('wilds-atlas:browse-game', 'botw')
 const game = computed(() => current.value?.game ?? (browseGame.value === 'totk' ? 'totk' : 'botw'))
+const mode = computed(() => current.value?.mode ?? (browseGame.value === 'botw-master' ? 'master' : 'normal'))
 // Keep the current map mounted when the first manual mark creates a profile.
 const manualProfileOrigin = shallowRef<{ id: string, key: string }>()
-const explorerKey = computed(() => current.value && current.value.id === manualProfileOrigin.value?.id ? manualProfileOrigin.value.key : current.value?.id ?? game.value)
+const explorerKey = computed(() => current.value && current.value.id === manualProfileOrigin.value?.id ? manualProfileOrigin.value.key : current.value?.id ?? `${game.value}:${mode.value}`)
 function acceptManualProfile(profile: SaveProfile) {
   manualProfileOrigin.value = { id: profile.id, key: explorerKey.value }
   profiles.value = [profile, ...profiles.value]
@@ -102,7 +103,7 @@ onMounted(async () => {
     <TabsRoot v-model="tab" class="app-frame">
       <header class="atlas-header">
         <div class="header-main">
-          <AtlasSelect v-if="profiles.length" v-model="activeId" class="header-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: t('game.botw') }, { value: 'totk', label: t('game.totk') }]" />
+          <AtlasSelect v-if="profiles.length" v-model="activeId" class="header-profile" :label="t('profile.switch')" :options="options" /><AtlasSelect v-else v-model="browseGame" class="header-profile" :label="t('game.select')" :options="[{ value: 'botw', label: `${t('game.botw')} · ${t('game.normal-mode')}` }, { value: 'botw-master', label: `${t('game.botw')} · ${t('game.master-mode')}` }, { value: 'totk', label: t('game.totk') }]" />
           <TabsList v-if="!compact" class="atlas-navigation" :aria-label="t('profile.contents')">
             <TabsTrigger value="atlas" :aria-label="t('map.title')">
               <span class="i-lucide:map" aria-hidden="true" /><span>{{ t('map.title') }}</span>
@@ -141,7 +142,7 @@ onMounted(async () => {
           {{ t(error.key, error.values) }}
         </p>
         <TabsContent v-if="!busy || current" value="atlas" class="map-page" force-mount :hidden="tab === 'progress'">
-          <ExplorerPanel ref="explorer" :key="explorerKey" :mobile-page="tab" :active="tab !== 'progress' && !managerOpen && !importOpen && !moreOpen" :profile="current" :game="game" @navigate="tab = $event" @profile-created="acceptManualProfile" />
+          <ExplorerPanel ref="explorer" :key="explorerKey" :mobile-page="tab" :active="tab !== 'progress' && !managerOpen && !importOpen && !moreOpen" :profile="current" :game="game" :mode="mode" @navigate="tab = $event" @profile-created="acceptManualProfile" />
         </TabsContent>
         <div v-if="tab === 'progress' && !busy" class="journal-page">
           <header class="journal-heading">
@@ -210,12 +211,13 @@ onMounted(async () => {
         </DialogContent>
       </DialogPortal>
     </DialogRoot>
-    <ImportDialog ref="importer" v-model:open="importOpen" :profiles="profiles" @selected="managerOpen = false" @imported="openProfile" />
+    <ImportDialog ref="importer" v-model:open="importOpen" :profiles="profiles" :active-id="activeId" @selected="managerOpen = false" @imported="openProfile" />
     <ProfileManager
       v-model:open="managerOpen"
       :profiles="profiles"
       :active-id="activeId"
       :game="game"
+      :mode="mode"
       @changed="reload"
       @created="openProfile"
       @import="importer?.chooseFile($event)"

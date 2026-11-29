@@ -13,6 +13,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     AtlasSelect: typeof import('./../components/atlas-select.vue')['default']
     CategoryPicker: typeof import('./../components/category-picker.vue')['default']
+    CollectionChecklist: typeof import('./../components/collection-checklist.vue')['default']
     ExplorerPanel: typeof import('./../components/explorer-panel.vue')['default']
     HeroPathPlayer: typeof import('./../components/hero-path-player.vue')['default']
     ImportDialog: typeof import('./../components/import-dialog.vue')['default']

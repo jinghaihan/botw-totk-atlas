@@ -2,7 +2,7 @@ import type { CatalogPoint } from '@/domain/game'
 import { describe, expect, it } from 'vitest'
 import { createProgressReader } from '@/domain/completion'
 import { mapToWorld, worldToMap } from '@/domain/coordinates'
-import { filterRows, resolveRows } from '@/domain/exploration'
+import { categoryProgress, filterRows, resolveRows, trackableRows } from '@/domain/exploration'
 import { snapshot } from './helpers/snapshot'
 
 const view = { categories: null, status: 'all' as const, layer: 'surface' as const, search: '' }
@@ -53,6 +53,33 @@ describe('exploration filters', () => {
   it('round trips world X/Z coordinates without mirroring the map', () => {
     expect(worldToMap([123, -456])).toEqual([456, 123])
     expect(mapToWorld(...worldToMap([123, -456]))).toEqual([123, -456])
+  })
+  it('keeps the same trackable catalog before and after importing a save, including collection records', () => {
+    const points: CatalogPoint[] = [
+      { id: 'location:discovery', category: 'location', name: 'Discovery', at: [0, 0], key: 10, rule: 'positive' },
+      { id: 'location:label', category: 'location', name: 'Map label', at: [0, 0], rule: 'manual' },
+      { id: 'armor:hood', category: 'armor', name: 'Hood', key: 11 },
+    ]
+    const manual = trackableRows(resolveRows(undefined, points, []))
+    const imported = trackableRows(resolveRows(snapshot(), points, []))
+    expect(manual.map(row => row.point.id)).toEqual(imported.map(row => row.point.id))
+    expect(filterRows(manual, view).map(row => row.point.id)).toEqual(['location:discovery', 'armor:hood'])
+    const marked = resolveRows(snapshot({ scalars: { 11: 1 } }), points, [{ profileId: 'a', pointId: 'armor:hood', status: 'incomplete', updatedAt: '2026-11-29T00:00:00Z' }])
+    expect(categoryProgress(marked).get('armor')).toEqual({ done: 0, total: 1 })
+  })
+  it('tracks shrine contents individually without marking the shrine cleared', () => {
+    const points: CatalogPoint[] = [
+      { id: 'shrine:1', name: 'Shrine', category: 'shrine', at: [0, 0], key: 1 },
+      { id: 'chest:1', name: 'Ruby', category: 'chest', interior: true, parentId: 'shrine:1', key: 2 },
+      { id: 'chest:2', name: 'Opal', category: 'chest', interior: true, parentId: 'shrine:1', key: 3 },
+    ]
+    const save = snapshot({ scalars: { 1: 0, 2: 1, 3: 0 } })
+    const annotations = [{ profileId: 'a', pointId: 'chest:2', status: 'complete' as const, updatedAt: '2026-11-29T00:00:00Z' }]
+    const rows = resolveRows(save, points, annotations)
+    expect(rows[0]).toMatchObject({ status: 'incomplete', chests: { opened: 2, total: 2, complete: true } })
+    expect(categoryProgress(rows).has('chest')).toBe(false)
+    const manualRows = resolveRows(undefined, points, annotations)
+    expect(manualRows[0]?.chests).toEqual({ opened: 1, total: 2, complete: false })
   })
 })
 

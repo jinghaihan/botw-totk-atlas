@@ -869,18 +869,74 @@ button:hover:not(:disabled) {
 .child-list {
   margin-bottom: 15px;
 }
-.child-list button {
+.shrine-chest-row {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  padding: 11px 8px;
+  padding: 6px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
-  color: #71815f;
+  color: var(--ink);
   background: transparent;
   text-align: left;
+}
+.shrine-chest-row.complete > span {
+  color: var(--muted);
+}
+.child-list .icon-button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: transparent;
+}
+.import-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.imported-progress {
+  margin-top: 28px;
+}
+.imported-progress > summary {
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.progress-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  background: transparent;
+  color: var(--gold);
+  text-align: left;
+}
+.collection-list-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.collection-list-tools .atlas-search {
+  flex: 1 1 180px;
+  margin: 0;
+}
+.collection-checklist .point-list {
+  max-height: 60dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.collection-checklist .point-row.complete .point-copy {
+  color: var(--muted);
 }
 .detail-main-actions {
   display: flex;
