@@ -1,7 +1,7 @@
 import type { CatalogPoint } from '@/domain/game'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { catalogPointName } from '@/composables/game-labels'
+import { catalogEquipmentLabels, catalogPointName } from '@/composables/game-labels'
 import { AppError } from '@/domain/errors'
 import { i18n, resolveLocale, tr } from '@/modules/i18n'
 import en from '../i18n/en-US.json'
@@ -47,6 +47,21 @@ describe('interface languages', () => {
 })
 
 describe('official localized names', () => {
+  it('localizes weapon types and uses official arrow names', () => {
+    const point: CatalogPoint = { id: 'lynel:1396251553', category: 'lynel', name: 'Lynel', equipment: { weaponType: 'sword-shield', arrow: 'ElectricArrow' } }
+    const previous = i18n.global.locale.value
+    try {
+      for (const locale of ['zh-CN', 'zh-TW', 'en-US', 'ja-JP', 'ko-KR'] as const) {
+        i18n.global.locale.value = locale
+        const labels = JSON.parse(readFileSync(`public/labels/botw-${locale === 'ko-KR' ? 'en-US' : locale}.json`, 'utf8'))
+        expect(catalogEquipmentLabels(point, labels)).toEqual({ weapon: tr('equipment.sword-shield'), arrow: labels.ids.ElectricArrow })
+      }
+      expect(catalogEquipmentLabels({ id: 'shrine:1', category: 'shrine', name: 'Shrine' }, { ids: {}, english: {} })).toBeUndefined()
+    }
+    finally {
+      i18n.global.locale.value = previous
+    }
+  })
   it('uses the boss, temple and full quest titles for catalog IDs shared with other text', () => {
     const botw = JSON.parse(readFileSync('public/catalogs/botw.json', 'utf8')) as CatalogPoint[]
     const totk = JSON.parse(readFileSync('public/catalogs/totk.json', 'utf8')) as CatalogPoint[]

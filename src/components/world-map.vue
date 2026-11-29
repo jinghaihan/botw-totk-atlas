@@ -168,7 +168,7 @@ onMounted(async () => {
   if (!alive)
     return
   const crs = { ...L.CRS.Simple, transformation: new L.Transformation(1 / 64, 93.75, -1 / 64, 78.125) }
-  const wheelPixels = (/Mac/.test(navigator.platform) ? 5 : 15) / window.devicePixelRatio
+  const wheelPixels = (/Mac/.test(navigator.platform) ? 7.5 : 22.5) / window.devicePixelRatio
   // Leaflet ignores further wheel input during its discrete zoom animation.
   map = L.map(host.value, { crs, center: [0, 0], zoom: 3.5, zoomSnap: 0, zoomDelta: 1, zoomAnimation: false, wheelPxPerZoomLevel: wheelPixels, wheelDebounceTime: 20, minZoom: 2, maxZoom: 9, preferCanvas: true, zoomControl: false, maxBounds: [[-5700, -6700], [5700, 6700]], maxBoundsViscosity: 0.8 })
   map.createPane('atlas-background').style.zIndex = '150'

@@ -1,0 +1,278 @@
+{
+  "sources": [
+    {
+      "game": "botw",
+      "source": "https://radar.zeldamods.org/objs/MainField/?q=actor%3A%5EEnemy_Lynel&withMapNames=true&limit=-1",
+      "sha256": "04af7a496d71b85c6711430eda1dc0bba389324f0d1ca21c9832e46b3205cf50",
+      "actors": 27
+    },
+    {
+      "game": "totk",
+      "source": "https://radar-totk.zeldamods.org/objs/MainField/?q=actor%3A%5EEnemy_Lynel&withMapNames=true&limit=-1",
+      "sha256": "ba6bb481dfa1d4c32589cb2d06041d47ea62bb0d57e18f93262a6a3b9db3fe2d",
+      "actors": 15
+    },
+    {
+      "game": "totk",
+      "source": "https://radar-totk.zeldamods.org/objs/MinusField/?q=actor%3A%5EEnemy_Lynel&withMapNames=true&limit=-1",
+      "sha256": "90164853e13a5e8a09ad8bb1e98913ff4003630103a95b286ac61943d231719c",
+      "actors": 19
+    },
+    {
+      "game": "botw",
+      "source": "https://radar.zeldamods.org/obj/MainField/A-5/1309263371",
+      "sha256": "c12862fa902cc719702786e30a49dfa4e9d4b4cea1db7d54c74bd0345e6197d5",
+      "note": "ArrowName is NormalArrow; the list endpoint omits ordinary arrows."
+    }
+  ],
+  "actors": {
+    "botw": {
+      "lynel:1423341458": {
+        "weaponType": "two-handed",
+        "arrow": "IceArrow"
+      },
+      "lynel:1309263371": {
+        "weaponType": "spear",
+        "arrow": "NormalArrow"
+      },
+      "lynel:86620264": {
+        "weaponType": "two-handed",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:3788100745": {
+        "weaponType": "two-handed",
+        "arrow": "IceArrow"
+      },
+      "lynel:3391176708": {
+        "weaponType": "two-handed",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:329409903": {
+        "weaponType": "sword-shield",
+        "arrow": "FireArrow"
+      },
+      "lynel:2378625228": {
+        "weaponType": "spear",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:237760997": {
+        "weaponType": "sword-shield",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:1544805954": {
+        "weaponType": "sword-shield",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:1578404536": {
+        "weaponType": "sword-shield",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:4200912374": {
+        "weaponType": "sword-shield",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:4246046905": {
+        "weaponType": "spear",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:4192271973": {
+        "weaponType": "spear",
+        "arrow": "FireArrow"
+      },
+      "lynel:2284947922": {
+        "weaponType": "sword-shield",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:3515533418": {
+        "weaponType": "sword-shield",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:1288562591": {
+        "weaponType": "two-handed",
+        "arrow": "BombArrow_A"
+      },
+      "lynel:459804714": {
+        "weaponType": "two-handed",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:1819222204": {
+        "weaponType": "spear",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:3371712234": {
+        "weaponType": "two-handed",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:4101701470": {
+        "weaponType": "sword-shield",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:232962450": {
+        "weaponType": "spear",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:3396778219": {
+        "weaponType": "spear",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:1529588945": {
+        "weaponType": "sword-shield",
+        "arrow": "FireArrow"
+      },
+      "lynel:1396251553": {
+        "weaponType": "sword-shield",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:2291678401": {
+        "weaponType": "sword-shield",
+        "arrow": "ElectricArrow"
+      },
+      "lynel:1492521341": {
+        "weaponType": "sword-shield",
+        "arrow": "IceArrow"
+      },
+      "lynel:438554606": {
+        "weaponType": "sword-shield",
+        "arrow": "ElectricArrow"
+      }
+    },
+    "totk": {
+      "lynel:1315118613722928405": {
+        "weaponType": "spear",
+        "arrow": "NormalArrow"
+      },
+      "lynel:3637793616132880867": {
+        "weaponType": "spear",
+        "arrow": "NormalArrow"
+      },
+      "lynel:1452946118114575023": {
+        "weaponType": "spear",
+        "arrow": "NormalArrow"
+      },
+      "lynel:13643320708350632622": {
+        "weaponType": "spear",
+        "arrow": "NormalArrow"
+      },
+      "lynel:14960866649830434906": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:13521222881873605379": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:18287899008038005018": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:7439835594598278054": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:16885296668183780528": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:12280499762582543240": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:15110025945181739914": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:2419259644933561766": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:4517636300713134781": {
+        "weaponType": "spear",
+        "arrow": "NormalArrow"
+      },
+      "lynel:7733977111039807784": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:9352645979455770916": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:10478863529980241360": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:13242995310314779144": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:6571341665369602427": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:4549013283541291754": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:15079026017625874044": {
+        "weaponType": "spear",
+        "arrow": "NormalArrow"
+      },
+      "lynel:16125825005743598833": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:16136874360084251700": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:1648325141052653420": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:11549014135808106547": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:16117407435011849902": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:2583547711324336438": {
+        "weaponType": "spear",
+        "arrow": "NormalArrow"
+      },
+      "lynel:1401588164191877340": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:1754090072805236987": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:9729204965770078384": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:2952179819942416594": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:10914168771557810015": {
+        "weaponType": "spear",
+        "arrow": "NormalArrow"
+      },
+      "lynel:1051812421091343599": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      },
+      "lynel:11312772454175098234": {
+        "weaponType": "two-handed",
+        "arrow": "NormalArrow"
+      },
+      "lynel:15558335369704636336": {
+        "weaponType": "sword-shield",
+        "arrow": "NormalArrow"
+      }
+    }
+  }
+}

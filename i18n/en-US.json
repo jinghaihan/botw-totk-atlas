@@ -241,5 +241,12 @@
     "timeline": "Hero’s Path progress",
     "open-controls": "Show playback controls",
     "hide-controls": "Hide playback controls"
+  },
+  "equipment": {
+    "weapon-type": "Weapon type",
+    "arrows": "Arrows",
+    "sword-shield": "Sword & shield",
+    "two-handed": "Two-handed weapon",
+    "spear": "Spear"
   }
 }

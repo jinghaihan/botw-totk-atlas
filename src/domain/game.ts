@@ -30,6 +30,8 @@ export interface CatalogPoint {
   detail?: string
   region?: string
   regionLabel?: string
+  equipment?: { weaponType: 'sword-shield' | 'two-handed' | 'spear', arrow: string }
+  equipmentLabel?: { weapon: string, arrow: string }
   interior?: boolean
   parentId?: string
   rule?: 'positive' | 'boolean' | 'guid' | 'enum' | 'manual'

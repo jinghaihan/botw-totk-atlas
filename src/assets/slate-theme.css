@@ -92,9 +92,11 @@ html[data-game='botw'] .header-tools {
   color: #b8bdc4;
   background: transparent;
 }
-.category-tiles button:hover {
-  background: #9da4ae0d;
-  border-color: #88919d29;
+@media (hover: hover) and (pointer: fine) {
+  .category-tiles button:hover {
+    background: #9da4ae0d;
+    border-color: #88919d29;
+  }
 }
 .category-tiles button[aria-pressed='true'],
 html[data-game='botw'] .category-tiles button[aria-pressed='true'] {

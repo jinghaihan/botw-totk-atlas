@@ -7,6 +7,7 @@ import murmur from 'murmurhash3js'
 const totkGroups = JSON.parse(await readFile('src/games/totk/completion-flags.json', 'utf8'))
 const mapLocations = new Set(totkGroups.LOCATIONS_VISITED)
 const botwNames = JSON.parse(await readFile('public/labels/botw-en-US.json', 'utf8')).ids
+const lynelEquipment = JSON.parse(await readFile(new URL('./lynel-equipment.json', import.meta.url), 'utf8'))
 const botwQuestIds = new Map(Object.entries(botwNames).filter(([id]) => id.startsWith('QL_')).map(([id, name]) => [name, id.slice(3)]))
 
 // Quest text IDs do not always use the same suffix as the game's completion flags.
@@ -70,6 +71,11 @@ for (const game of ['botw', 'totk']) {
       p.alternateIds = group.slice(1)
       if (p.category === 'chest')
         p.alternateKeys = group.slice(1).map(id => `guid:${id.slice('chest:'.length)}`)
+    }
+    if (p.category === 'lynel') {
+      p.equipment = lynelEquipment.actors[game][p.id]
+      if (!p.equipment || group?.some(id => JSON.stringify(lynelEquipment.actors[game][id]) !== JSON.stringify(p.equipment)))
+        throw new Error(`Missing or inconsistent Lynel equipment: ${p.id}`)
     }
     delete p.guide
     delete p.found
@@ -155,4 +161,4 @@ for (const game of ['botw', 'totk']) {
   console.log(game, rows.length, 'points;', rows.filter(p => p.category === 'shrine').length, 'shrines')
 }
 const { source, sha256, points } = JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8'))
-await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }] }, null, 2)}\n`)
+await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, ...lynelEquipment.sources] }, null, 2)}\n`)

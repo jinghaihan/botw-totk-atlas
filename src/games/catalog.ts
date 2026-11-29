@@ -22,6 +22,7 @@ const point = z.object({
   interior: z.boolean().optional(),
   parentId: z.string().optional(),
   region: z.string().optional(),
+  equipment: z.object({ weaponType: z.enum(['sword-shield', 'two-handed', 'spear']), arrow: z.string() }).optional(),
 })
 const cache = new Map<GameId, Promise<CatalogPoint[]>>()
 

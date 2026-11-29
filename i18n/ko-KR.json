@@ -241,5 +241,12 @@
     "timeline": "발자국 재생 위치",
     "open-controls": "재생 컨트롤 열기",
     "hide-controls": "재생 컨트롤 접기"
+  },
+  "equipment": {
+    "weapon-type": "무기 종류",
+    "arrows": "화살",
+    "sword-shield": "한손검과 방패",
+    "two-handed": "양손 무기",
+    "spear": "창"
   }
 }

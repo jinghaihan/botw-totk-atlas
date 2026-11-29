@@ -24,6 +24,30 @@
       "sha256": "5ababac8a12a82ac1f6f59f97df7d283ffac74e06c0872bf4a05af6e54a61116",
       "points": 205,
       "note": "CDungeon chest contents, individual opening flags and parent shrine IDs."
+    },
+    {
+      "game": "botw",
+      "source": "https://radar.zeldamods.org/objs/MainField/?q=actor%3A%5EEnemy_Lynel&withMapNames=true&limit=-1",
+      "sha256": "04af7a496d71b85c6711430eda1dc0bba389324f0d1ca21c9832e46b3205cf50",
+      "actors": 27
+    },
+    {
+      "game": "totk",
+      "source": "https://radar-totk.zeldamods.org/objs/MainField/?q=actor%3A%5EEnemy_Lynel&withMapNames=true&limit=-1",
+      "sha256": "ba6bb481dfa1d4c32589cb2d06041d47ea62bb0d57e18f93262a6a3b9db3fe2d",
+      "actors": 15
+    },
+    {
+      "game": "totk",
+      "source": "https://radar-totk.zeldamods.org/objs/MinusField/?q=actor%3A%5EEnemy_Lynel&withMapNames=true&limit=-1",
+      "sha256": "90164853e13a5e8a09ad8bb1e98913ff4003630103a95b286ac61943d231719c",
+      "actors": 19
+    },
+    {
+      "game": "botw",
+      "source": "https://radar.zeldamods.org/obj/MainField/A-5/1309263371",
+      "sha256": "c12862fa902cc719702786e30a49dfa4e9d4b4cea1db7d54c74bd0345e6197d5",
+      "note": "ArrowName is NormalArrow; the list endpoint omits ordinary arrows."
     }
   ]
 }

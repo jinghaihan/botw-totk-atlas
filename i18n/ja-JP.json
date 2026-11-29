@@ -241,5 +241,12 @@
     "timeline": "足跡の再生位置",
     "open-controls": "再生コントロールを開く",
     "hide-controls": "再生コントロールを閉じる"
+  },
+  "equipment": {
+    "weapon-type": "武器の種類",
+    "arrows": "矢",
+    "sword-shield": "片手剣と盾",
+    "two-handed": "両手武器",
+    "spear": "槍"
   }
 }

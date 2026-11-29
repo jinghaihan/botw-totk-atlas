@@ -535,9 +535,11 @@ button:hover:not(:disabled) {
   align-items: center;
   gap: 5px;
 }
-.category-tiles button:hover {
-  background: #ecefe1;
-  border-color: #b1bda2;
+@media (hover: hover) and (pointer: fine) {
+  .category-tiles button:hover {
+    background: #ecefe1;
+    border-color: #b1bda2;
+  }
 }
 .category-tiles button[aria-pressed='true'] {
   background: #e8eddf;
@@ -832,6 +834,26 @@ button:hover:not(:disabled) {
 }
 .point-detail .detail-copy {
   margin-top: 10px;
+}
+.detail-equipment {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.detail-equipment > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.detail-equipment dt {
+  color: var(--muted);
+}
+.detail-equipment dd {
+  margin: 0;
+  text-align: right;
 }
 .shrine-chest-summary {
   display: flex;

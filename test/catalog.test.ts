@@ -76,9 +76,27 @@ describe('bundled catalogs', () => {
       expect(unspecified.filter(point => point.category === 'lynel')).toHaveLength(22)
       expect(normal.some(point => point.id === 'lynel:1288562591')).toBe(false)
       expect(master.find(point => point.id === 'lynel:1288562591')?.mode).toBe('master')
+      expect(master.find(point => point.id === 'lynel:1288562591')?.equipment).toEqual({ weaponType: 'two-handed', arrow: 'BombArrow_A' })
     }
     finally {
       request.mockRestore()
+    }
+  })
+  it('bundles per-site Lynel weapons and arrows, including ordinary arrows omitted by the map index', () => {
+    const botw = read('botw').filter(point => point.category === 'lynel')
+    const totk = read('totk').filter(point => point.category === 'lynel')
+    expect([...botw, ...totk].every(point => point.equipment)).toBe(true)
+    expect(botw.find(point => point.id === 'lynel:1396251553')?.equipment).toEqual({ weaponType: 'sword-shield', arrow: 'ElectricArrow' })
+    expect(botw.find(point => point.id === 'lynel:4200912374')?.equipment).toEqual({ weaponType: 'sword-shield', arrow: 'ElectricArrow' })
+    expect(botw.find(point => point.id === 'lynel:1309263371')?.equipment).toEqual({ weaponType: 'spear', arrow: 'NormalArrow' })
+    expect(new Set(botw.map(point => point.equipment?.arrow))).toEqual(new Set(['NormalArrow', 'IceArrow', 'FireArrow', 'ElectricArrow', 'BombArrow_A']))
+    expect(totk.find(point => point.id === 'lynel:1315118613722928405')?.equipment).toEqual({ weaponType: 'spear', arrow: 'NormalArrow' })
+    expect(totk.every(point => point.equipment?.arrow === 'NormalArrow')).toBe(true)
+    for (const game of ['botw', 'totk']) {
+      const catalog = read(game)
+      const sources = JSON.parse(readFileSync('scripts/lynel-equipment.json', 'utf8')).actors[game]
+      expect(new Set(catalog.filter(point => point.category === 'lynel').flatMap(point => [point.id, ...point.alternateIds ?? []])))
+        .toEqual(new Set(Object.keys(sources)))
     }
   })
   it('keeps the five separate TOTK Floating Coliseum Lynels', () => {

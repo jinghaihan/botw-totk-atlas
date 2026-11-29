@@ -52,6 +52,15 @@ export function catalogPointName(game: GameId, point: CatalogPoint, labels: Labe
   return labels.ids[id] ?? labels.english[point.name] ?? point.name
 }
 
+export function catalogEquipmentLabels(point: CatalogPoint, labels: Labels) {
+  if (!point.equipment)
+    return undefined
+  return {
+    weapon: tr(`equipment.${point.equipment.weaponType}`),
+    arrow: labels.ids[point.equipment.arrow] ?? point.equipment.arrow,
+  }
+}
+
 export function useGameLabels(game: MaybeRefOrGetter<GameId>) {
   const labels = shallowRef<Labels>({ ids: {}, english: {} })
   let generation = 0
@@ -67,6 +76,7 @@ export function useGameLabels(game: MaybeRefOrGetter<GameId>) {
   }, { immediate: true })
   const text = (fallback: string) => labels.value.english[fallback] ?? fallback
   function localize(point: CatalogPoint): CatalogPoint {
+    const equipmentLabel = catalogEquipmentLabels(point, labels.value)
     let title = catalogPointName(toValue(game), point, labels.value)
     if (title === point.name && currentLocale.value.startsWith('zh')) {
       // The community catalog appends its own identifiers to generic point names.
@@ -75,7 +85,7 @@ export function useGameLabels(game: MaybeRefOrGetter<GameId>) {
       if (sourceLabel)
         title = tr(sourceLabel) + point.name.slice(term.length)
     }
-    return { ...point, name: title, aliases: [point.name, ...isExChest(toValue(game), point) ? [tr('category.ex-chest')] : []], regionLabel: point.region ? text(point.region) : undefined, detail: point.detail ? text(point.detail) : undefined }
+    return { ...point, name: title, aliases: [point.name, ...isExChest(toValue(game), point) ? [tr('category.ex-chest')] : [], ...equipmentLabel ? [equipmentLabel.weapon, equipmentLabel.arrow] : []], equipmentLabel, regionLabel: point.region ? text(point.region) : undefined, detail: point.detail ? text(point.detail) : undefined }
   }
   return { localize }
 }

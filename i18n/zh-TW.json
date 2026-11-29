@@ -241,5 +241,12 @@
     "timeline": "足跡進度",
     "open-controls": "展開回放控制",
     "hide-controls": "收起回放控制"
+  },
+  "equipment": {
+    "weapon-type": "武器類型",
+    "arrows": "箭種",
+    "sword-shield": "單手劍＋盾",
+    "two-handed": "雙手武器",
+    "spear": "長槍"
   }
 }
