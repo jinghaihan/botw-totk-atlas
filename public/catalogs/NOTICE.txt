@@ -34,14 +34,19 @@ BOTW shrine chest contents and actor identifiers are indexed from the ZeldaMods
 Object Map's CDungeon dataset. The source URL and SHA-256 digest are recorded in
 sources.json and scripts/botw-shrine-chests.json.
 
+Lynel weapon classes and BOTW arrow types are indexed from ZeldaMods Object Map
+placement equipment. TOTK uses ordinary arrows. Weapon quality, modifiers and
+Fuse materials are not inferred. Input URLs and SHA-256 digests are recorded in
+sources.json and scripts/lynel-equipment.json.
+
 Short localized name indexes reference the CNzh, TWzh, JPja and USen text records
 published by sh0wer1ee/BotwText (BOTW 1.6.0) and sh0wer1ee/TotkText (TOTK 1.2.1).
 Only names are indexed; dialogue and item descriptions are not bundled.
 Original game text remains copyright Nintendo, independently of the MIT code.
 See public/labels/sources.json for input paths and SHA-256 digests.
 
-Monster-category and generic boss SVGs in src/assets/icons/hyrule.json are
-adapted from the Notes-style markers displayed by Zelda Xtreme:
+Exploration SVGs in src/assets/icons/hyrule.json are adapted from the
+game-asset markers displayed by Zelda Xtreme:
 https://www.zeldaxtreme.com/tears-of-the-kingdom/map/
 Reference image URLs and SHA-256 digests are in src/assets/icons/sources.json.
 Nintendo retains rights in the underlying Zelda character artwork,

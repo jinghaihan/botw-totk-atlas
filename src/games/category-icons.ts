@@ -47,15 +47,15 @@ const categoryIcons: Partial<Record<string, ExplorationIcon>> = {
 }
 
 const pointIcons: Partial<Record<string, ExplorationIcon>> = {
+  'temple:Water_Relic': 'divine-elephant',
   'temple:Wind_Relic': 'divine-bird',
   'temple:Fire_Relic': 'divine-lizard',
   'temple:Electric_Relic': 'divine-camel',
   'temple:SageOfWind': 'wind-temple',
   'temple:SageOfZora': 'water-temple',
   'temple:SageOfFire': 'fire-temple',
+  'temple:SageOfGerudo': 'lightning-temple',
   'temple:SageOfSoul': 'spirit-temple',
-  'lab:Location_AncientLabo': 'akkala-lab',
-  'lab:IsVisitLocation.AncientLabo': 'akkala-lab',
 }
 
 export { explorationIcons }
@@ -68,7 +68,13 @@ function categoryIconName(game: GameId, category: string): ExplorationIcon {
   if (category === 'tower')
     return game === 'botw' ? 'sheikah-tower' : 'skyview-tower'
   if (category === 'temple')
-    return game === 'botw' ? 'divine-elephant' : 'temple'
+    return game === 'botw' ? 'divine-beast' : 'temple'
+  if (game === 'botw' && category === 'korok')
+    return 'sheikah-korok'
+  if (game === 'botw' && category === 'quest')
+    return 'sheikah-side-quest'
+  if (game === 'botw' && category === 'shrine-quest')
+    return 'sheikah-shrine-quest'
   const name = Object.hasOwn(categoryIcons, category) ? categoryIcons[category] : undefined
   return name ?? 'location'
 }
@@ -77,11 +83,13 @@ export function categoryIcon(game: GameId, category: string) {
   return `i-hyrule:${categoryIconName(game, category)}`
 }
 
-export function pointIconName(game: GameId, point: Pick<CatalogPoint, 'id' | 'category'>): ExplorationIcon {
+export function pointIconName(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values'>): ExplorationIcon {
+  if (game === 'totk' && point.category === 'korok' && point.rule === 'enum' && point.values?.includes('Clear'))
+    return 'korok-carry'
   const icon = Object.hasOwn(pointIcons, point.id) ? pointIcons[point.id] : undefined
   return icon ?? categoryIconName(game, point.category)
 }
 
-export function pointIcon(game: GameId, point: Pick<CatalogPoint, 'id' | 'category'>) {
+export function pointIcon(game: GameId, point: Pick<CatalogPoint, 'id' | 'category' | 'rule' | 'values'>) {
   return `i-hyrule:${pointIconName(game, point)}`
 }

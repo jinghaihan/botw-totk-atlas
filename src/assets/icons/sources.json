@@ -1,6 +1,6 @@
 {
   "source": "https://www.zeldaxtreme.com/tears-of-the-kingdom/map/",
-  "note": "Monster-category and generic boss vectors adapted from Notes-style markers. Underlying Zelda character artwork belongs to Nintendo; no separate open-source artwork license is claimed.",
+  "note": "Exploration markers follow a single solid currentColor style with negative-space details. Game-asset silhouettes and identifying motifs are adapted from Zelda Xtreme; glows, colors and outlined treatments are normalized. Underlying Zelda artwork belongs to Nintendo; no separate open-source artwork license is claimed.",
   "icons": [
     {
       "name": "hinox",
@@ -51,6 +51,221 @@
       "name": "rematch",
       "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/villageBoss.png",
       "sha256": "bcb78e40f704fe09daee202dccd92631176299c884d3382988f0409e5622740d"
+    },
+    {
+      "name": "sheikah-shrine",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/shrineChallenge.png",
+      "sha256": "ac80ab0df901eb938e38b07c51b661595652f876dfeb3ef2a72f60a745162455"
+    },
+    {
+      "name": "zonai-shrine",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/shrine.png",
+      "sha256": "cab179d9a74d6a4f944debdbc602d0b5fb2e0f4ba6cc2d9117b50a027cc14c7f"
+    },
+    {
+      "name": "sheikah-tower",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/tower.png",
+      "sha256": "4d7a103c9f4bf965c0ab379fd6cbb5223c8d4113b6465963827994d82ad61d16"
+    },
+    {
+      "name": "skyview-tower",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/skyviewTower.png",
+      "sha256": "17539e9d11772e28b0ed66184fdd9d988f99cce1f49fcdb0aa2afc2c8b03630c"
+    },
+    {
+      "name": "lightroot",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/lightroot.png",
+      "sha256": "2f54a229369fe0180a3e53375a9531cb40c2337c4e41046c373411f36b96c1f9"
+    },
+    {
+      "name": "cave",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/caveEntrance.png",
+      "sha256": "1273679e81297e90e8aa40ee98bf3383e4c0b877c64aed26d5656397ce8c2229"
+    },
+    {
+      "name": "well",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/well.png",
+      "sha256": "d41e6c11812b9ba6c3d02adcf5730630f62930c143d6acf9b93a027287dce914"
+    },
+    {
+      "name": "chasm",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/hole.png",
+      "sha256": "81a87ab273463906d449e582474d4f8aa1a32cb92c1fc2cf5d535ef6b31a3723"
+    },
+    {
+      "name": "location",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/structure.png",
+      "sha256": "beab4395f928fc37ec12ed42e6870447885b86c65ceaf7f6298e6c8a03e829e3"
+    },
+    {
+      "name": "stable",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/hatago.png",
+      "sha256": "0fc6596d6649db2b3f4d381cbed9ac5a3356269d4f966e8d8f2a2b47a560026e"
+    },
+    {
+      "name": "lab",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/structureResearchCenter.png",
+      "sha256": "c75c0f10b57bd01091caadc527134e435007e6b4f40460555a8070eb8a3d4ea5"
+    },
+    {
+      "name": "shop",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/shop.png",
+      "sha256": "3a196b42bf675b4c073fa45127f58c209cd10e5f00c9a8cf3741138a6fa64baa"
+    },
+    {
+      "name": "fairy",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/fairy.png",
+      "sha256": "bfb0ff52bfb4cca7ad7825a852a1a310c179a89c2cdb1074bbeaec3e0265cf2c"
+    },
+    {
+      "name": "bargainer",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/shop.png",
+      "sha256": "3a196b42bf675b4c073fa45127f58c209cd10e5f00c9a8cf3741138a6fa64baa"
+    },
+    {
+      "name": "dispenser",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/gacha.png",
+      "sha256": "965ca61cf65cc0e7fe06b8908bdffff46f29c8b7574d449189f943e8d2bef826"
+    },
+    {
+      "name": "blossom",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/blossomTree.png",
+      "sha256": "cd96156f1db1acab78d938d082126053430da671bba3e3fbed29574e31c0d9ab"
+    },
+    {
+      "name": "korok",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/hiddenKorok.png",
+      "sha256": "1b2f4724c08e92922bda2dd64886174bddb23c023295d22536e47c8722a0abae"
+    },
+    {
+      "name": "sheikah-korok",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/hiddenKorok.png",
+      "sha256": "4ea738c96c267fbf919c07f3c40590506538c3ec1adef575a290041047bfca35"
+    },
+    {
+      "name": "korok-carry",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/korokCarry.png",
+      "sha256": "3ffd836158a5c9d88309ffc9119740416bdac8a9983882295dbada872bebfa90"
+    },
+    {
+      "name": "memory",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/pictureMemory.png",
+      "sha256": "20e5c0d1a31c51eafd91b45483639313a3160f2f797f088e45a585af3e4c37c7"
+    },
+    {
+      "name": "tear",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/dragonTears.png",
+      "sha256": "290c1c84fb68523da552f211a07d8a2eaa7133c45e43c4412292022448629047"
+    },
+    {
+      "name": "sage-will",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/sagesWill.png",
+      "sha256": "68ac536f9f25d18ff93ffcb64b9d148f4e2f259a9801cc6da0a4712004f89d9b"
+    },
+    {
+      "name": "old-map",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/oldMap.png",
+      "sha256": "75c2f0b2ed45091d3316b4da32ed324ca1fab171e09ed31cfc3b51b2684fffbd"
+    },
+    {
+      "name": "schema-stone",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/schemaStone.png",
+      "sha256": "d182baa387b8dc64c8e2e0befb643c037d9f1c6984adda605e91bb6c3d7bf47f"
+    },
+    {
+      "name": "yiga-schematic",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/schemaYiga.png",
+      "sha256": "5c7d1f2a2cd4f906d43390a3df8590113cfefe767f925c1a6656cd05f7496781"
+    },
+    {
+      "name": "stone-tablet",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/stoneMonument.png",
+      "sha256": "ce647b4c7684c7cd479bb84812b8759de3469398c1278cc64346ddf9d10678ea"
+    },
+    {
+      "name": "sign",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/signboard.png",
+      "sha256": "b77efa11cea9f24c0abd249af443f15fc2e7c4fe766b4bc0796dc53749892bfa"
+    },
+    {
+      "name": "main-quest",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/mainChallenge.png",
+      "sha256": "6927ab0bfef56eb8d05126cf545da5c8f48f61f42eeea113df07e9181ff6aea2"
+    },
+    {
+      "name": "adventure",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/episodeChallenge.png",
+      "sha256": "b2431d905fb7b4fbae04bdef05d1fae9bd060d4e28b464966b3da6811f3713dc"
+    },
+    {
+      "name": "side-quest",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/miniChallenge.png",
+      "sha256": "1bd2213dff70e6f9cc2200ce93f25d883a4a332117fcee6c641e0649ed24e047"
+    },
+    {
+      "name": "sheikah-side-quest",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/miniChallenge.png",
+      "sha256": "0e2d44c734b39bcd23e2cb4d680b4ff18b1bab5640b9116bd6836d396c766e70"
+    },
+    {
+      "name": "shrine-quest",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/shrineChallenge.png",
+      "sha256": "2db72027b5196284e9a6eef2aea18a19bdb67f786c8a421c5461132b03611796"
+    },
+    {
+      "name": "sheikah-shrine-quest",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/shrineChallenge.png",
+      "sha256": "ac80ab0df901eb938e38b07c51b661595652f876dfeb3ef2a72f60a745162455"
+    },
+    {
+      "name": "divine-beast",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/dungeon.png",
+      "sha256": "2874d4796c18b9305712b8a04fe600d15c81843852f6e5cfa27ed7c936144fcb"
+    },
+    {
+      "name": "divine-elephant",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/divineBeastVahRuta.png",
+      "sha256": "0ebbd4c736a25b0244ca0f27d1197975c5e02399850bd211e6c2d3806f2b9dbf"
+    },
+    {
+      "name": "divine-bird",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/divineBeastVahMedoh.png",
+      "sha256": "1be7e9b3730bda05e31e8d1124d2b4ec683799e05e8c4a90605d96d730641d2e"
+    },
+    {
+      "name": "divine-lizard",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/divineBeastVahRudania.png",
+      "sha256": "5e85426af0f6985b77d74b7c60e58a7fc5cbac14cbe0304ed7b4adcb4ed0e127"
+    },
+    {
+      "name": "divine-camel",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/botw/divineBeastVahNaboris.png",
+      "sha256": "16ff66579568785ddcb5b221624df5c28e2c30fc3e169841ce82684edb3523fc"
+    },
+    {
+      "name": "wind-temple",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/templeWind.png",
+      "sha256": "c1cda3378060c240445a2efbf0e93697a3184ce32251e70ce07f328c2a330c43"
+    },
+    {
+      "name": "water-temple",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/templeWater.png",
+      "sha256": "3b0015781c09c08d8446ba160cfd03a21c92b6151e5216996de10ffe56508062"
+    },
+    {
+      "name": "fire-temple",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/templeFire.png",
+      "sha256": "a9adb601e545a976d79439595ac62ea18d4f8a34730209332b9d139bd9a2ed32"
+    },
+    {
+      "name": "lightning-temple",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/templeLightning.png",
+      "sha256": "4ee4fb6afc3ae6c339517c39054d679ac2441dbba1a19c9ee09dcd48ec8f409a"
+    },
+    {
+      "name": "spirit-temple",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/templeSpirit.png",
+      "sha256": "998d11b469dc5b33213d0131a2fd704e6aaed8d44027cd13b5e13cabf3fff2d3"
     }
   ]
 }
