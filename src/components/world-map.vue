@@ -133,6 +133,19 @@ function updatePointVisibility() {
 function resetView() {
   map?.setView([0, 0], 3.5)
 }
+function updatePanBounds() {
+  if (!map || !host.value)
+    return
+  const viewport = host.value.getBoundingClientRect()
+  const panel = !compact.value && props.panelOpen
+    ? host.value.closest('.map-page')?.querySelector('.exploration-panel')?.getBoundingClientRect()
+    : undefined
+  const left = panel ? Math.max(24, panel.right - viewport.left + 24) : 24
+  // Convert screen-space clearance at the current zoom so map edges can clear the sidebar.
+  const northWest = map.project([5000, -6000]).subtract([left, 24])
+  const southEast = map.project([-5000, 6000]).add([24, 24])
+  map.setMaxBounds(L.latLngBounds(map.unproject(northWest), map.unproject(southEast)))
+}
 function locate() {
   focusMarker?.remove()
   if (!map || !props.focus)
@@ -159,6 +172,7 @@ watch(playback.position, (position) => {
 })
 watch(playback.warp, warp => trail?.setWarp(warp))
 watch(() => [props.focus, props.focusOffset], () => nextTick(locate), { flush: 'post' })
+watch(() => [props.panelOpen, compact.value], () => nextTick(updatePanBounds), { flush: 'post' })
 onMounted(async () => {
   if (!host.value)
     return
@@ -170,7 +184,9 @@ onMounted(async () => {
   if (!alive)
     return
   const crs = { ...L.CRS.Simple, transformation: new L.Transformation(1 / 64, 93.75, -1 / 64, 78.125) }
-  map = L.map(host.value, { crs, center: [0, 0], zoom: 3.5, zoomSnap: 0, zoomDelta: 1, zoomAnimation: false, scrollWheelZoom: false, minZoom: 2, maxZoom: 9, preferCanvas: true, zoomControl: false, maxBounds: [[-5700, -6700], [5700, 6700]], maxBoundsViscosity: 0.8 })
+  map = L.map(host.value, { crs, center: [0, 0], zoom: 3.5, zoomSnap: 0, zoomDelta: 1, zoomAnimation: false, scrollWheelZoom: false, minZoom: 2, maxZoom: 9, preferCanvas: true, zoomControl: false, maxBoundsViscosity: 0.8 })
+  updatePanBounds()
+  map.on('zoomend', updatePanBounds)
   detachWheelZoom = attachMapWheelZoom(map)
   map.createPane('atlas-background').style.zIndex = '150'
   const pathPane = map.createPane('hero-path')
@@ -195,7 +211,10 @@ onMounted(async () => {
   markers()
   drawHeroPath()
   locate()
-  observer = new ResizeObserver(() => map?.invalidateSize())
+  observer = new ResizeObserver(() => {
+    map?.invalidateSize()
+    updatePanBounds()
+  })
   observer.observe(host.value)
 })
 onBeforeUnmount(() => {
