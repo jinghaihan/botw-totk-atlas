@@ -1,37 +1,39 @@
-# Zelda Notes 视觉方向
+# Zelda Notes Visual Direction
 
-整体采用 BOTW／TOTK 平板地图界面的视觉语言。地图为主体，Profile、筛选、详情和收集清单围绕地图组织。进入不同游戏的 Profile 时使用对应主题，共享布局和操作方式。
+The original visual direction follows the BOTW and TOTK tablet map interfaces. The map is the main workspace, with profiles, filters, details, and collections organized around it. Each game's profile uses its corresponding theme while sharing layout and interaction patterns.
 
-## 参考网站
+This document records the initial design proposal. Refer to the running application for the current interface.
 
-| 参考                                                                                                                                                                | 主要借鉴                                     |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| [BOTW 任天堂官网](https://www.nintendo.com/jp/zelda/botw/)                                                                                                          | 标题层级、自然色调、纸张与古代装饰的处理     |
-| [TOTK 任天堂官网](https://www.nintendo.com/jp/zelda/totk/)                                                                                                          | 青绿与金色、环形纹样、章节分隔和材质气氛     |
-| [BOTW Object Map](https://objmap.zeldamods.org/)                                                                                                                    | 游戏地图的点位展示、搜索与详情组织           |
-| [TOTK Object Map](https://objmap-totk.zeldamods.org/)                                                                                                               | 图层、地图控制、点位参数和宝箱内容详情       |
-| [Zelda Dungeon BOTW](https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/) / [TOTK](https://www.zeldadungeon.net/tears-of-the-kingdom-interactive-map/) | 收集分类、缺项筛选、地图与攻略入口之间的关系 |
+## Reference Websites
 
-## 两套主题
+| Reference                                                                                                                                                           | Main influence                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [Nintendo BOTW website](https://www.nintendo.com/jp/zelda/botw/)                                                                                                    | Heading hierarchy, natural colors, paper textures, and ancient ornamentation                   |
+| [Nintendo TOTK website](https://www.nintendo.com/jp/zelda/totk/)                                                                                                    | Teal and gold, circular patterns, section divisions, and material atmosphere                   |
+| [BOTW Object Map](https://objmap.zeldamods.org/)                                                                                                                    | Game map markers, search, and detail organization                                              |
+| [TOTK Object Map](https://objmap-totk.zeldamods.org/)                                                                                                               | Layers, map controls, point parameters, and chest contents                                     |
+| [Zelda Dungeon BOTW](https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/) / [TOTK](https://www.zeldadungeon.net/tears-of-the-kingdom-interactive-map/) | Collection categories, remaining-objective filters, and connections between the map and guides |
 
-BOTW 主题取希卡石板的深蓝底、青蓝高亮、浅米色文字和克制的古代纹样。TOTK 主题取普尔亚平板的深色面板、青绿高亮，以及金色和米白的辅助色。先建立可调整的颜色、边框、字距、阴影和动效变量，再用于所有组件。
+## Two Themes
 
-两套主题共享信息层级。完成、未完成、未知、手动记录都提供图标或文字说明；选中点位、键盘焦点和悬停有独立反馈。
+The proposed BOTW theme uses the Sheikah Slate's dark blue surfaces, cyan highlights, pale beige text, and restrained ancient patterns. The TOTK theme uses the Purah Pad's dark panels, teal highlights, and gold and beige accents. Define adjustable color, border, letter-spacing, shadow, and motion variables before applying them to components.
 
-## 页面布局
+Both themes share an information hierarchy. The original proposal provided icons or text for completed, incomplete, unknown, and manually recorded states. Selected points, keyboard focus, and hover have distinct feedback.
 
-- 桌面：地图占据主要空间；左侧管理 Profile、搜索和分类；右侧按需展开点位详情。
-- 手机：地图保留主要视野；筛选、清单和详情使用可收起的底部抽屉，控制按钮留出足够点击区域。
-- 神庙详情：并排呈现通关状态与宝箱领取状态，内部宝箱逐项展示奖励和完成来源。
-- 导入：清楚显示文件、识别范围、目标 Profile 和进度变化，使用与地图一致的面板样式。
-- 初次使用、无搜索结果、未知版本和损坏文件均有独立、可操作的空状态。
+## Page Layout
 
-## 字体与动效
+- Desktop: the map occupies most of the screen; the left side manages profiles, search, and categories; point details open on the right as needed.
+- Mobile: preserve the map viewport; use collapsible bottom drawers for filters, checklists, and details, with sufficiently large touch targets.
+- Shrine details: show shrine and chest completion separately, with individual rewards and completion sources for interior chests.
+- Import: show the file, recognized coverage, target profile, and progress changes in panels consistent with the map interface.
+- First use, empty search results, unsupported versions, and damaged files have distinct, actionable empty states.
 
-正文以中文可读性为先，标题增加游戏风格的字距和衬线气质。字体、图标和装饰素材随具体资源记录来源与授权。
+## Typography and Motion
 
-使用短促的面板过渡、选中描边和轻量高亮。尊重减少动态效果设置，手机操作采用点按反馈，关键功能不依赖悬停。
+The initial typography proposal prioritizes Chinese readability, with game-inspired letter spacing and serif headings. Record sources and licenses for fonts, icons, and decorative assets alongside their resources.
 
-## 第一轮预览
+Use short panel transitions, selection outlines, and subtle highlights. Respect reduced-motion preferences, provide tap feedback on mobile, and keep essential actions available without hover.
 
-先交付可切换游戏主题的地图工作台布局，包含 Profile 入口、分类筛选、点位详情、神庙宝箱状态和手机抽屉。演示点位明确标识；真实底图和自动识别结果在对应功能接入后单独核对。
+## First Preview
+
+Deliver a map workspace with switchable game themes, profile access, category filters, point details, shrine chest status, and mobile drawers. Label demonstration points explicitly. Verify real map imagery and imported progress separately when those features are connected.

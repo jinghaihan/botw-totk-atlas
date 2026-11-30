@@ -1,59 +1,59 @@
-# Zelda Notes 开发计划
+# Zelda Notes Development Plan
 
-一个项目、一个在线网页，支持 BOTW 普通模式、BOTW 大师模式及 TOTK 的多个独立 Profile。浏览器本地读取用户导入的存档，将已完成和未完成的项目对应到地图；地图与点位数据由网站提供，使用者无需安装 Recomp 或提供游戏资源。
+One project and one web application support multiple independent profiles for BOTW Normal Mode, BOTW Master Mode, and TOTK. The browser reads imported saves locally and maps completed and incomplete objectives. The website provides map imagery and point data; users do not need to install Recomp or provide game assets.
 
-当前已实现双游戏只读导入、独立 Profile、地图与清单、神庙宝箱筛选、手动记录、备份恢复和简繁英国际化。命令行验证已覆盖核心规则；之后已按用户许可，在隔离无头环境检查地图、详情、手机布局和无障碍，未打开用户的浏览器。下面保留原有阶段划分作为工作范围记录。所有提交使用英文 Conventional Commits，每个提交围绕一个可独立检查的改动，并完成相关验证。现阶段仅本地提交，推送和发布留待用户查看效果后另行安排。
+This document records the original development stages and their historical acceptance criteria. Refer to the README for current product behavior and AGENTS.md for publishing rules. At the time of the original plan, read-only imports for both games, independent profiles, maps and checklists, shrine chest filters, manual tracking, backup and restore, and Simplified Chinese, Traditional Chinese, and English localization were implemented. Core rules had command-line coverage; maps, details, mobile layouts, and accessibility were subsequently checked in an isolated headless browser without opening the user's browser. Commits use English Conventional Commits, address independently reviewable changes, and include relevant verification.
 
-## 架构与依赖
+## Architecture and Dependencies
 
-| 范围       | 选择                                                                     |
-| ---------- | ------------------------------------------------------------------------ |
-| 应用       | 沿用 starter-vue 的 Vue 3、TypeScript、Vite、UnoCSS、VueUse 和国际化能力 |
-| 页面与状态 | 单页应用，使用 Vue composables；初版移除 Vue Router、Pinia 和路由进度条  |
-| 持久化     | Dexie 管理 IndexedDB、索引、事务和数据库版本迁移                         |
-| 简单偏好   | VueUse 的 storage utilities，保存当前 Profile、筛选及显示设置            |
-| 地图       | Leaflet 稳定版，游戏地图使用自定义坐标系和分层资源                       |
-| 输入校验   | Zod 校验备份文件、目录数据与导入后的结构                                 |
-| 游戏逻辑   | 各游戏单独实现只读解析器、点位目录、完成规则和坐标转换                   |
+| Area            | Choice                                                                                                                           |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Application     | Vue 3, TypeScript, Vite, UnoCSS, VueUse, and localization from starter-vue                                                       |
+| Pages and state | A single-page application with Vue composables; remove Vue Router, Pinia, and route progress indicators from the initial version |
+| Persistence     | Dexie for IndexedDB, indexes, transactions, and database version migrations                                                      |
+| Preferences     | VueUse storage utilities for the active profile, filters, and display settings                                                   |
+| Map             | Stable Leaflet with a custom coordinate system and layered game map resources                                                    |
+| Validation      | Zod for backups, catalogs, and parsed import structures                                                                          |
+| Game logic      | Separate read-only parsers, catalogs, completion rules, and coordinate conversion for each game                                  |
 
-依赖在实际需要的提交中引入，并锁定版本。二进制读取使用浏览器 DataView / BigInt；数据库、地图、持久化和结构校验优先复用成熟库。
+Introduce and pin dependencies in the commits that need them. Read binary data with browser DataView and BigInt APIs; prefer established libraries for the database, map, persistence, and validation.
 
-建议目录：
+Proposed directory structure:
 
 ```text
 src/
-  app/                 应用外壳与主题
-  domain/              Profile、点位、状态及游戏适配器契约
-  storage/             Dexie 数据库及数据访问
+  app/                 Application shell and themes
+  domain/              Profile, point, status, and game adapter contracts
+  storage/             Dexie database and data access
   games/
-    botw/              存档解析、版本、目录和完成规则
-    totk/              存档解析、版本、目录和完成规则
+    botw/              Save parsing, versions, catalogs, and completion rules
+    totk/              Save parsing, versions, catalogs, and completion rules
   features/
-    profiles/          Profile 管理
-    imports/           导入预览、历史和变化比较
-    map/               地图、图层、筛选与详情
-    collections/       收集清单及统计
-    backup/            导出与恢复
-  data/                共享目录结构及来源说明
+    profiles/          Profile management
+    imports/           Import previews, history, and change comparisons
+    map/               Map, layers, filters, and details
+    collections/       Collection checklists and statistics
+    backup/            Export and restore
+  data/                Shared catalog structure and source information
 ```
 
-## 数据与交互规则
+## Original Data and Interaction Rules
 
-- Profile 绑定游戏和模式，具有独立名称、导入历史、自动进度、手动标记及地图视图。
-- 自动识别结果与手动记录分别保存。状态包含已完成、未完成和未知，并保留判断来源。
-- “不打算做”属于用户偏好。它可以隐藏点位，但不改变存档中的真实完成数。
-- 导入文件先校验和预览，再以数据库事务写入。再次导入时保留手动完成记录。
-- 默认存储解析结果和必要导入元信息。真实存档留在仓库外，仅用于本地验证。
-- 神庙通关与宝箱领取独立判断，并建立神庙和内部宝箱的父子关系。可获得精确数量时显示已领／总数；只有整座全领标记时保留该语义。
-- 洞窟、洞窟入口和魔犹伊分别建模；TOTK 呀哈哈点位数与种子数分别统计。
-- 地图官方完成度与工具清单完成度分开显示；目录中的未使用条目不纳入正常收集总数。
-- 神庙宝箱与野外宝箱分别核实判断规则。TOTK 神庙使用独立开启标记，不能统一套用全局 GUID 列表。
-- 莱尼尔可显示位置；永久击败记录仅在确认存档存在相应标记后启用自动追踪。
-- 目录按游戏、模式、版本和地图层加载。每批数据记录来源、版本、授权、数量以及已验证范围。
+- Bind each profile to a game and mode, with an independent name, import history, imported progress, manual marks, and map view.
+- Store detected progress separately from manual records. The original proposal included complete, incomplete, and unknown states with their sources.
+- The original proposal treated skipped objectives as a preference that could hide points without changing save completion counts.
+- Validate and preview imports before writing them in a database transaction. Preserve manual completion records on subsequent imports.
+- Store parsed results and necessary import metadata. Keep real saves outside version control and use them only for local verification.
+- Track shrine completion independently from chest collection and link shrines to their interior chests. Show opened and total counts when exact data is available; preserve the all-chests-opened meaning when only an aggregate flag exists.
+- Model caves, cave entrances, and Bubbulfrogs separately. Count TOTK Korok locations separately from seeds.
+- Keep official map completion separate from checklist completion. Exclude unused catalog entries from ordinary collection totals.
+- Verify shrine and overworld chest rules separately. TOTK shrine chests have independent open flags and cannot all use the global GUID list.
+- Show Lynel locations; enable automatic permanent defeat tracking only after confirming that the save has corresponding flags.
+- Load catalogs by game, mode, version, and map layer. Record sources, versions, licenses, counts, and verified coverage for each batch.
 
-## 阶段一 基础与可视预览
+## Stage One: Foundation and Visual Preview
 
-先确认页面布局和双游戏主题，让用户尽早看到效果。演示数据明确标识，与真实导入结果区分。
+Confirm the layout and themes early so the user can review the result. Label demonstration data clearly and distinguish it from real imports.
 
 - `chore: bootstrap botw-totk-tracker from starter-vue`
 - `refactor: remove unused routing and state management`
@@ -62,37 +62,37 @@ src/
 - `feat: add the atlas application shell`
 - `feat: add Sheikah and Purah interface themes`
 
-验收：桌面地图区、筛选侧栏、点位详情和移动端抽屉布局可预览；主题可切换，主内容保持清晰。
+Acceptance: preview the desktop map, filter sidebar, point details, and mobile drawers. Themes can switch while keeping the main content clear.
 
-## 阶段二 Profile 与本地持久化
+## Stage Two: Profiles and Local Persistence
 
 - `feat: add versioned Dexie storage`
 - `feat: add profile creation and switching`
 - `feat: add profile rename and deletion`
 - `feat: persist profile view preferences`
 
-验收：创建多个同游戏或不同游戏的 Profile；切换、刷新和重开网页后，各自的进度及偏好独立。删除流程显示实际影响。
+Acceptance: create profiles for the same or different games. Progress and preferences remain independent after switching, refreshing, and reopening the page. Deletion explains its actual effect.
 
-## 阶段三 游戏目录与存档解析
+## Stage Three: Game Catalogs and Save Parsing
 
 - `feat: add the BOTW collection catalog`
 - `feat: add the TOTK collection catalog`
 - `feat: parse BOTW save progress`
 - `feat: parse TOTK save progress`
 
-每款游戏的目录与解析分开提交，各自携带来源说明和必要的规则验证。优先覆盖神庙、呀哈哈、宝箱、塔／树根、探索地点和大型敌人，随后扩展其余类别。
+Commit each game's catalog and parser separately, including sources and rule verification. Cover shrines, Koroks, chests, towers and Lightroots, explored locations, and major enemies before expanding other categories.
 
-验收：识别游戏和支持的存档版本；错误文件不会写入 Profile。使用合成样本检查关键规则，并在仓库外用用户的三个真实档作只读比对。普通／大师模式、DLC、版本新增项、神庙宝箱和正常通关回档状态都有明确处理。
+Acceptance: identify the game and supported save versions; invalid files never write to a profile. Check key rules with synthetic fixtures and compare the user's three real saves read-only outside version control. Handle Normal Mode, Master Mode, DLC, version-specific additions, shrine chests, and post-completion save behavior explicitly.
 
-## 阶段四 导入与进度更新
+## Stage Four: Imports and Progress Updates
 
 - `feat: add save import preview and validation`
 - `feat: apply imported progress to profiles`
 - `feat: compare successive save imports`
 
-验收：显示文件、游戏、版本、目标 Profile 和识别范围；确认导入后更新自动状态。再次导入可以查看新增完成项与手动记录冲突。
+Acceptance: show the file, game, version, target profile, and recognized coverage. Apply imported progress after confirmation. Subsequent imports show newly completed objectives and conflicts with manual records.
 
-## 阶段五 真实地图与查漏
+## Stage Five: Real Maps and Remaining Objectives
 
 - `feat: add Leaflet map rendering`
 - `feat: add game-specific map layers`
@@ -101,32 +101,32 @@ src/
 - `feat: filter cleared shrines with unopened chests`
 - `feat: search chest rewards and locations`
 
-验收：BOTW 地图与 TOTK 天空／地表／地底均可切换；点位详情显示状态来源、位置和奖励。神庙可显示对应宝箱，并筛选已通关但宝箱未全领的项目。大量点位保持流畅，按需加载目录与图片。
+Acceptance: switch between BOTW and TOTK Sky, Surface, and Depths maps. Point details show the status source, location, and reward. Shrines show their chests and support filtering cleared shrines with unopened chests. Large point collections remain responsive; load catalogs and images on demand.
 
-## 阶段六 手动追踪与补充清单
+## Stage Six: Manual Tracking and Additional Collections
 
 - `feat: add manual point completion`
 - `feat: add collection summaries and checklist views`
 
-补充内容包括任务、图鉴、服装，以及 TOTK 食谱、布料和无腐朽武器刷新资格。服装追踪获取记录。地图类别扩展至回忆／龙之泪、设施、古旧地图、贤者的遗志、依盖队设计图、蓝图石板、广告牌和古代石碑。
+Additional collections include quests, the compendium, armor acquisition, and TOTK recipes, fabrics, and pristine weapon unlocks. Extend map categories to memories and Dragon's Tears, facilities, Old Maps, Sage's Wills, Yiga Schematics, Schema Stones, signs, and ancient tablets.
 
-验收：用户可以手动记录完成状态，重新导入后保留记录。
+Acceptance: users can mark progress manually, and subsequent imports preserve those records.
 
-## 阶段七 备份与完整验收
+## Stage Seven: Backups and Full Verification
 
 - `feat: export profile and workspace backups`
 - `feat: restore validated progress backups`
 - `fix: resolve cross-game import and tracking discrepancies`
 
-验收：单 Profile 和全部数据可导出；恢复时校验结构、版本与冲突，失败时保持原数据。核对三个档的实际结果、移动端交互和浏览器重开后的持久化。
+Acceptance: export one profile or all profiles. Validate structure, versions, and conflicts during restore; failures preserve existing data. Verify the three saves, mobile interactions, and persistence after reopening the browser.
 
-## 验证与提交粒度
+## Verification and Commit Scope
 
-常规检查沿用模板的 lint、typecheck 和 build。数据库隔离、事务恢复、关键二进制解析与导入冲突需要针对性的验证；必要检查跟随相关功能提交完成。视觉改动通过实际页面检查，演示数值不作为解析成功的证据。
+Use the template's lint, typecheck, and build checks. Database isolation, transaction recovery, binary parsing rules, and import conflicts require focused verification with the relevant feature commits. Review visual changes in the running application; demonstration counts do not prove successful parsing.
 
-一个提交只解决一个独立问题；界面、目录、解析器和持久化不攒成一个大型提交。测试文件和验证材料不包含用户的真实存档。
+Keep each commit focused on one independently reviewable change. Do not bundle the interface, catalogs, parsers, and persistence into one large commit. Never include the user's real saves in test fixtures or verification artifacts.
 
-## 参考
+## References
 
 - [Dexie Vue documentation](https://dexie.org/docs/Tutorial/Vue)
 - [Leaflet stable API](https://leafletjs.com/reference-1.9.4.html)
