@@ -8,6 +8,7 @@ const totkGroups = JSON.parse(await readFile('src/games/totk/completion-flags.js
 const mapLocations = new Set(totkGroups.LOCATIONS_VISITED)
 const botwNames = JSON.parse(await readFile('public/labels/botw-en-US.json', 'utf8')).ids
 const lynelEquipment = JSON.parse(await readFile(new URL('./lynel-equipment.json', import.meta.url), 'utf8'))
+const korokGuides = JSON.parse(await readFile(new URL('./botw-korok-guides.json', import.meta.url), 'utf8'))
 const botwQuestIds = new Map(Object.entries(botwNames).filter(([id]) => id.startsWith('QL_')).map(([id, name]) => [name, id.slice(3)]))
 
 // Quest text IDs do not always use the same suffix as the game's completion flags.
@@ -90,6 +91,12 @@ for (const game of ['botw', 'totk']) {
     if (p.key === undefined)
       p.rule = 'manual'
     if (game === 'botw') {
+      if (p.category === 'korok') {
+        const marker = korokGuides.markers[p.id]
+        if (!marker)
+          throw new Error(`Missing BOTW Korok guide marker: ${p.id}`)
+        p.guide = `https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=${marker}`
+      }
       if (p.category === 'lynel' && p.detail === 'Master Mode') {
         p.mode = 'master'
         delete p.detail
@@ -160,4 +167,4 @@ for (const game of ['botw', 'totk']) {
   console.log(game, rows.length, 'points;', rows.filter(p => p.category === 'shrine').length, 'shrines')
 }
 const { source, sha256, points } = JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8'))
-await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, ...lynelEquipment.sources] }, null, 2)}\n`)
+await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, ...lynelEquipment.sources, ...korokGuides.sources] }, null, 2)}\n`)

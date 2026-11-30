@@ -26,6 +26,7 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 
 - [jv-prado/hyrule-tracker](https://github.com/jv-prado/hyrule-tracker) and [LucieTheFool/boomerang-tracker](https://github.com/LucieTheFool/boomerang-tracker) contributors — community map metadata, adapted under the MIT license.
 - [ZeldaMods BOTW Object Map](https://objmap.zeldamods.org/) and [TOTK Object Map](https://objmap-totk.zeldamods.org/) — map imagery and game-data research.
+- [Zelda Dungeon maps](https://github.com/zeldadungeon/maps) and [botw-unexplored](https://github.com/lud99/botw-unexplored) — external Korok marker-ID references; walkthrough text and images remain on the external site.
 - [Zelda Xtreme](https://www.zeldaxtreme.com/tears-of-the-kingdom/map/) — reference artwork for the game-asset exploration SVGs.
 - [marcrobledo/savegame-editors](https://github.com/marcrobledo/savegame-editors), MrCheeze and McSpazzy — save-format and completion-flag research.
 - [zephenryus](https://gist.github.com/zephenryus/e46c797ccecf6134d4245bb9f2e5e2a5) and [Peter Marheine](https://www.taricorp.net/2023/totk-footprints/) — BOTW and TOTK Hero’s Path format research.

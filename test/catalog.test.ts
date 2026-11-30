@@ -37,6 +37,18 @@ describe('bundled catalogs', () => {
     expect(chests.filter(point => point.name === 'Ruby').some(point => !isExChest('botw', point))).toBe(true)
     expect(read('totk').some(point => isExChest('totk', point))).toBe(false)
   })
+  it('links each BOTW Korok to its own external map marker, including nearby puzzles', () => {
+    const koroks = read('botw').filter(point => point.category === 'korok')
+    expect(koroks).toHaveLength(900)
+    expect(new Set(koroks.map(point => point.guide)).size).toBe(900)
+    for (const point of koroks) {
+      const url = new URL(point.guide!)
+      expect(url.origin + url.pathname).toBe('https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/')
+      expect(url.searchParams.get('m')).toMatch(/^Seed\d{3}$/)
+    }
+    for (const [id, marker] of Object.entries({ H23: 'Seed388', L17: 'Seed078', L18: 'Seed558', X05: 'Seed356', X06: 'Seed357', X08: 'Seed788', X09: 'Seed318' }))
+      expect(koroks.find(point => point.id === `korok:${id}`)?.guide).toBe(`https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=${marker}`)
+  })
   it('links all 166 TOTK shrine chests to parents and individual save flags', () => {
     const points = read('totk')
     const shrines = new Set(points.filter(p => p.category === 'shrine').map(p => p.id))

@@ -48,6 +48,18 @@
       "source": "https://radar.zeldamods.org/obj/MainField/A-5/1309263371",
       "sha256": "c12862fa902cc719702786e30a49dfa4e9d4b4cea1db7d54c74bd0345e6197d5",
       "note": "ArrowName is NormalArrow; the list endpoint omits ordinary arrows."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/lud99/botw-unexplored/master/source/Data.cpp",
+      "sha256": "b26fcce66a26694947da6492aedfda52a4a18adeee96f69736e79df4d804fa4b",
+      "note": "Factual save-flag to Zelda Dungeon marker-ID correspondence; no walkthrough text or images included."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldadungeon/maps/develop/public/botw/markers/seeds.json",
+      "sha256": "b1a86f83fee21d122d3340b271465ce4e2c6ec0d06e548d64e78c509acfd91bb",
+      "note": "All 900 destination IDs and coordinates cross-checked against the destination map."
     }
   ]
 }
