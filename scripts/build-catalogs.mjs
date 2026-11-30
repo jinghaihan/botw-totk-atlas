@@ -93,9 +93,12 @@ for (const game of ['botw', 'totk']) {
     if (game === 'botw') {
       if (p.category === 'korok') {
         const marker = korokGuides.markers[p.id]
-        if (!marker)
+        if (korokGuides.unresolved[p.id])
+          delete p.guide
+        else if (!marker)
           throw new Error(`Missing BOTW Korok guide marker: ${p.id}`)
-        p.guide = `https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=${marker}`
+        else
+          p.guide = `https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=${marker}`
       }
       if (p.category === 'lynel' && p.detail === 'Master Mode') {
         p.mode = 'master'
