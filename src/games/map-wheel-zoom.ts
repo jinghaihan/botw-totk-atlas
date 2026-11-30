@@ -13,6 +13,7 @@ export function attachMapWheelZoom(map: Map) {
   let direction = 0
   let flying = false
   let applying = false
+  let settledZoom = map.getZoom()
 
   function cancel() {
     if (applying)
@@ -25,14 +26,24 @@ export function attachMapWheelZoom(map: Map) {
     target = map.getZoom()
   }
   function finish() {
+    // An interrupted flyTo can end a pan without emitting zoomend.
+    if (map.getZoom() !== settledZoom)
+      map.fire('zoomend')
     flying = false
     direction = 0
   }
+  function zoomEnd() {
+    settledZoom = map.getZoom()
+  }
   function pointerDown() {
-    const animating = flying
+    const animating = flying || map.getZoom() !== settledZoom
     cancel()
-    if (animating)
+    if (animating) {
       map.stop()
+      // Settle cluster levels before dragging or refreshing markers.
+      finish()
+      map.fire('moveend')
+    }
   }
   function draw() {
     frame = undefined
@@ -68,14 +79,17 @@ export function attachMapWheelZoom(map: Map) {
   }
 
   container.addEventListener('wheel', wheel, { passive: false })
-  container.addEventListener('pointerdown', pointerDown)
+  // Run before Leaflet's drag handler can stop the animation.
+  container.addEventListener('pointerdown', pointerDown, { capture: true })
   map.on('movestart', cancel)
+  map.on('zoomend', zoomEnd)
   map.on('moveend', finish)
   return () => {
     cancel()
     container.removeEventListener('wheel', wheel)
-    container.removeEventListener('pointerdown', pointerDown)
+    container.removeEventListener('pointerdown', pointerDown, { capture: true })
     map.off('movestart', cancel)
+    map.off('zoomend', zoomEnd)
     map.off('moveend', finish)
   }
 }

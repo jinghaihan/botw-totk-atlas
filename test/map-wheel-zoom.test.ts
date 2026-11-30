@@ -54,6 +54,7 @@ function fixture() {
     getZoomScale: (target: number) => 2 ** (target - zoom),
     containerPointToLatLng: (p: { x: number, y: number }) => ({ lat: p.y, lng: p.x }),
     stop: vi.fn(),
+    fire: vi.fn((name: string) => events.dispatchEvent(new Event(name))),
     flyTo: fly,
     mouseEventToContainerPoint: () => point(630, 310),
     on: (name: string, listener: EventListener) => events.addEventListener(name, listener),
@@ -137,6 +138,44 @@ describe('map wheel interaction', () => {
     advance()
     f.container.dispatchEvent(new Event('pointerdown'))
     expect(f.map.stop).toHaveBeenCalledOnce()
+  })
+  it('settles an interrupted fractional zoom before a pan refreshes clusters', () => {
+    const f = fixture()
+    let clusterZoom = 4
+    const refresh = vi.fn(() => {
+      expect(clusterZoom).toBe(Math.round(f.map.getZoom()))
+      expect(f.map.stop).toHaveBeenCalledOnce()
+    })
+    f.events.addEventListener('zoomend', () => {
+      clusterZoom = Math.round(f.map.getZoom())
+    })
+    f.events.addEventListener('moveend', refresh)
+    f.wheel(300)
+    advance()
+    f.setZoom(2.8)
+    f.container.dispatchEvent(new Event('pointerdown'))
+    expect(refresh).toHaveBeenCalledOnce()
+    f.events.dispatchEvent(new Event('moveend'))
+    expect(refresh).toHaveBeenCalledTimes(2)
+    expect(clusterZoom).toBe(3)
+    expect(f.map.fire.mock.calls.map(([name]) => name)).toEqual(['zoomend', 'moveend'])
+  })
+  it('synchronizes clusters when another pan interrupts a zoom without pointer input', () => {
+    const f = fixture()
+    let clusterZoom = 4
+    f.events.addEventListener('zoomend', () => {
+      clusterZoom = Math.round(f.map.getZoom())
+    })
+    const refresh = vi.fn(() => expect(clusterZoom).toBe(Math.round(f.map.getZoom())))
+    f.events.addEventListener('moveend', refresh)
+    f.wheel(300)
+    advance()
+    f.setZoom(2.8)
+    f.events.dispatchEvent(new Event('movestart'))
+    f.events.dispatchEvent(new Event('moveend'))
+    expect(refresh).toHaveBeenCalledOnce()
+    expect(clusterZoom).toBe(3)
+    expect(f.map.fire).toHaveBeenCalledExactlyOnceWith('zoomend')
   })
   it('respects map limits, synchronizes after animation, and releases listeners on unmount', () => {
     const f = fixture()
