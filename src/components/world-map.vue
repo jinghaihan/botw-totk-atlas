@@ -9,13 +9,14 @@ import { pointCategoryLabel } from '@/games/catalog'
 import { explorationIcons, pointIconName } from '@/games/category-icons'
 import { isExChest } from '@/games/chests'
 import { HeroPathLayer } from '@/games/hero-path-layer'
+import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
 import { tr as t } from '@/modules/i18n'
 import HeroPathPlayer from './hero-path-player.vue'
 import '@/assets/hero-path.css'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
 
-const props = defineProps<{ game: GameId, layer: MapLayer, rows: ProgressRow[], focus?: [number, number], focusOffset?: number, preserveZoom?: boolean, heroPath?: HeroPath, heroPathVisible?: boolean, active: boolean, panelOpen: boolean }>()
+const props = defineProps<{ game: GameId, layer: MapLayer, rows: ProgressRow[], focus?: [number, number], focusOffset?: number, heroPath?: HeroPath, heroPathVisible?: boolean, active: boolean, panelOpen: boolean }>()
 const emit = defineEmits<{ select: [id: string], playbackLayer: [layer: MapLayer] }>()
 const host = ref<HTMLElement>()
 const zoomHost = ref<HTMLElement>()
@@ -29,6 +30,7 @@ let observer: ResizeObserver | undefined
 let alive = true
 let focusMarker: L.CircleMarker | undefined
 let trail: HeroPathLayer | undefined
+let detachWheelZoom: (() => void) | undefined
 const compact = useMediaQuery('(max-width: 760px)')
 const pointsVisible = ref(true)
 const controlsOpen = ref(false)
@@ -135,7 +137,7 @@ function locate() {
   focusMarker?.remove()
   if (!map || !props.focus)
     return
-  map.setView(worldToMap(props.focus), props.preserveZoom ? map.getZoom() : Math.max(map.getZoom(), 6))
+  map.panTo(worldToMap(props.focus), { animate: false })
   if (props.focusOffset)
     map.panBy([0, props.focusOffset], { animate: false })
   focusMarker = L.circleMarker(worldToMap(props.focus), { radius: 15, color: '#e2cb8e', fillOpacity: 0, weight: 2, interactive: false }).addTo(map)
@@ -168,9 +170,8 @@ onMounted(async () => {
   if (!alive)
     return
   const crs = { ...L.CRS.Simple, transformation: new L.Transformation(1 / 64, 93.75, -1 / 64, 78.125) }
-  const wheelPixels = (/Mac/.test(navigator.platform) ? 7.5 : 22.5) / window.devicePixelRatio
-  // Leaflet ignores further wheel input during its discrete zoom animation.
-  map = L.map(host.value, { crs, center: [0, 0], zoom: 3.5, zoomSnap: 0, zoomDelta: 1, zoomAnimation: false, wheelPxPerZoomLevel: wheelPixels, wheelDebounceTime: 20, minZoom: 2, maxZoom: 9, preferCanvas: true, zoomControl: false, maxBounds: [[-5700, -6700], [5700, 6700]], maxBoundsViscosity: 0.8 })
+  map = L.map(host.value, { crs, center: [0, 0], zoom: 3.5, zoomSnap: 0, zoomDelta: 1, zoomAnimation: false, scrollWheelZoom: false, minZoom: 2, maxZoom: 9, preferCanvas: true, zoomControl: false, maxBounds: [[-5700, -6700], [5700, 6700]], maxBoundsViscosity: 0.8 })
+  detachWheelZoom = attachMapWheelZoom(map)
   map.createPane('atlas-background').style.zIndex = '150'
   const pathPane = map.createPane('hero-path')
   pathPane.style.zIndex = '350'
@@ -200,6 +201,7 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   alive = false
   observer?.disconnect()
+  detachWheelZoom?.()
   map?.remove()
 })
 </script>
