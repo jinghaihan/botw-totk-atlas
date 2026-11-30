@@ -24,7 +24,7 @@ const chineseCatalogTerms = new Map<string, MessageKey>([
   ['Zonai Device Dispenser', 'category.dispenser'],
 ])
 const cache = new Map<string, Promise<Labels>>()
-export function loadGameLabels(game: GameId, locale: string) {
+function loadGameLabels(game: GameId, locale: string) {
   // The current game-text source has no Korean records; use its English names.
   const key = `${game}-${locale === 'ko-KR' ? 'en-US' : locale}`
   if (!cache.has(key)) {

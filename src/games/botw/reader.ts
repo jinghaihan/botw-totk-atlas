@@ -4,9 +4,7 @@ import { AppError } from '@/domain/errors'
 import { masterCycleName, progressLabels } from '@/domain/game'
 import flags from './completion-flags.json'
 
-export type BotwSnapshot = GameSnapshot
-
-export async function readBotwSave(buffer: ArrayBuffer, filename: string): Promise<BotwSnapshot> {
+export async function readBotwSave(buffer: ArrayBuffer, filename: string): Promise<GameSnapshot> {
   const view = new DataView(buffer)
   if (view.byteLength < 100_000 || view.byteLength > 4_000_000 || view.getUint32(4, true) !== 0xFFFFFFFF)
     throw new AppError('error.select-botw-save')

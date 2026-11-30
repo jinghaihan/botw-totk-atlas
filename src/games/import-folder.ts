@@ -1,7 +1,7 @@
 import type { GameId, GameMode } from '@/domain/game'
 import * as CRC32 from 'crc-32'
 
-export interface SaveCandidate {
+interface SaveCandidate {
   file: File
   path: string
   game: GameId

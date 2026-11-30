@@ -4,7 +4,7 @@ export default defineConfig({
   catalogRules: mergeCatalogRules([
     {
       name: 'dev',
-      match: ['bumpp', 'pncat', 'simple-git-hooks', 'taze', 'typescript'],
+      match: ['bumpp', 'knip', 'pncat', 'simple-git-hooks', 'taze', 'typescript'],
       priority: 20,
     },
     {

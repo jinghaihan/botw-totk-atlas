@@ -29,12 +29,7 @@ export function categoryProgress(rows: ProgressRow[]) {
 export function resolveRows(snapshot: GameSnapshot | undefined, points: CatalogPoint[], annotations: PointAnnotation[]): ProgressRow[] {
   const reader = snapshot ? createProgressReader(snapshot) : undefined
   const annotationsByPoint = new Map(annotations.map(a => [a.pointId, a]))
-  // Index children once; avoid scanning thousands of chests per shrine and filter update.
-  const children = new Map<string, CatalogPoint[]>()
-  for (const p of points) {
-    if (p.parentId)
-      children.set(p.parentId, [...children.get(p.parentId) ?? [], p])
-  }
+  const children = new Map<string, ProgressRow[]>()
   const rows = points.map((point): ProgressRow => {
     const automatic = reader?.status(point)
     let annotation = annotationsByPoint.get(point.id)
@@ -44,15 +39,20 @@ export function resolveRows(snapshot: GameSnapshot | undefined, points: CatalogP
         annotation = alternate
     }
     const status = annotation?.status ?? automatic ?? 'incomplete'
-    return { point, automatic, status, annotation }
+    const row = { point, automatic, status, annotation }
+    if (point.parentId) {
+      const siblings = children.get(point.parentId) ?? []
+      siblings.push(row)
+      children.set(point.parentId, siblings)
+    }
+    return row
   })
-  const byId = new Map(rows.map(row => [row.point.id, row]))
   for (const row of rows) {
     if (row.point.category !== 'shrine')
       continue
     const contents = children.get(row.point.id) ?? []
     if (contents.length) {
-      const opened = contents.filter(point => byId.get(point.id)?.status === 'complete').length
+      const opened = contents.filter(row => row.status === 'complete').length
       row.chests = { total: contents.length, opened, complete: opened === contents.length }
     }
     else if (reader) {
@@ -62,7 +62,7 @@ export function resolveRows(snapshot: GameSnapshot | undefined, points: CatalogP
   return rows
 }
 
-export function filterRows(rows: ProgressRow[], view: Omit<ProfileView, 'profileId'>) {
+export function filterRows(rows: ProgressRow[], view: Omit<ProfileView, 'profileId'>, activeId?: string) {
   const query = view.search.trim().toLocaleLowerCase()
   return rows.filter((row) => {
     const p = row.point
@@ -72,7 +72,8 @@ export function filterRows(rows: ProgressRow[], view: Omit<ProfileView, 'profile
       return false
     if (query && !`${p.name} ${(p.aliases ?? []).join(' ')} ${p.id} ${p.detail ?? ''} ${p.region ?? ''}`.toLocaleLowerCase().includes(query))
       return false
-    if (view.status === 'incomplete' && row.status === 'complete')
+    // Keep the active point available for an immediate correction after marking it complete.
+    if (view.status === 'incomplete' && row.status === 'complete' && p.id !== activeId)
       return false
     return true
   })

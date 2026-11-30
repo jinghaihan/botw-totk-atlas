@@ -7,6 +7,24 @@ import { snapshot } from './helpers/snapshot'
 
 const view = { categories: null, status: 'all' as const, layer: 'surface' as const, search: '' }
 describe('exploration filters', () => {
+  it('retains the active completed point until another point is selected', () => {
+    const points: CatalogPoint[] = [
+      { id: 'a', name: 'Active point', category: 'shrine', at: [0, 0] },
+      { id: 'b', name: 'Next point', category: 'shrine', at: [1, 1] },
+      { id: 'c', name: 'Earlier completed point', category: 'shrine', at: [2, 2] },
+    ]
+    const annotations = ['a', 'c'].map(pointId => ({ profileId: 'profile', pointId, status: 'complete' as const, updatedAt: '2026-11-30T00:00:00Z' }))
+    const rows = resolveRows(undefined, points, annotations)
+    const unfinished = { ...view, status: 'incomplete' as const }
+    expect(filterRows(rows, unfinished).map(row => row.point.id)).toEqual(['b'])
+    expect(filterRows(rows, unfinished, 'a').map(row => row.point.id)).toEqual(['a', 'b'])
+    expect(filterRows(rows, unfinished, 'a')[0]?.status).toBe('complete')
+    expect(filterRows(rows, view, 'a').map(row => row.point.id)).toEqual(['a', 'b', 'c'])
+    expect(filterRows(rows, unfinished, 'b').map(row => row.point.id)).toEqual(['b'])
+    const reverted = resolveRows(undefined, points, annotations.filter(record => record.pointId !== 'a'))
+    expect(filterRows(reverted, unfinished, 'a')[0]?.status).toBe('incomplete')
+    expect(filterRows(rows, { ...unfinished, categories: ['chest'] }, 'a')).toEqual([])
+  })
   it('distinguishes all categories, a subset and no categories', () => {
     const rows = resolveRows(undefined, [{ id: 'a', name: 'a', category: 'shrine', at: [0, 0] }, { id: 'b', name: 'b', category: 'chest', at: [1, 1] }], [])
     expect(filterRows(rows, view)).toHaveLength(2)

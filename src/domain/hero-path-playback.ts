@@ -1,6 +1,6 @@
 import type { HeroPath, HeroPathSegment } from '@/games/hero-path'
 
-export interface HeroPathRange {
+interface HeroPathRange {
   segment: HeroPathSegment
   start: number
   end: number

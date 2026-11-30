@@ -85,26 +85,30 @@ async function openPathControls() {
 const points = computed(() => catalog.value.map(gameLabels.localize))
 const rows = computed(() => resolveRows(props.profile?.snapshot, points.value, annotations.value))
 const explorationRows = computed(() => trackableRows(rows.value).filter(row => row.point.at))
-const categories = computed(() => [...new Set(explorationRows.value.map(row => row.point.category))].sort((a, b) => categoryName(a).localeCompare(categoryName(b), currentLocale.value)))
+const categories = computed(() => {
+  const available = new Set(explorationRows.value.map(row => row.point.category))
+  return [
+    ...categoryDisplayOrder.filter(id => available.delete(id)),
+    ...[...available].sort((a, b) => categoryName(a).localeCompare(categoryName(b), currentLocale.value)),
+  ]
+})
 const activeView = computed(() => ({ ...view.value, search: panelTab.value === 'results' ? view.value.search : '' }))
-const filtered = computed(() => filterRows(explorationRows.value, activeView.value))
+const filtered = computed(() => filterRows(explorationRows.value, activeView.value, selected.value))
 const categoryProgress = computed(() => countProgress(rows.value))
-function formatCategoryProgress(category: string) {
-  const count = categoryProgress.value.get(category)
-  return count ? `${count.done.toLocaleString(currentLocale.value)} / ${count.total.toLocaleString(currentLocale.value)}` : ''
-}
 const pageCount = computed(() => Math.ceil(filtered.value.length / pageSize))
 const paged = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
 const current = computed(() => rows.value.find(r => r.point.id === selected.value))
 const children = computed(() => rows.value.filter(r => r.point.parentId === selected.value))
 
-const categoryOrder = computed(() => [...categoryDisplayOrder.filter(id => categories.value.includes(id)), ...categories.value.filter(id => !categoryDisplayOrder.includes(id))])
-const categoryItems = computed(() => categoryOrder.value.map(id => ({
-  id,
-  label: categoryName(id),
-  icon: categoryIcon(props.game, id),
-  progress: categoryProgress.value.has(id) ? formatCategoryProgress(id) : '',
-})))
+const categoryItems = computed(() => categories.value.map((id) => {
+  const count = categoryProgress.value.get(id)
+  return {
+    id,
+    label: categoryName(id),
+    icon: categoryIcon(props.game, id),
+    progress: count ? `${count.done.toLocaleString(currentLocale.value)} / ${count.total.toLocaleString(currentLocale.value)}` : '',
+  }
+}))
 function categoryName(category: string) {
   return categoryLabel(props.game, category)
 }
@@ -133,9 +137,9 @@ async function load() {
       view.value = defaultView(profileId ?? (`browse:${props.game}`))
     }
     if (view.value.categories?.length) {
-      const available = new Set(trackableRows(resolveRows(undefined, data, [])).filter(row => row.point.at).map(row => row.point.category))
-      const selected = view.value.categories.filter(category => available.has(category))
-      view.value.categories = selected.length ? selected : defaultView(view.value.profileId).categories
+      const available = new Set(categories.value)
+      const selectedCategories = view.value.categories.filter(category => available.has(category))
+      view.value.categories = selectedCategories.length ? selectedCategories : defaultView(view.value.profileId).categories
     }
     page.value = 1
   }
@@ -151,13 +155,6 @@ async function load() {
 watch(() => [props.profile?.id, props.profile?.updatedAt, props.game, props.mode], load, { immediate: true })
 watch(() => [view.value.search, view.value.categories?.join(), view.value.layer, view.value.status], () => {
   page.value = 1
-})
-watch(() => view.value.status, (status) => {
-  if (status === 'incomplete' && current.value?.status === 'complete') {
-    selected.value = ''
-    focus.value = undefined
-    detailOpen.value = false
-  }
 })
 watch(pageCount, count => page.value = Math.min(page.value, Math.max(1, count)))
 watch(page, () => {
@@ -188,35 +185,10 @@ function select(id: string, fromChecklist = false) {
     focus.value = [...target.at]
   }
 }
-async function save(annotation: PointAnnotation) {
-  const { pointId, profileId } = annotation
-  if (props.profile?.id !== profileId || saving.has(pointId))
-    return
-  saving.add(pointId)
-  error.value = undefined
-  try {
-    const record = await putAnnotation(annotation)
-    if (props.profile?.id !== profileId)
-      return
-    const others = annotations.value.filter(record => record.pointId !== pointId)
-    annotations.value = record ? [...others, record] : others
-    if (selected.value === pointId) {
-      if (!filtered.value.some(row => row.point.id === pointId))
-        focus.value = undefined
-      detailOpen.value = false
-    }
-  }
-  catch (e) {
-    error.value = AppError.from(e, 'error.annotation-save')
-  }
-  finally {
-    saving.delete(pointId)
-  }
-}
 async function toggleChecklistCompletion(row: ProgressRow) {
   const profileId = props.profile?.id
   const pointId = row.point.id
-  if (creatingProfile.value)
+  if (creatingProfile.value || saving.has(pointId))
     return
   if (!profileId) {
     creatingProfile.value = true
@@ -231,11 +203,8 @@ async function toggleChecklistCompletion(row: ProgressRow) {
         await db.views.put({ ...savedView, profileId: profile.id })
         return profile
       })
-      if (revision === generation) {
+      if (revision === generation)
         emit('profileCreated', profile)
-        if (selected.value === pointId)
-          detailOpen.value = false
-      }
       await nextTick()
     }
     catch (e) {
@@ -246,8 +215,22 @@ async function toggleChecklistCompletion(row: ProgressRow) {
     }
     return
   }
-  const status = row.status === 'incomplete' ? 'complete' : row.automatic === 'complete' ? 'incomplete' : undefined
-  await save({ profileId, pointId, status, updatedAt: new Date().toISOString() })
+  saving.add(pointId)
+  error.value = undefined
+  try {
+    const status = row.status === 'incomplete' ? 'complete' : row.automatic === 'complete' ? 'incomplete' : undefined
+    const record = await putAnnotation({ profileId, pointId, status, updatedAt: new Date().toISOString() })
+    if (props.profile?.id !== profileId)
+      return
+    const others = annotations.value.filter(record => record.pointId !== pointId)
+    annotations.value = record ? [...others, record] : others
+  }
+  catch (e) {
+    error.value = AppError.from(e, 'error.annotation-save')
+  }
+  finally {
+    saving.delete(pointId)
+  }
 }
 </script>
 
