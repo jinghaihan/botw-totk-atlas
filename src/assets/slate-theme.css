@@ -37,13 +37,13 @@ html[data-game='botw'] .header-tools {
   background: #1e2125ed;
   border-color: #b6b28a42;
   box-shadow:
-    0 12px 35px #0e0f1155,
-    0 1px 3px #0e0f1166;
+    0 4px 16px #0e0f1133,
+    0 1px 3px #0e0f1140;
 }
 .exploration-heading {
   border-bottom: 1px solid #afb39314;
-  padding-bottom: 19px;
-  margin-bottom: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 8px;
 }
 .exploration-heading h1,
 .point-detail h2 {
@@ -183,23 +183,6 @@ html[data-game='botw'] .category-symbol {
 }
 .point-detail .detail-copy {
   color: #8e96a2;
-}
-.shrine-chest-summary {
-  background: #d8bd7f0a;
-  border-color: #d8bd7f29;
-}
-.shrine-chest-summary strong {
-  color: var(--ink);
-}
-.shrine-chest-summary div span {
-  color: var(--muted);
-}
-.shrine-chest-summary b {
-  color: var(--gold);
-}
-.child-list button {
-  border-color: var(--line);
-  color: var(--gold);
 }
 .button.primary {
   background: #cdb887;

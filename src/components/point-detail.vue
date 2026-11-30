@@ -14,6 +14,7 @@ const open = defineModel<boolean>('open', { required: true })
 const category = computed(() => props.row ? pointCategoryLabel(props.game, props.row.point) : '')
 const region = computed(() => props.row?.point.regionLabel ?? props.row?.point.region ?? t('game.hyrule'))
 const guideUrl = computed(() => pointGuideUrl(props.row?.point.guide))
+const openedChests = computed(() => props.children.filter(child => child.status === 'complete').length)
 </script>
 
 <template>
@@ -40,16 +41,23 @@ const guideUrl = computed(() => pointGuideUrl(props.row?.point.guide))
           <div><dt>{{ t('equipment.weapon-type') }}</dt><dd>{{ row.point.equipmentLabel.weapon }}</dd></div>
           <div><dt>{{ t('equipment.arrows') }}</dt><dd>{{ row.point.equipmentLabel.arrow }}</dd></div>
         </dl>
-        <div v-if="row.chests?.complete !== undefined" class="shrine-chest-summary">
-          <span :class="categoryIcon(game, 'chest')" aria-hidden="true" /><div><strong>{{ t('point.shrine-chests') }}</strong><span>{{ row.chests.complete ? t('status.chests-all-opened') : t('status.chests-not-all-opened') }}</span></div><b v-if="row.chests.total !== null">{{ row.chests.opened }} / {{ row.chests.total }}</b>
-        </div>
-        <div v-if="children.length" class="child-list">
+        <section v-if="children.length" class="shrine-chests" :aria-label="t('point.shrine-chests')">
+          <div v-if="children.length > 1" class="shrine-chests-heading">
+            <h3>{{ t('point.shrine-chests') }}</h3>
+            <span>{{ openedChests }} / {{ children.length }}</span>
+          </div>
           <div v-for="child in children" :key="child.point.id" class="shrine-chest-row" :class="{ complete: child.status === 'complete' }">
-            <span>{{ child.point.name }}</span>
+            <span class="shrine-chest-icon" :class="categoryIcon(game, 'chest')" aria-hidden="true" />
+            <span class="shrine-chest-name"><span v-if="children.length === 1 && child.point.name !== categoryLabel(game, 'chest')" class="shrine-chest-label">{{ categoryLabel(game, 'chest') }} · </span>{{ child.point.name }}</span>
             <button type="button" class="icon-button" :disabled="busy" :aria-label="`${t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${child.point.name}`" :title="t(child.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')" @click="emit('toggleComplete', child)">
               <span :class="child.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" aria-hidden="true" />
             </button>
           </div>
+        </section>
+        <div v-else-if="row.chests?.complete !== undefined" class="shrine-chests shrine-chests-heading">
+          <span class="shrine-chest-icon" :class="categoryIcon(game, 'chest')" aria-hidden="true" />
+          <span>{{ t('point.shrine-chests') }}</span>
+          <span class="shrine-chests-total">{{ row.chests.total !== null ? `${row.chests.opened} / ${row.chests.total}` : t(row.chests.complete ? 'status.chests-all-opened' : 'status.chests-not-all-opened') }}</span>
         </div>
         <div v-if="guideUrl || returnToList || showCompletion" class="detail-main-actions">
           <button v-if="returnToList" class="detail-back" @click="emit('back')">

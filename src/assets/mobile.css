@@ -1,7 +1,7 @@
 /* Phone pages use full-width content and a persistent bottom navigation. */
 @media (max-width: 760px) {
   :root {
-    --mobile-nav-height: calc(66px + env(safe-area-inset-bottom));
+    --mobile-nav-height: calc(60px + env(safe-area-inset-bottom));
   }
   .atlas-app,
   .app-frame {
@@ -9,8 +9,8 @@
   }
   .atlas-header {
     inset: 0 0 auto;
-    height: calc(64px + env(safe-area-inset-top));
-    padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+    height: calc(56px + env(safe-area-inset-top));
+    padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -46,7 +46,7 @@
   .mobile-header-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
     pointer-events: auto;
   }
   .mobile-header-actions .icon-button,
@@ -55,20 +55,31 @@
     min-width: 44px;
   }
   .mobile-filter-button {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     padding: 0 12px;
     color: var(--ink);
-    background: #ffffff08;
-    border: 1px solid var(--line);
-    border-radius: 8px;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-control);
     font-size: 13px;
     white-space: nowrap;
   }
+  .mobile-filter-button::before {
+    content: '';
+    position: absolute;
+    inset: 6px 0;
+    z-index: -1;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: #ffffff08;
+  }
   .mobile-filter-button > span {
-    font-size: 17px;
+    font-size: 16px;
   }
   .mobile-navigation {
     position: absolute;
@@ -87,22 +98,22 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    border-radius: 10px;
+    gap: 4px;
+    border-radius: var(--radius-control);
     color: var(--muted);
     background: transparent;
     font-size: 11px;
     font-weight: 500;
   }
   .mobile-navigation button > span {
-    font-size: 22px;
+    font-size: 20px;
   }
   .mobile-navigation button[aria-current='page'] {
     background: #d2bd8a12;
     color: #e5d7b1;
   }
   .map-page {
-    top: calc(64px + env(safe-area-inset-top));
+    top: calc(56px + env(safe-area-inset-top));
     bottom: var(--mobile-nav-height);
   }
   .mobile-list .map-shell {
@@ -122,7 +133,7 @@
   }
   .mobile-list .exploration-heading {
     flex: none;
-    padding: 24px 20px 12px;
+    padding: 16px 16px 8px;
     margin: 0;
     border: 0;
   }
@@ -133,7 +144,7 @@
     display: flex;
     align-items: baseline;
     gap: 12px;
-    font-size: 30px;
+    font-size: 24px;
     text-wrap: nowrap;
   }
   .mobile-list-count {
@@ -151,8 +162,8 @@
     overflow: hidden;
   }
   .mobile-list .atlas-search {
-    height: 46px;
-    margin: 8px 20px 16px;
+    height: 44px;
+    margin: 8px 16px 12px;
     flex: none;
     padding: 0 12px;
   }
@@ -165,12 +176,12 @@
     overflow-y: auto;
   }
   .mobile-list .point-row {
-    min-height: 84px;
-    padding: 12px 20px;
-    gap: 14px;
+    min-height: 72px;
+    padding: 8px 16px;
+    gap: 12px;
   }
   .mobile-list .point-row-details {
-    min-height: 56px;
+    min-height: 44px;
   }
   .mobile-list .point-copy strong {
     font-size: 15px;
@@ -180,7 +191,7 @@
     font-size: 12px;
   }
   .mobile-list .point-symbol {
-    font-size: 26px;
+    font-size: 22px;
   }
   .mobile-list .point-complete {
     width: 44px;
@@ -189,8 +200,8 @@
   }
   .mobile-list .pagination {
     flex: none;
-    padding: 10px 12px;
-    min-height: 64px;
+    padding: 6px 12px;
+    min-height: 56px;
   }
   .mobile-list .pagination button {
     min-width: 40px;
@@ -229,13 +240,13 @@
     inset: auto 0 var(--mobile-nav-height);
     width: 100%;
     max-height: calc(65dvh - var(--mobile-nav-height));
-    padding: 20px;
-    border-radius: 20px 20px 0 0;
+    padding: 16px;
+    border-radius: 12px 12px 0 0;
     background: #222529;
   }
   .point-detail h2 {
     margin: 14px 0 8px;
-    font-size: 27px;
+    font-size: 20px;
   }
   .detail-header,
   .point-detail .detail-meta {
@@ -250,24 +261,24 @@
     padding: 6px 9px;
   }
   .point-detail .detail-main-actions {
-    margin-top: 20px;
-    padding-top: 16px;
+    margin-top: 12px;
+    padding-top: 12px;
     justify-content: space-between;
     gap: 12px;
   }
   .point-detail .button {
-    min-height: 48px;
+    min-height: 44px;
     font-size: 14px;
     margin-left: auto;
   }
   .point-detail .detail-guide {
-    min-height: 48px;
+    min-height: 44px;
   }
   .detail-back {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 48px;
+    min-height: 44px;
     min-width: 0;
     padding: 0;
     background: transparent;
@@ -284,7 +295,7 @@
     width: 100%;
     max-height: calc(100dvh - 48px - env(safe-area-inset-top));
     padding: 0 0 env(safe-area-inset-bottom);
-    border-radius: 22px 22px 0 0;
+    border-radius: 12px 12px 0 0;
     border-bottom: 0;
     display: flex;
     flex-direction: column;
@@ -296,11 +307,11 @@
     flex: none;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 20px 8px;
+    padding: 12px 16px 8px;
   }
   .mobile-sheet-heading h2 {
     margin: 0;
-    font-size: 25px;
+    font-size: 20px;
   }
   .mobile-sheet-heading .icon-button {
     width: 44px;
@@ -316,13 +327,13 @@
     gap: 8px;
   }
   .mobile-sheet .category-tiles button {
-    min-height: 104px;
-    padding: 14px 6px 10px;
-    gap: 8px;
-    border-radius: 10px;
+    min-height: 88px;
+    padding: 10px 6px 8px;
+    gap: 4px;
+    border-radius: var(--radius-control);
   }
   .mobile-sheet .category-symbol {
-    font-size: 29px;
+    font-size: 24px;
   }
   .mobile-sheet .category-tiles strong {
     font-size: 12px;
@@ -341,8 +352,8 @@
     display: flex;
     flex: none;
     justify-content: space-between;
-    margin: 0 20px 12px;
-    padding: 12px 0 16px;
+    margin: 0 16px 8px;
+    padding: 4px 0 12px;
     border-bottom: 1px solid var(--line);
     font-size: 14px;
   }
@@ -360,12 +371,12 @@
   }
   .mobile-sheet-footer {
     flex: none;
-    padding: 12px 20px 16px;
+    padding: 12px 16px 16px;
     border-top: 1px solid var(--line);
   }
   .mobile-sheet-footer .button {
     width: 100%;
-    min-height: 48px;
+    min-height: 44px;
     font-size: 14px;
   }
   .mobile-menu-actions {
@@ -377,8 +388,8 @@
     align-items: center;
     gap: 14px;
     width: 100%;
-    min-height: 56px;
-    padding: 12px;
+    min-height: 48px;
+    padding: 8px 12px;
     color: var(--ink);
     background: transparent;
     font-size: 15px;
@@ -387,7 +398,7 @@
   .mobile-menu-actions button > span,
   .mobile-language > span > span {
     color: var(--accent-strong);
-    font-size: 21px;
+    font-size: 18px;
     flex: none;
   }
   .mobile-menu-actions button:hover {
@@ -428,7 +439,7 @@
     display: none;
   }
   .journal-heading h1 {
-    font-size: 32px;
+    font-size: 26px;
   }
   .journal-heading p {
     font-size: 13px;
@@ -450,11 +461,46 @@
     font-size: 11px;
     line-height: 1.7;
   }
+  .dialog-content {
+    padding: 20px;
+  }
+  .manager-dialog {
+    width: calc(100vw - 24px);
+    padding: 16px;
+  }
+  .profile-manager-header h2 {
+    font-size: 18px;
+  }
+  .profile-manager-controls {
+    gap: 0;
+  }
+  .dialog-content .toolbar-control,
+  .dialog-content .icon-button,
+  .shrine-chest-row .icon-button {
+    min-width: 44px;
+    height: 44px;
+  }
+  .dialog-content input,
+  .dialog-content .button,
+  .dialog-content .filter-trigger {
+    min-height: 44px;
+    height: 44px;
+  }
+  .dialog-content input {
+    font-size: 16px;
+  }
+  .select-item {
+    min-height: 44px;
+  }
   .app-error {
-    top: 72px;
+    top: 64px;
   }
 }
 @media (max-width: 359px) {
+  .profile-manager-controls .toolbar-control {
+    min-width: 36px;
+    padding-inline: 6px;
+  }
   .progress-grid {
     grid-template-columns: 1fr;
   }
