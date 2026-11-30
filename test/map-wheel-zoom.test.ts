@@ -60,9 +60,9 @@ function fixture() {
     off: (name: string, listener: EventListener) => events.removeEventListener(name, listener),
   }
   const remove = attachMapWheelZoom(map as unknown as LeafletMap)
-  function wheel(deltaY: number, deltaMode = 0) {
+  function wheel(deltaY: number, deltaMode = 0, ctrlKey = false) {
     const event = new Event('wheel', { cancelable: true })
-    Object.assign(event, { deltaY, deltaMode })
+    Object.assign(event, { deltaY, deltaMode, ctrlKey })
     container.dispatchEvent(event)
     return event
   }
@@ -80,6 +80,22 @@ function fixture() {
 }
 
 describe('map wheel interaction', () => {
+  it('handles pinch scale independently of ordinary scrolling and event rate', () => {
+    const pinch = fixture()
+    const continuousPinch = fixture()
+    const scroll = fixture()
+    const delta = -100 * Math.log(2)
+    pinch.wheel(delta, 0, true)
+    for (let i = 0; i < 10; i++) {
+      continuousPinch.wheel(delta / 10, 0, true)
+      advance()
+    }
+    scroll.wheel(delta)
+    advance()
+    for (const f of [pinch, continuousPinch])
+      expect(f.fly.mock.calls.at(-1)?.[1]).toBeCloseTo(4.5, 5)
+    expect(scroll.fly.mock.calls.at(-1)?.[1]).toBeCloseTo(3.5 - delta / 200, 5)
+  })
   it('gives the same target for equal scroll distances across wheel event rates and units', () => {
     const mouse = fixture()
     const trackpad = fixture()

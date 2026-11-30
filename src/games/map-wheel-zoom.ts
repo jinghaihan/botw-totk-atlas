@@ -2,6 +2,8 @@ import type { Map, Point } from 'leaflet'
 
 // Wheel deltas are CSS pixels, independent of screen density and operating system.
 const pixelsPerLevel = 200
+// Browser pinch gestures arrive as Ctrl+wheel with smaller, logarithmic deltas.
+const pinchPixelsPerLevel = 100 * Math.LN2
 
 export function attachMapWheelZoom(map: Map) {
   const container = map.getContainer()
@@ -58,7 +60,8 @@ export function attachMapWheelZoom(map: Map) {
     if (direction && direction !== nextDirection)
       target = map.getZoom()
     direction = nextDirection
-    target = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), target - pixels / pixelsPerLevel))
+    const sensitivity = event.ctrlKey ? pinchPixelsPerLevel : pixelsPerLevel
+    target = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), target - pixels / sensitivity))
     anchor = map.mouseEventToContainerPoint(event)
     if (frame === undefined)
       frame = requestAnimationFrame(draw)
