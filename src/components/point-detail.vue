@@ -36,9 +36,6 @@ const guideUrl = computed(() => pointGuideUrl(props.row?.point.guide))
         <p v-if="row.point.detail && row.point.detail !== category && row.point.detail !== categoryLabel(game, row.point.category) && row.point.detail !== region" class="detail-copy">
           {{ row.point.detail }}
         </p>
-        <a v-if="guideUrl" :href="guideUrl" target="_blank" rel="noopener noreferrer" class="detail-guide">
-          {{ t('point.guide') }}<span class="i-lucide:external-link" aria-hidden="true" />
-        </a>
         <dl v-if="row.point.equipmentLabel" class="detail-equipment">
           <div><dt>{{ t('equipment.weapon-type') }}</dt><dd>{{ row.point.equipmentLabel.weapon }}</dd></div>
           <div><dt>{{ t('equipment.arrows') }}</dt><dd>{{ row.point.equipmentLabel.arrow }}</dd></div>
@@ -54,10 +51,13 @@ const guideUrl = computed(() => pointGuideUrl(props.row?.point.guide))
             </button>
           </div>
         </div>
-        <div v-if="returnToList || showCompletion" class="detail-main-actions">
+        <div v-if="guideUrl || returnToList || showCompletion" class="detail-main-actions">
           <button v-if="returnToList" class="detail-back" @click="emit('back')">
             <span class="i-lucide:arrow-left" aria-hidden="true" />{{ t('mobile.back-to-list') }}
           </button>
+          <a v-if="guideUrl" :href="guideUrl" target="_blank" rel="noopener noreferrer" class="detail-guide">
+            {{ t('point.guide') }}<span class="i-lucide:external-link" aria-hidden="true" />
+          </a>
           <button v-if="showCompletion" class="button primary" :disabled="busy" @click="emit('toggleComplete', row)">
             <span class="detail-action-icon" :class="row.status === 'complete' ? 'i-lucide:rotate-ccw' : 'i-lucide:check'" aria-hidden="true" />
             <span class="detail-action-label">{{ row.status === 'complete' ? t('point.mark-incomplete') : t('point.mark-complete') }}</span>

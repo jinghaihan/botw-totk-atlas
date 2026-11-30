@@ -839,7 +839,9 @@ button:hover:not(:disabled) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: 34px;
+  min-width: 0;
+  margin-right: auto;
   color: var(--accent-strong);
   font-size: 13px;
   text-decoration: underline;
@@ -979,7 +981,9 @@ button:hover:not(:disabled) {
 }
 .detail-main-actions {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 12px;
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
