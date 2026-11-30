@@ -170,7 +170,8 @@
     "close": "關閉點位詳情",
     "mark-complete": "標為已完成",
     "mark-incomplete": "標為未完成",
-    "shrine-chests": "神廟寶箱"
+    "shrine-chests": "神廟寶箱",
+    "guide": "查看攻略"
   },
   "profile": {
     "backup": "備份",

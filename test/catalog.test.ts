@@ -74,6 +74,7 @@ describe('bundled catalogs', () => {
       expect(normal.filter(point => point.category === 'lynel')).toHaveLength(22)
       expect(master.filter(point => point.category === 'lynel')).toHaveLength(23)
       expect(unspecified.filter(point => point.category === 'lynel')).toHaveLength(22)
+      expect(normal.find(point => point.id === 'shrine:Dungeon118')?.guide).toBe('https://www.zeldadungeon.net/wiki/To_Quomo_Shrine')
       expect(normal.some(point => point.id === 'lynel:1288562591')).toBe(false)
       expect(master.find(point => point.id === 'lynel:1288562591')?.mode).toBe('master')
       expect(master.find(point => point.id === 'lynel:1288562591')?.equipment).toEqual({ weaponType: 'two-handed', arrow: 'BombArrow_A' })

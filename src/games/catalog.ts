@@ -19,6 +19,7 @@ const point = z.object({
   rule: z.enum(['positive', 'boolean', 'guid', 'enum', 'manual']).optional(),
   values: z.array(z.string()).optional(),
   detail: z.string().optional(),
+  guide: z.string().optional(),
   interior: z.boolean().optional(),
   parentId: z.string().optional(),
   region: z.string().optional(),

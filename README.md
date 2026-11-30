@@ -1,6 +1,6 @@
-# botw-totk-atlas
+# botw-totk-tracker
 
-A local-first exploration atlas for **Breath of the Wild** and **Tears of the Kingdom**.
+A local-first exploration and collection tracker for **Breath of the Wild** and **Tears of the Kingdom**.
 
 Mark progress by hand, keep separate profiles for each playthrough, and find what remains on a map or checklist. Optionally import a save to update progress in bulk. Saves are read in the browser and are never modified or uploaded.
 
@@ -17,6 +17,7 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 - Browse both maps without a save, or create a profile and mark progress by hand.
 - Track shrines, treasure chests, Koroks, quests, and other collection records. Updating a profile from a save preserves manual marks for points whose progress cannot be read from that save.
 - View shrine chest contents and mark each chest independently of shrine completion. Track records without map coordinates, such as compendium entries and recipes, from the collection page.
+- Open linked objective guides from point details.
 - Check Lynel weapon types and arrows in point details, or search for them in the checklist.
 - Export and restore individual profiles or all profiles as JSON.
 - English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interfaces, with official localized game names where available.

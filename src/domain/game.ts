@@ -28,6 +28,7 @@ export interface CatalogPoint {
   key?: string | number
   values?: string[]
   detail?: string
+  guide?: string
   region?: string
   regionLabel?: string
   equipment?: { weaponType: 'sword-shield' | 'two-handed' | 'spear', arrow: string }

@@ -835,6 +835,23 @@ button:hover:not(:disabled) {
 .point-detail .detail-copy {
   margin-top: 10px;
 }
+.detail-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--accent-strong);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.detail-guide:hover {
+  color: var(--ink);
+}
+.detail-guide > span {
+  flex-shrink: 0;
+  font-size: 13px;
+}
 .detail-equipment {
   display: grid;
   gap: 10px;

@@ -77,7 +77,6 @@ for (const game of ['botw', 'totk']) {
       if (!p.equipment || group?.some(id => JSON.stringify(lynelEquipment.actors[game][id]) !== JSON.stringify(p.equipment)))
         throw new Error(`Missing or inconsistent Lynel equipment: ${p.id}`)
     }
-    delete p.guide
     delete p.found
     if (p.region)
       p.region = regionNames.get(p.region) ?? p.region
