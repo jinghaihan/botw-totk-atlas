@@ -78,6 +78,48 @@
       "source": "https://raw.githubusercontent.com/zeldamods/radar/master/content/map/MainField/E-4/E-4_Dynamic.json",
       "sha256": "937f1cbd85a4357aba06f6333d980c98871c61da107a9e712c531d3fde66dbad",
       "note": "X06 is the independently examined light at height 517."
+    },
+    {
+      "game": "botw",
+      "source": "https://raw.githubusercontent.com/zeldadungeon/maps/develop/public/botw/markers/wiki.json",
+      "sha256": "de6f4812463a5cc8a7c50a7bcae7072d95e452c1fac25b49fd5bdeba1c1f1393",
+      "note": "Shop marker IDs matched by facility type and coordinates (within eight game units, no competing match); named shops use dedicated articles, unnamed stalls use exact map markers. Main quest titles verified against published markers."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Illusory_Realm",
+      "note": "Verified article title and, where used, section heading. Only external link destinations are included."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Inn_(Disambiguation)",
+      "note": "Verified article title and, where used, section heading. Only external link destinations are included."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Courage_Island",
+      "note": "Verified article title and, where used, section heading. Only external link destinations are included."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Bravery_Island",
+      "note": "Verified article title and, where used, section heading. Only external link destinations are included."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Valor_Island",
+      "note": "Verified article title and, where used, section heading. Only external link destinations are included."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Mine-Cart_Land%3A_Open_for_Business!",
+      "note": "Verified article title and, where used, section heading. Only external link destinations are included."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Mine-Cart_Land%3A_Death_Mountain",
+      "note": "Verified article title and, where used, section heading. Only external link destinations are included."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Collect_the_Sand-Seal",
+      "note": "Verified article title and, where used, section heading. Only external link destinations are included."
+    },
+    {
+      "source": "https://www.zeldadungeon.net/wiki/Walkthrough%3AConstruct_Factory_(Tears_of_the_Kingdom)",
+      "note": "Verified article title and, where used, section heading. Only external link destinations are included."
     }
   ]
 }

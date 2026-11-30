@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createProgressReader } from '@/domain/completion'
 import { loadCatalog } from '@/games/catalog'
 import { isExChest } from '@/games/chests'
+import { pointGuideUrl } from '@/games/guide'
 import { snapshot } from './helpers/snapshot'
 
 const read = (game: string): CatalogPoint[] => JSON.parse(readFileSync(`public/catalogs/${game}.json`, 'utf8'))
@@ -50,6 +51,57 @@ describe('bundled catalogs', () => {
     }
     for (const [id, marker] of Object.entries({ H23: 'Seed388', X05: 'Seed356', X06: 'Seed357', X08: 'Seed788', X09: 'Seed318' }))
       expect(koroks.find(point => point.id === `korok:${id}`)?.guide).toBe(`https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=${marker}`)
+  })
+  it('bundles explicit HTTPS guides, including all eleven previously rejected TOTK colon titles', () => {
+    for (const game of ['botw', 'totk']) {
+      for (const point of read(game).filter(point => point.guide))
+        expect(pointGuideUrl(point.guide), `${game}/${point.id}`).toBe(point.guide)
+    }
+    const totk = read('totk')
+    expect(totk.filter(point => point.guide)).toHaveLength(434)
+    expect(totk.find(point => point.id === 'quest:GetSensorPlus')?.guide).toBe('https://www.zeldadungeon.net/wiki/Presenting%3A_Sensor_%2B!')
+    expect(totk.find(point => point.id === 'quest:DefeatHugeEnemy_1')?.guide).toBe('https://www.zeldadungeon.net/wiki/WANTED%3A_Stone_Talus')
+    expect(totk.find(point => point.id === 'temple:SageOfWind')?.guide).toBe('https://www.zeldadungeon.net/wiki/Walkthrough%3AWind_Temple_(Tears_of_the_Kingdom)')
+    expect(totk.find(point => point.id === 'temple:SageOfSoul')?.guide).toBe('https://www.zeldadungeon.net/wiki/Walkthrough%3AConstruct_Factory_(Tears_of_the_Kingdom)#Seized_Construct')
+  })
+  it('links all 37 BOTW shops to specific shop articles or unnamed-stall map markers', () => {
+    const shops = read('botw').filter(point => point.category === 'shop')
+    expect(shops).toHaveLength(37)
+    expect(new Set(shops.map(point => point.guide)).size).toBe(37)
+    expect(shops.find(point => point.id === 'shop:ShopBougu--3631.5,-1787.3')?.guide).toBe('https://www.zeldadungeon.net/wiki/Brazen_Beak')
+    expect(shops.find(point => point.id === 'shop:ShopBougu-3958.9,-1636.3')?.guide).toBe('https://www.zeldadungeon.net/wiki/Rhondson_Armor_Boutique')
+    expect(shops.find(point => point.id === 'shop:ShopYadoya-3999.6,-1596')?.guide).toBe('https://www.zeldadungeon.net/wiki/Tarrey_Town_Inn')
+    expect(shops.find(point => point.id === 'shop:ShopYorozu--3820,2925.9')?.guide).toBe('https://www.zeldadungeon.net/breath-of-the-wild-interactive-map/?m=Store02')
+    expect(shops.some(point => /UMii|\/wiki\/(?:General_Store|Inn|.*_Village|.*_Town)$/.test(point.guide!))).toBe(false)
+  })
+  it('separates BOTW quest articles and illusory boss sections from broad shared guides', () => {
+    const botw = read('botw')
+    const quests = botw.filter(point => point.category === 'main-quest')
+    expect(new Set(quests.map(point => point.guide)).size).toBe(quests.length)
+    expect(quests.find(point => point.id === 'quest:Find_4Relic')?.guide).toBe('https://www.zeldadungeon.net/wiki/Free_the_Divine_Beasts#Walkthrough')
+    expect(quests.find(point => point.id === 'quest:Fairy')?.guide).toBe('https://www.zeldadungeon.net/wiki/Find_the_Fairy_Fountain#Walkthrough')
+    const rematches = botw.filter(point => point.category === 'rematch')
+    expect(rematches).toHaveLength(4)
+    expect(new Set(rematches.map(point => new URL(point.guide!).hash))).toEqual(new Set([
+      '#Waterblight_Ganon_at_Vah_Ruta',
+      '#Windblight_Ganon_at_Vah_Medoh',
+      '#Fireblight_Ganon_at_Vah_Rudania',
+      '#Thunderblight_Ganon_at_Vah_Naboris',
+    ]))
+  })
+  it('separates island and mine-cart guides while preserving the article covering all sand-seal locations', () => {
+    const points = read('totk').filter(point => point.category === 'minigame')
+    const dives = points.filter(point => point.id.startsWith('minigame:Dive'))
+    expect(dives.map(point => point.guide)).toEqual([
+      'https://www.zeldadungeon.net/wiki/Courage_Island#The_Dive_Ceremony',
+      'https://www.zeldadungeon.net/wiki/Bravery_Island#The_Dive_Ceremony',
+      'https://www.zeldadungeon.net/wiki/Valor_Island#The_Dive_Ceremony',
+    ])
+    expect(points.find(point => point.id === 'minigame:Mine-CartLand')?.guide).toBe('https://www.zeldadungeon.net/wiki/Mine-Cart_Land%3A_Open_for_Business!#Walkthrough')
+    expect(points.find(point => point.id === 'minigame:Mine-CartLandExpert')?.guide).toBe('https://www.zeldadungeon.net/wiki/Mine-Cart_Land%3A_Death_Mountain#Walkthrough')
+    const seals = points.filter(point => point.id.startsWith('minigame:CollecttheSand-Seal'))
+    expect(seals).toHaveLength(3)
+    expect(seals.every(point => point.guide === 'https://www.zeldadungeon.net/wiki/Collect_the_Sand-Seal#Tears_of_the_Kingdom')).toBe(true)
   })
   it('links all 166 TOTK shrine chests to parents and individual save flags', () => {
     const points = read('totk')

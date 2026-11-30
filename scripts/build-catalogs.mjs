@@ -9,6 +9,7 @@ const mapLocations = new Set(totkGroups.LOCATIONS_VISITED)
 const botwNames = JSON.parse(await readFile('public/labels/botw-en-US.json', 'utf8')).ids
 const lynelEquipment = JSON.parse(await readFile(new URL('./lynel-equipment.json', import.meta.url), 'utf8'))
 const korokGuides = JSON.parse(await readFile(new URL('./botw-korok-guides.json', import.meta.url), 'utf8'))
+const guideOverrides = JSON.parse(await readFile(new URL('./guide-overrides.json', import.meta.url), 'utf8'))
 const botwQuestIds = new Map(Object.entries(botwNames).filter(([id]) => id.startsWith('QL_')).map(([id, name]) => [name, id.slice(3)]))
 
 // Quest text IDs do not always use the same suffix as the game's completion flags.
@@ -163,6 +164,22 @@ for (const game of ['botw', 'totk']) {
     rows.push(...JSON.parse(await readFile(new URL('./totk-supplements.json', import.meta.url), 'utf8')))
   if (game === 'botw')
     rows.push(...JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8')).points)
+  const guideTargets = new Map(rows.map(point => [point.id, point]))
+  for (const [id, guide] of Object.entries(guideOverrides.guides[game])) {
+    const point = guideTargets.get(id)
+    if (!point)
+      throw new Error(`Missing guide override target: ${game}/${id}`)
+    point.guide = guide
+  }
+  for (const point of rows) {
+    if (!point.guide)
+      continue
+    if (game === 'totk' && !point.guide.startsWith('https://'))
+      point.guide = `https://www.zeldadungeon.net/wiki/${encodeURIComponent(point.guide.replaceAll(' ', '_'))}`
+    const guide = new URL(point.guide)
+    if (guide.protocol !== 'https:' || guide.username || guide.password)
+      throw new Error(`Invalid guide URL: ${game}/${point.id}`)
+  }
   if (new Set(rows.map(p => p.id)).size !== rows.length)
     throw new Error(`Duplicate IDs in ${game}`)
   await writeFile(`public/catalogs/${game}.json`, JSON.stringify(rows))
@@ -170,4 +187,4 @@ for (const game of ['botw', 'totk']) {
   console.log(game, rows.length, 'points;', rows.filter(p => p.category === 'shrine').length, 'shrines')
 }
 const { source, sha256, points } = JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8'))
-await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, ...lynelEquipment.sources, ...korokGuides.sources] }, null, 2)}\n`)
+await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, ...lynelEquipment.sources, ...korokGuides.sources, ...guideOverrides.sources] }, null, 2)}\n`)
