@@ -266,6 +266,11 @@
       "name": "spirit-temple",
       "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/templeSpirit.png",
       "sha256": "998d11b469dc5b33213d0131a2fd704e6aaed8d44027cd13b5e13cabf3fff2d3"
+    },
+    {
+      "name": "village",
+      "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/village.png",
+      "sha256": "7e94ce4bc321cd0c0c7c67fb62834646df2f5c345501cbd58107f757302d3fc9"
     }
   ]
 }

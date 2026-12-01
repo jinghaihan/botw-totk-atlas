@@ -71,7 +71,7 @@ watch(() => props.mobilePage, async (page, previous) => {
 })
 const detailFromChecklist = ref(false)
 const focus = ref<[number, number]>()
-const defaultView = (profileId: string): ProfileView => ({ profileId, categories: props.profile ? ['shrine', 'korok', 'chest'] : ['shrine'], status: 'incomplete', layer: 'surface', search: '' })
+const defaultView = (profileId: string): ProfileView => ({ profileId, categories: props.profile ? ['shrine', 'korok', 'chest', 'village'] : ['shrine', 'village'], status: 'incomplete', layer: 'surface', search: '' })
 const view = ref(defaultView(props.profile?.id ?? `browse:${props.game}`))
 async function openPathControls() {
   filtersOpen.value = false
@@ -94,6 +94,10 @@ const categories = computed(() => {
 })
 const activeView = computed(() => ({ ...view.value, search: panelTab.value === 'results' ? view.value.search : '' }))
 const filtered = computed(() => filterRows(explorationRows.value, activeView.value, selected.value))
+const mapRows = computed(() => {
+  const hiddenVillages = explorationRows.value.filter(row => row.point.category === 'village' && row.status === 'complete' && row.point.id !== selected.value)
+  return view.value.status === 'all' ? filtered.value : [...filtered.value, ...filterRows(hiddenVillages, { ...activeView.value, status: 'all' })]
+})
 const categoryProgress = computed(() => countProgress(rows.value))
 const pageCount = computed(() => Math.ceil(filtered.value.length / pageSize))
 const paged = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
@@ -236,7 +240,7 @@ async function toggleChecklistCompletion(row: ProgressRow) {
 
 <template>
   <div class="explorer" :class="{ 'mobile-list': compact && mobilePage === 'checklist' }">
-    <WorldMap ref="worldMap" :game="game" :layer="view.layer" :rows="filtered" :focus="focus" :focus-offset="compact && detailOpen ? 120 : 0" :hero-path="profile?.heroPath" :hero-path-visible="view.heroPathVisible" :active="active && (!compact || mobilePage === 'atlas') && !detailOpen && !filtersOpen" :panel-open="!compact && panelOpen" @select="select" @playback-layer="view.layer = $event" />
+    <WorldMap ref="worldMap" :game="game" :layer="view.layer" :rows="mapRows" :focus="focus" :focus-offset="compact && detailOpen ? 120 : 0" :hero-path="profile?.heroPath" :hero-path-visible="view.heroPathVisible" :active="active && (!compact || mobilePage === 'atlas') && !detailOpen && !filtersOpen" :panel-open="!compact && panelOpen" @select="select" @playback-layer="view.layer = $event" />
     <CollapsibleRoot v-show="!compact || mobilePage === 'checklist'" v-model:open="listOpen" class="exploration-panel">
       <header class="exploration-heading">
         <div><span class="eyebrow">{{ game === 'botw' ? t('game.botw') : t('game.totk') }}</span><h1>{{ compact ? t('explore.checklist') : t('explore.heading') }}<span v-if="compact" class="mobile-list-count">{{ filtered.length.toLocaleString(currentLocale) }}</span></h1></div><CollapsibleTrigger v-if="!compact" class="icon-button panel-collapse" :aria-label="panelOpen ? t('explore.collapse') : t('explore.expand')">

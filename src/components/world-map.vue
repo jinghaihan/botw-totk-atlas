@@ -26,6 +26,7 @@ let map: L.Map | undefined
 let tiles: L.TileLayer | undefined
 let backdrop: L.ImageOverlay | undefined
 let marks: L.MarkerClusterGroup | undefined
+const villageMarkers = L.layerGroup()
 let observer: ResizeObserver | undefined
 let alive = true
 let focusMarker: L.CircleMarker | undefined
@@ -105,19 +106,32 @@ function markers() {
   if (!map || !marks)
     return
   marks.clearLayers()
+  villageMarkers.clearLayers()
   const markers: L.Marker[] = []
   for (const row of props.rows) {
     if (!row.point.at)
       continue
     const title = isExChest(props.game, row.point) ? `${row.point.name} · ${pointCategoryLabel(props.game, row.point)}` : row.point.name
-    const marker = L.marker(worldToMap(row.point.at), { title, icon: L.divIcon({ className: `atlas-marker ${row.status}`, html: markerSvg(props.game, row.point, row.status), iconSize: [24, 28], iconAnchor: [12, 14], tooltipAnchor: [0, -15] }) })
+    const village = row.point.category === 'village'
+    const icon = document.createElement('span')
+    icon.innerHTML = markerSvg(props.game, row.point, row.status)
     const label = document.createElement('span')
     label.textContent = title
-    marker.bindTooltip(label, { direction: 'top' }).on('click', (event) => {
+    if (village) {
+      label.className = 'village-name'
+      icon.append(label)
+    }
+    const marker = L.marker(worldToMap(row.point.at), { title, icon: L.divIcon({ className: `atlas-marker ${row.status}`, html: icon, iconSize: [24, 28], iconAnchor: [12, 14], tooltipAnchor: [0, -15] }) })
+    if (!village)
+      marker.bindTooltip(label, { direction: 'top' })
+    marker.on('click', (event) => {
       L.DomEvent.stopPropagation(event)
       emit('select', row.point.id)
     })
-    markers.push(marker)
+    if (village)
+      marker.setZIndexOffset(10000).addTo(villageMarkers)
+    else
+      markers.push(marker)
   }
   marks.addLayers(markers)
   updatePointVisibility()
@@ -125,10 +139,12 @@ function markers() {
 function updatePointVisibility() {
   if (!map || !marks)
     return
-  if (props.heroPathVisible && !pointsVisible.value)
-    marks.remove()
-  else if (!map.hasLayer(marks))
-    marks.addTo(map)
+  for (const layer of [marks, villageMarkers]) {
+    if (props.heroPathVisible && !pointsVisible.value)
+      layer.remove()
+    else if (!map.hasLayer(layer))
+      layer.addTo(map)
+  }
 }
 function resetView() {
   map?.setView([0, 0], 3.5)

@@ -764,6 +764,21 @@ button:hover:not(:disabled) {
   font-family: inherit;
   padding: 8px 12px;
 }
+.village-name {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+  color: #fff1c7;
+  font-size: 12px;
+  font-weight: 650;
+  text-shadow:
+    0 1px 3px #201b12,
+    1px 0 2px #201b12,
+    -1px 0 2px #201b12;
+}
 .atlas-marker {
   background: transparent;
   border: 0;

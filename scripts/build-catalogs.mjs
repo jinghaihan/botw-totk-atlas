@@ -10,6 +10,9 @@ const botwNames = JSON.parse(await readFile('public/labels/botw-en-US.json', 'ut
 const lynelEquipment = JSON.parse(await readFile(new URL('./lynel-equipment.json', import.meta.url), 'utf8'))
 const korokGuides = JSON.parse(await readFile(new URL('./botw-korok-guides.json', import.meta.url), 'utf8'))
 const guideOverrides = JSON.parse(await readFile(new URL('./guide-overrides.json', import.meta.url), 'utf8'))
+const villageKeys = new Set(['Cokiri', 'Gerudo', 'Goron', 'Hateno', 'Kakariko', 'Rito', 'Taura', 'UMiiVillage', 'WhiteZora']
+  .flatMap(id => [`Location_${id}`, `IsVisitLocation.${id}`]))
+villageKeys.add('IsVisitLocation.City_BaseCamp')
 const botwQuestIds = new Map(Object.entries(botwNames).filter(([id]) => id.startsWith('QL_')).map(([id, name]) => [name, id.slice(3)]))
 
 // Quest text IDs do not always use the same suffix as the game's completion flags.
@@ -158,6 +161,8 @@ for (const game of ['botw', 'totk']) {
         p.key = match ? `HaveKnownDemonStatue_${match[1]}` : 'DemonStatue_CompleteTutorial'
       }
     }
+    if (p.category === 'location' && villageKeys.has(p.key))
+      p.category = 'village'
     rows.push(p)
   }
   if (game === 'totk')

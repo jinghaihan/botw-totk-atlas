@@ -8,6 +8,7 @@ const categoryIcons: Partial<Record<string, ExplorationIcon>> = {
   'cave': 'cave',
   'well': 'well',
   'chasm': 'chasm',
+  'village': 'village',
   'location': 'location',
   'stable': 'stable',
   'lab': 'lab',
