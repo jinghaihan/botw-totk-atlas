@@ -5,7 +5,7 @@ import type { ProfileView, SaveProfile } from '@/storage/profiles'
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, PaginationEllipsis, PaginationList, PaginationListItem, PaginationNext, PaginationPrev, PaginationRoot, SwitchRoot, SwitchThumb, TabsContent, TabsList, TabsRoot, TabsTrigger, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
 import { useGameLabels } from '@/composables/game-labels'
 import { AppError } from '@/domain/errors'
-import { categoryProgress as countProgress, filterRows, resolveRows, trackableRows } from '@/domain/exploration'
+import { categoryProgress as countProgress, filterRows, isExplorationRow, resolveRows } from '@/domain/exploration'
 import { categoryDisplayOrder, categoryLabel, loadCatalog } from '@/games/catalog'
 import { categoryIcon, pointIcon } from '@/games/category-icons'
 import { isExChest } from '@/games/chests'
@@ -84,7 +84,7 @@ async function openPathControls() {
 }
 const points = computed(() => catalog.value.map(gameLabels.localize))
 const rows = computed(() => resolveRows(props.profile?.snapshot, points.value, annotations.value))
-const explorationRows = computed(() => trackableRows(rows.value).filter(row => row.point.at))
+const explorationRows = computed(() => rows.value.filter(row => row.point.at && isExplorationRow(row)))
 const categories = computed(() => {
   const available = new Set(explorationRows.value.map(row => row.point.category))
   return [
@@ -315,6 +315,7 @@ async function toggleChecklistCompletion(row: ProgressRow) {
                     </span>
                   </button>
                   <button
+                    v-if="row.point.category !== 'landmark'"
                     type="button" class="icon-button point-complete"
                     :aria-label="`${t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')} · ${row.point.name}`"
                     :title="t(row.status === 'complete' ? 'point.mark-incomplete' : 'point.mark-complete')"
@@ -394,6 +395,6 @@ async function toggleChecklistCompletion(row: ProgressRow) {
         </DialogContent>
       </DialogPortal>
     </DialogRoot>
-    <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="compact || !detailFromChecklist || !panelOpen" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" />
+    <PointDetail v-model:open="detailOpen" :return-to-list="compact && detailFromChecklist" :game="game" :row="current" :profile-id="profile?.id" :children="children" :show-completion="current?.point.category !== 'landmark' && (compact || !detailFromChecklist || !panelOpen)" :busy="creatingProfile || saving.size > 0" @back="detailOpen = false; emit('navigate', 'checklist')" @toggle-complete="toggleChecklistCompletion" />
   </div>
 </template>

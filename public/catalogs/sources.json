@@ -13,7 +13,7 @@
       "game": "totk",
       "source": "https://raw.githubusercontent.com/jv-prado/hyrule-tracker/master/data/totk-world.json",
       "sha256": "88d50a6d8102f05a798380fdc6aed44bcc1adcf60f335c30c7163c11053d945e",
-      "points": 6021,
+      "points": 6022,
       "note": "Normalized flag semantics and shrine/chest relationships. Catalog coverage differs from official map percentage."
     }
   ],
@@ -36,6 +36,12 @@
       "source": "https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3ASmeltShopGolem",
       "points": 11,
       "note": "Forge Construct shop markers and MapPct flags from the individual placement records."
+    },
+    {
+      "game": "totk",
+      "source": "https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3AFigureGallery",
+      "points": 1,
+      "note": "Monster Gallery location marker."
     },
     {
       "game": "botw",

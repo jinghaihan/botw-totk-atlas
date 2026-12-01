@@ -18,6 +18,15 @@ const bubbulByFlag = new Map(Object.entries(bubbulPlacements.points).map(([cave,
   murmur.x86.hash32(`IsGetCaveMasterMedal.${cave}`),
   placement,
 ]))
+const landmarkIds = new Set([
+  'location:Location_CastleTownMark',
+  'location:Location_WiseFountain',
+  'location:IsVisitLocation.StartPoint_WakeupAltar',
+  'location:IsVisitLocation.PlayerHouse',
+  'location:IsVisitLocation.MaronSpring',
+  'location:IsVisitLocation.HatenoSchool',
+  'location:IsVisitLocation.InvestigatingGroupBase',
+])
 const botwQuestIds = new Map(Object.entries(botwNames).filter(([id]) => id.startsWith('QL_')).map(([id, name]) => [name, id.slice(3)]))
 
 // Quest text IDs do not always use the same suffix as the game's completion flags.
@@ -182,6 +191,8 @@ for (const game of ['botw', 'totk']) {
     }
     if (p.category === 'location' && villageKeys.has(p.key))
       p.category = 'village'
+    if (landmarkIds.has(p.id))
+      p.category = 'landmark'
     rows.push(p)
   }
   if (game === 'totk')
@@ -211,4 +222,4 @@ for (const game of ['botw', 'totk']) {
   console.log(game, rows.length, 'points;', rows.filter(p => p.category === 'shrine').length, 'shrines')
 }
 const { source, sha256, points } = JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8'))
-await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, { game: 'totk', source: bubbulPlacements.source, points: bubbulByFlag.size, note: 'Bubbulfrog actor coordinates matched by cave medal flag.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3ASmeltShopGolem', points: 11, note: 'Forge Construct shop markers and MapPct flags from the individual placement records.' }, ...lynelEquipment.sources, ...korokGuides.sources, ...guideOverrides.sources] }, null, 2)}\n`)
+await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, { game: 'totk', source: bubbulPlacements.source, points: bubbulByFlag.size, note: 'Bubbulfrog actor coordinates matched by cave medal flag.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3ASmeltShopGolem', points: 11, note: 'Forge Construct shop markers and MapPct flags from the individual placement records.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3AFigureGallery', points: 1, note: 'Monster Gallery location marker.' }, ...lynelEquipment.sources, ...korokGuides.sources, ...guideOverrides.sources] }, null, 2)}\n`)

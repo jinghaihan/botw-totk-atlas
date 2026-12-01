@@ -23,7 +23,7 @@ const openedChests = computed(() => props.children.filter(child => child.status 
       <DialogContent v-if="row" class="point-detail" @interact-outside="$event.preventDefault()">
         <div class="detail-header">
           <DialogTitle>{{ row.point.name }}</DialogTitle>
-          <span v-if="profileId" class="detail-status" :data-status="row.status">{{ t(statusLabels[row.status]) }}</span>
+          <span v-if="profileId && row.point.category !== 'landmark'" class="detail-status" :data-status="row.status">{{ t(statusLabels[row.status]) }}</span>
           <DialogClose class="dialog-close icon-button" :aria-label="t('point.close')">
             <span class="i-lucide:x" aria-hidden="true" />
           </DialogClose>
