@@ -105,7 +105,7 @@ for (const game of ['botw', 'totk']) {
     delete p.found
     if (p.region)
       p.region = regionNames.get(p.region) ?? p.region
-    if (p.edition === 'switch2')
+    if (p.edition === 'switch2' && p.category !== 'voice')
       continue
     if (!p.id || !p.name || !p.category)
       throw new Error('Invalid point')

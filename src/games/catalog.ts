@@ -152,6 +152,8 @@ const categoryLabels: Partial<Record<string, MessageKey>> = {
 }
 
 export function categoryLabel(game: GameId, category: string) {
+  if (game === 'botw' && category === 'voice')
+    return tr('category.switch2-voice')
   if (category === 'tower')
     return tr(game === 'botw' ? 'category.sheikah-tower' : 'category.skyview-tower')
   const key = Object.hasOwn(categoryLabels, category) ? categoryLabels[category] : undefined
