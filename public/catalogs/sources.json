@@ -26,6 +26,12 @@
       "note": "CDungeon chest contents, individual opening flags and parent shrine IDs."
     },
     {
+      "game": "totk",
+      "source": "https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=actor%3AEnemy_CaveMaster",
+      "points": 147,
+      "note": "Bubbulfrog actor coordinates matched by cave medal flag."
+    },
+    {
       "game": "botw",
       "source": "https://radar.zeldamods.org/objs/MainField/?q=actor%3A%5EEnemy_Lynel&withMapNames=true&limit=-1",
       "sha256": "04af7a496d71b85c6711430eda1dc0bba389324f0d1ca21c9832e46b3205cf50",

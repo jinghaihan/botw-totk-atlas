@@ -1,0 +1,1034 @@
+{
+  "source": "https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=actor%3AEnemy_CaveMaster",
+  "points": {
+    "Cave_Akkala_0000": {
+      "at": [
+        4195.7,
+        -607.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_Akkala_0003": {
+      "at": [
+        4382.6,
+        -774.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Akkala_0005": {
+      "at": [
+        3936.6,
+        -1584.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_Akkala_0007": {
+      "at": [
+        3695.3,
+        -1525.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_Akkala_0010": {
+      "at": [
+        3327,
+        -1530.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_Akkala_0011": {
+      "at": [
+        3417.0,
+        -3382.1
+      ],
+      "layer": "surface"
+    },
+    "Cave_Akkala_0014": {
+      "at": [
+        4650.1,
+        -3589.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_Akkala_0017": {
+      "at": [
+        3278.2,
+        -1454.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_CentralHyrule_0008": {
+      "at": [
+        30.9,
+        155.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_CentralHyrule_0009": {
+      "at": [
+        -783.9,
+        1552.8
+      ],
+      "layer": "surface"
+    },
+    "Cave_CentralHyrule_0011": {
+      "at": [
+        739.1,
+        1445.1
+      ],
+      "layer": "sky"
+    },
+    "Cave_CentralHyrule_0013": {
+      "at": [
+        628.0,
+        1635.9
+      ],
+      "layer": "sky"
+    },
+    "Cave_CentralHyrule_0017": {
+      "at": [
+        246.8,
+        1612.3
+      ],
+      "layer": "sky"
+    },
+    "Cave_CentralHyrule_0018": {
+      "at": [
+        -217.3,
+        -724.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_CentralHyrule_0019": {
+      "at": [
+        408.9,
+        1681.0
+      ],
+      "layer": "sky"
+    },
+    "Cave_CentralHyrule_0020": {
+      "at": [
+        -1093.3,
+        426.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_CentralHyrule_0021": {
+      "at": [
+        -129.3,
+        1053.8
+      ],
+      "layer": "surface"
+    },
+    "Cave_CentralHyrule_0022": {
+      "at": [
+        -523.9,
+        -196.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_CentralHyrule_0023": {
+      "at": [
+        -1127.3,
+        1281.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_CentralHyrule_0030": {
+      "at": [
+        -1347.5,
+        242.8
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0020": {
+      "at": [
+        2692.4,
+        -2627.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0021": {
+      "at": [
+        2385.6,
+        -2739.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0022": {
+      "at": [
+        2496.7,
+        -2960.8
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0023": {
+      "at": [
+        1758.4,
+        -2923.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0025": {
+      "at": [
+        1417.9,
+        -2201.8
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0026": {
+      "at": [
+        1766.9,
+        -2062.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0027": {
+      "at": [
+        2251.1,
+        -2116.3
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0028": {
+      "at": [
+        1615.5,
+        -1793.3
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0029": {
+      "at": [
+        1884.5,
+        -1820.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0030": {
+      "at": [
+        2247.3,
+        -3084.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0031": {
+      "at": [
+        2456.3,
+        -1946.3
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0033": {
+      "at": [
+        1790.9,
+        -2918.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0034": {
+      "at": [
+        1580.9,
+        -2709.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0035": {
+      "at": [
+        2137.3,
+        -2692.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0037": {
+      "at": [
+        2017.0,
+        -1397.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0038": {
+      "at": [
+        2540.2,
+        -1356.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_Eldin_0039": {
+      "at": [
+        2225.5,
+        -1537.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_Firone_0002": {
+      "at": [
+        861.6,
+        2889.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_Firone_0008": {
+      "at": [
+        576.9,
+        3132.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_Firone_0009": {
+      "at": [
+        1132,
+        2333.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_Firone_0016": {
+      "at": [
+        -208.2,
+        2999.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_Firone_0020": {
+      "at": [
+        607.1,
+        2930.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Firone_0022": {
+      "at": [
+        1574.8,
+        2974.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_Firone_0023": {
+      "at": [
+        154.6,
+        2486.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Firone_0024": {
+      "at": [
+        620.7,
+        2156.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_Firone_0029": {
+      "at": [
+        284.6,
+        3786.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_FirstPlateau_0001": {
+      "at": [
+        -1125.2,
+        2189.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_FirstPlateau_0002": {
+      "at": [
+        -1111.1,
+        1879.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0007": {
+      "at": [
+        -3813.4,
+        2544.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0008": {
+      "at": [
+        -3794.3,
+        2745.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0015": {
+      "at": [
+        -3335.0,
+        2953.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0022": {
+      "at": [
+        -1889.5,
+        1962.1
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0030": {
+      "at": [
+        -1517.8,
+        2228.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0031": {
+      "at": [
+        -2729.8,
+        2876.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0032": {
+      "at": [
+        -3673.7,
+        3267.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0035": {
+      "at": [
+        -1784.2,
+        2173.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0036": {
+      "at": [
+        -1766.8,
+        2410.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0037": {
+      "at": [
+        -2234.4,
+        2433.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0039": {
+      "at": [
+        -3217.2,
+        3120.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0040": {
+      "at": [
+        -3005.8,
+        3802.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0041": {
+      "at": [
+        -2198.1,
+        1813.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0044": {
+      "at": [
+        -2513.1,
+        3723.8
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0045": {
+      "at": [
+        -3257.7,
+        2674.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0046": {
+      "at": [
+        -4988.6,
+        3885.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0049": {
+      "at": [
+        -4684.7,
+        2061.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0050": {
+      "at": [
+        -2473.5,
+        1772.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoDesert_0051": {
+      "at": [
+        -2624.1,
+        2438.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoHighlands_0002": {
+      "at": [
+        -2558.3,
+        1696
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoHighlands_0008": {
+      "at": [
+        -4391.4,
+        627.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoHighlands_0014": {
+      "at": [
+        -3929.3,
+        1263.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_GerudoHighlands_0017": {
+      "at": [
+        -3936.0,
+        746.3
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruEast_0000": {
+      "at": [
+        3283.8,
+        3226.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruEast_0002": {
+      "at": [
+        1939.0,
+        2703.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruEast_0006": {
+      "at": [
+        1693.1,
+        2956.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruEast_0007": {
+      "at": [
+        1904.2,
+        3033.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruEast_0008": {
+      "at": [
+        2005.5,
+        3037.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruEast_0009": {
+      "at": [
+        1717.0,
+        3708.3
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruEast_0013": {
+      "at": [
+        4604.7,
+        3765.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruEast_0014": {
+      "at": [
+        1424.5,
+        3472.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruEast_0016": {
+      "at": [
+        2439.8,
+        3178.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruWest_0002": {
+      "at": [
+        1543.5,
+        844.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruWest_0005": {
+      "at": [
+        1985.2,
+        904.8
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruWest_0006": {
+      "at": [
+        1873.5,
+        1161.8
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruWest_0008": {
+      "at": [
+        1330.3,
+        1191.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruWest_0011": {
+      "at": [
+        1189.2,
+        1800.1
+      ],
+      "layer": "surface"
+    },
+    "Cave_HateruWest_0012": {
+      "at": [
+        1154.5,
+        1985.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0000": {
+      "at": [
+        -4052.2,
+        -2544.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0013": {
+      "at": [
+        -4437.9,
+        -3718.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0015": {
+      "at": [
+        -3897.0,
+        -2863.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0016": {
+      "at": [
+        -2964.1,
+        -2506.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0019": {
+      "at": [
+        -2489.1,
+        -3209.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0021": {
+      "at": [
+        -3874.7,
+        -3631.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0022": {
+      "at": [
+        -3005.3,
+        -3203.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0023": {
+      "at": [
+        -3032.7,
+        -1573.1
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0025": {
+      "at": [
+        -3447.0,
+        -2473.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0026": {
+      "at": [
+        -3211.5,
+        -2578.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0030": {
+      "at": [
+        -3286.9,
+        -2647.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0035": {
+      "at": [
+        -2881.9,
+        -1850.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0036": {
+      "at": [
+        -1438.1,
+        -3016.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0037": {
+      "at": [
+        -2334.1,
+        -2258.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0039": {
+      "at": [
+        -4035.1,
+        -2045.3
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0040": {
+      "at": [
+        -3961.6,
+        -3222.1
+      ],
+      "layer": "surface"
+    },
+    "Cave_Hebra_0041": {
+      "at": [
+        -3594.2,
+        -3088.1
+      ],
+      "layer": "surface"
+    },
+    "Cave_HyruleForest_0001": {
+      "at": [
+        737.7,
+        -1402.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_HyruleForest_0006": {
+      "at": [
+        1311.7,
+        -1245.3
+      ],
+      "layer": "surface"
+    },
+    "Cave_HyruleForest_0007": {
+      "at": [
+        -640.6,
+        -2115.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_HyruleForest_0008": {
+      "at": [
+        336.8,
+        -3537.1
+      ],
+      "layer": "surface"
+    },
+    "Cave_HyruleRidge_0000": {
+      "at": [
+        -1230.7,
+        -776.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_HyruleRidge_0002": {
+      "at": [
+        -2989.3,
+        905.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_HyruleRidge_0003": {
+      "at": [
+        -1818.1,
+        -1270.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_HyruleRidge_0005": {
+      "at": [
+        -2167.8,
+        580.3
+      ],
+      "layer": "surface"
+    },
+    "Cave_HyruleRidge_0006": {
+      "at": [
+        -2277.6,
+        -858.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_HyruleRidge_0007": {
+      "at": [
+        -2170.8,
+        -1534.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_HyruleRidge_0008": {
+      "at": [
+        -2283.2,
+        472.1
+      ],
+      "layer": "surface"
+    },
+    "Cave_LanayruMountain_0002": {
+      "at": [
+        2703.4,
+        1459.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_LanayruMountain_0006": {
+      "at": [
+        4562.1,
+        2306.8
+      ],
+      "layer": "surface"
+    },
+    "Cave_LanayruMountain_0008": {
+      "at": [
+        2408.5,
+        2336.8
+      ],
+      "layer": "surface"
+    },
+    "Cave_LanayruMountain_0010": {
+      "at": [
+        3447.3,
+        1210.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_LanayruMountain_0014": {
+      "at": [
+        2540.9,
+        1513.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_LanayruMountain_0016": {
+      "at": [
+        4128.0,
+        1894.0
+      ],
+      "layer": "surface"
+    },
+    "Cave_LanayruMountain_0022": {
+      "at": [
+        4264.2,
+        2128.3
+      ],
+      "layer": "surface"
+    },
+    "Cave_LanayruMountain_0024": {
+      "at": [
+        3446.9,
+        3189.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_LanayruMountain_0025": {
+      "at": [
+        3759.3,
+        2084.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_LanayruMountain_0026": {
+      "at": [
+        2315.8,
+        1642.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0006": {
+      "at": [
+        1279.4,
+        -253.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0008": {
+      "at": [
+        3041.4,
+        215.4
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0014": {
+      "at": [
+        2926.5,
+        71.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0019": {
+      "at": [
+        2651.6,
+        -257.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0024": {
+      "at": [
+        2254.9,
+        -102.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0032": {
+      "at": [
+        2618.0,
+        -558.3
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0033": {
+      "at": [
+        2815.7,
+        -511.8
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0035": {
+      "at": [
+        4214.3,
+        311.5
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0036": {
+      "at": [
+        4421.7,
+        754.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0048": {
+      "at": [
+        2966.0,
+        -419.6
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0049": {
+      "at": [
+        2847.3,
+        -490.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0052": {
+      "at": [
+        551.2,
+        -779.7
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0053": {
+      "at": [
+        911.2,
+        -56.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0055": {
+      "at": [
+        3927.8,
+        -388.3
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0057": {
+      "at": [
+        3688.2,
+        -517.2
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0060": {
+      "at": [
+        3044.7,
+        -741.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_Lanayru_0061": {
+      "at": [
+        3336.7,
+        -539.9
+      ],
+      "layer": "surface"
+    },
+    "Cave_Tabantha_0001": {
+      "at": [
+        -3894.9,
+        -1019.1
+      ],
+      "layer": "surface"
+    },
+    "Cave_Tabantha_0002": {
+      "at": [
+        -3516.7,
+        -418.1
+      ],
+      "layer": "surface"
+    },
+    "Cave_Tabantha_0003": {
+      "at": [
+        -3484.1,
+        -727.0
+      ],
+      "layer": "surface"
+    },
+    "Well_0043B": {
+      "at": [
+        471.7,
+        3550.8
+      ],
+      "layer": "surface"
+    },
+    "ZoraZonauTerminal": {
+      "at": [
+        3599.0,
+        -300.1
+      ],
+      "layer": "surface"
+    },
+    "Zora_Imperial_Palace": {
+      "at": [
+        3692.7,
+        -641.0
+      ],
+      "layer": "surface"
+    }
+  }
+}

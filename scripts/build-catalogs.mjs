@@ -13,6 +13,11 @@ const guideOverrides = JSON.parse(await readFile(new URL('./guide-overrides.json
 const villageKeys = new Set(['Cokiri', 'Gerudo', 'Goron', 'Hateno', 'Kakariko', 'Rito', 'Taura', 'UMiiVillage', 'WhiteZora']
   .flatMap(id => [`Location_${id}`, `IsVisitLocation.${id}`]))
 villageKeys.add('IsVisitLocation.City_BaseCamp')
+const bubbulPlacements = JSON.parse(await readFile(new URL('./totk-bubbul-placements.json', import.meta.url), 'utf8'))
+const bubbulByFlag = new Map(Object.entries(bubbulPlacements.points).map(([cave, placement]) => [
+  murmur.x86.hash32(`IsGetCaveMasterMedal.${cave}`),
+  placement,
+]))
 const botwQuestIds = new Map(Object.entries(botwNames).filter(([id]) => id.startsWith('QL_')).map(([id, name]) => [name, id.slice(3)]))
 
 // Quest text IDs do not always use the same suffix as the game's completion flags.
@@ -137,6 +142,12 @@ for (const game of ['botw', 'totk']) {
         p.rule = 'manual'
     }
     else {
+      if (p.category === 'bubbul') {
+        const placement = bubbulByFlag.get(p.key)
+        if (!placement)
+          throw new Error(`Missing Bubbulfrog placement for ${p.id}`)
+        Object.assign(p, placement)
+      }
       if (skyDispensers.has(p.id))
         p.layer = 'sky'
       if (typeof p.key === 'string' && p.key.startsWith('guid:'))
@@ -200,4 +211,4 @@ for (const game of ['botw', 'totk']) {
   console.log(game, rows.length, 'points;', rows.filter(p => p.category === 'shrine').length, 'shrines')
 }
 const { source, sha256, points } = JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8'))
-await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, ...lynelEquipment.sources, ...korokGuides.sources, ...guideOverrides.sources] }, null, 2)}\n`)
+await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, { game: 'totk', source: bubbulPlacements.source, points: bubbulByFlag.size, note: 'Bubbulfrog actor coordinates matched by cave medal flag.' }, ...lynelEquipment.sources, ...korokGuides.sources, ...guideOverrides.sources] }, null, 2)}\n`)
