@@ -43,6 +43,12 @@ const totkChestGroups = [
   ['chest:7002424106020750548', 'chest:2254980747752752286'],
   ['chest:2771758154124150084', 'chest:4600689941932319976'],
 ]
+// Sky island placements in the ZeldaMods object map are labeled as surface upstream.
+const skyDispensers = new Set([
+  'dispenser:RecycleBoxData.12031291170945200222.IsVisit',
+  'dispenser:RecycleBoxData.1356218468874614116.IsVisit',
+  'dispenser:RecycleBoxData.6574360356613525746.IsVisit',
+])
 const actorGroups = { botw: botwLynelGroups, totk: totkChestGroups }
 // TBox_Field_Stone_CanNotOpen actors have no obtainable contents.
 // https://radar-totk.zeldamods.org/obj/MainField/B-7/0x4603f0f14049c6cf
@@ -131,6 +137,8 @@ for (const game of ['botw', 'totk']) {
         p.rule = 'manual'
     }
     else {
+      if (skyDispensers.has(p.id))
+        p.layer = 'sky'
       if (typeof p.key === 'string' && p.key.startsWith('guid:'))
         p.rule = 'guid'
       if (p.category === 'chest' && p.interior) {
