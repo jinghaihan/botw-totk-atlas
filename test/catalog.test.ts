@@ -9,6 +9,18 @@ import { snapshot } from './helpers/snapshot'
 
 const read = (game: string): CatalogPoint[] => JSON.parse(readFileSync(`public/catalogs/${game}.json`, 'utf8'))
 describe('bundled catalogs', () => {
+  it('includes the four overworld Guardian variants with persistent manual progress', () => {
+    const guardians = read('botw').filter(point => point.id.startsWith('guardian:'))
+    expect(guardians).toHaveLength(154)
+    for (const [variant, count] of [['stalker', 46], ['skywatcher', 32], ['turret', 21], ['decayed', 55]] as const)
+      expect(guardians.filter(point => point.category === `guardian-${variant}`)).toHaveLength(count)
+    expect(guardians.every(point => point.rule === 'manual' && point.key === undefined && point.layer === 'surface' && point.region && point.at?.length === 2)).toBe(true)
+    expect(guardians.find(point => point.id === 'guardian:82492342')).toMatchObject({ category: 'guardian-stalker', name: 'Guardian Stalker', at: [-361.2, -322.9], region: 'Central Tower' })
+    expect(guardians.find(point => point.id === 'guardian:38462232')).toMatchObject({ category: 'guardian-turret', at: [-91.8, -935.7] })
+    expect(guardians.filter(point => point.detail === 'The Champions\' Ballad')).toHaveLength(6)
+    expect(new Set(guardians.map(point => point.at!.join(','))).size).toBe(154)
+    expect(read('totk').some(point => point.id.startsWith('guardian:'))).toBe(false)
+  })
   for (const [game, total] of [['botw', 136], ['totk', 152]] as const) {
     it(`keeps unique IDs and the complete shrine catalog for ${game}`, () => {
       const points = read(game)

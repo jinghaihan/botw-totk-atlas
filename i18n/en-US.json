@@ -55,7 +55,11 @@
     "voice": "Zelda Notes memories",
     "weapon-unlock": "Pristine weapon unlocks",
     "well": "Wells",
-    "yiga": "Yiga Schematics"
+    "yiga": "Yiga Schematics",
+    "guardian-stalker": "Guardian Stalkers",
+    "guardian-skywatcher": "Guardian Skywatchers",
+    "guardian-turret": "Guardian Turrets",
+    "guardian-decayed": "Decayed Guardians"
   },
   "common": {
     "cancel": "Cancel",

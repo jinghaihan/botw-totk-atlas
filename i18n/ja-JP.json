@@ -55,7 +55,11 @@
     "voice": "声の記憶",
     "weapon-unlock": "朽ちていない武器の解放",
     "well": "井戸",
-    "yiga": "イーガ団の設計図"
+    "yiga": "イーガ団の設計図",
+    "guardian-stalker": "ガーディアン（歩行型）",
+    "guardian-skywatcher": "ガーディアン（飛行型）",
+    "guardian-turret": "ガーディアン（砲台型）",
+    "guardian-decayed": "朽ちたガーディアン"
   },
   "common": {
     "cancel": "キャンセル",

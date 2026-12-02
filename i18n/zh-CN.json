@@ -55,7 +55,11 @@
     "voice": "语音回忆",
     "weapon-unlock": "无腐朽武器解锁",
     "well": "井",
-    "yiga": "依盖队设计图"
+    "yiga": "依盖队设计图",
+    "guardian-stalker": "守护者（步行型）",
+    "guardian-skywatcher": "守护者（飞行型）",
+    "guardian-turret": "守护者（炮台型）",
+    "guardian-decayed": "腐蚀守护者"
   },
   "common": {
     "cancel": "取消",

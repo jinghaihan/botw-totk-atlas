@@ -271,6 +271,26 @@
       "name": "village",
       "reference": "https://www.zeldaxtreme.com/images/notes-icons/totk/village.png",
       "sha256": "7e94ce4bc321cd0c0c7c67fb62834646df2f5c345501cbd58107f757302d3fc9"
+    },
+    {
+      "name": "guardian-stalker",
+      "reference": "https://cdn.wikimg.net/en/zeldawiki/images/9/9b/BotW_Guardian_Artwork.png",
+      "note": "Original simplified vector study of the game silhouette; not a traced Zelda Xtreme marker."
+    },
+    {
+      "name": "guardian-turret",
+      "reference": "https://cdn.wikimg.net/en/zeldawiki/images/1/17/BotW_Guardian_Turret_Model.png",
+      "note": "Original simplified vector study of the game silhouette; not a traced Zelda Xtreme marker."
+    },
+    {
+      "name": "guardian-skywatcher",
+      "reference": "https://cdn.wikimg.net/en/zeldawiki/images/7/78/BotW_Guardian_Skywatcher_Model.png",
+      "note": "Original simplified vector study of the game silhouette; not a traced Zelda Xtreme marker."
+    },
+    {
+      "name": "guardian-decayed",
+      "reference": "https://zeldawiki.wiki/wiki/Decayed_Guardian",
+      "note": "Original simplified vector study of the game silhouette; not a traced Zelda Xtreme marker."
     }
   ]
 }

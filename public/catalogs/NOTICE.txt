@@ -30,6 +30,12 @@ included in this repository. Nintendo retains rights in game imagery.
 Completion hash metadata references research by MrCheeze, McSpazzy and the
 ZeldaMods community, as indexed by marcrobledo/savegame-editors.
 
+BOTW Guardian placements and tower regions are indexed from ZeldaMods radar's
+MainField actor data and MapTower.beco. Actor IDs, coordinates and variant names
+are factual game metadata. The pinned revision and input SHA-256 digests are
+recorded in scripts/botw-guardians.json. Guardian SVGs are original simplified
+studies of Nintendo's game silhouettes; reference URLs are in the icon manifest.
+
 BOTW shrine chest contents and actor identifiers are indexed from the ZeldaMods
 Object Map's CDungeon dataset. The source URL and SHA-256 digest are recorded in
 sources.json and scripts/botw-shrine-chests.json.

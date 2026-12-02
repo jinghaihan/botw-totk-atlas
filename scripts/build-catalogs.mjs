@@ -10,6 +10,7 @@ const botwNames = JSON.parse(await readFile('public/labels/botw-en-US.json', 'ut
 const lynelEquipment = JSON.parse(await readFile(new URL('./lynel-equipment.json', import.meta.url), 'utf8'))
 const korokGuides = JSON.parse(await readFile(new URL('./botw-korok-guides.json', import.meta.url), 'utf8'))
 const guideOverrides = JSON.parse(await readFile(new URL('./guide-overrides.json', import.meta.url), 'utf8'))
+const guardians = JSON.parse(await readFile(new URL('./botw-guardians.json', import.meta.url), 'utf8'))
 const villageKeys = new Set(['Cokiri', 'Gerudo', 'Goron', 'Hateno', 'Kakariko', 'Rito', 'Taura', 'UMiiVillage', 'WhiteZora']
   .flatMap(id => [`Location_${id}`, `IsVisitLocation.${id}`]))
 villageKeys.add('IsVisitLocation.City_BaseCamp')
@@ -199,6 +200,8 @@ for (const game of ['botw', 'totk']) {
     rows.push(...JSON.parse(await readFile(new URL('./totk-supplements.json', import.meta.url), 'utf8')))
   if (game === 'botw')
     rows.push(...JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8')).points)
+  if (game === 'botw')
+    rows.push(...guardians.points)
   const guideTargets = new Map(rows.map(point => [point.id, point]))
   for (const [id, guide] of Object.entries(guideOverrides.guides[game])) {
     const point = guideTargets.get(id)
@@ -222,4 +225,4 @@ for (const game of ['botw', 'totk']) {
   console.log(game, rows.length, 'points;', rows.filter(p => p.category === 'shrine').length, 'shrines')
 }
 const { source, sha256, points } = JSON.parse(await readFile(new URL('./botw-shrine-chests.json', import.meta.url), 'utf8'))
-await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, { game: 'totk', source: bubbulPlacements.source, points: bubbulByFlag.size, note: 'Bubbulfrog actor coordinates matched by cave medal flag.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3ASmeltShopGolem', points: 11, note: 'Forge Construct shop markers and MapPct flags from the individual placement records.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3AFigureGallery', points: 1, note: 'Monster Gallery location marker.' }, ...lynelEquipment.sources, ...korokGuides.sources, ...guideOverrides.sources] }, null, 2)}\n`)
+await writeFile('public/catalogs/sources.json', `${JSON.stringify({ sourceLicense: 'MIT', upstream, catalogs: manifest, supplements: [{ game: 'botw', source, sha256, points: points.length, note: 'CDungeon chest contents, individual opening flags and parent shrine IDs.' }, { game: 'totk', source: bubbulPlacements.source, points: bubbulByFlag.size, note: 'Bubbulfrog actor coordinates matched by cave medal flag.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3ASmeltShopGolem', points: 11, note: 'Forge Construct shop markers and MapPct flags from the individual placement records.' }, { game: 'totk', source: 'https://radar-totk.zeldamods.org/objs/MainAndMinusField/?q=data%3AFigureGallery', points: 1, note: 'Monster Gallery location marker.' }, { game: 'botw', source: guardians.source, revision: guardians.revision, points: guardians.points.length, note: 'MainField Guardian actors, grouped by variant; excludes scenery and shrine interiors. Manual completion only.' }, ...lynelEquipment.sources, ...korokGuides.sources, ...guideOverrides.sources] }, null, 2)}\n`)

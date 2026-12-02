@@ -6,6 +6,15 @@ import { categoryIcon, explorationIcons, pointIconName } from '@/games/category-
 const catalog = (game: GameId): CatalogPoint[] => JSON.parse(readFileSync(`public/catalogs/${game}.json`, 'utf8'))
 
 describe('game-asset exploration icons', () => {
+  it('distinguishes each Guardian variant in category filters and map markers', () => {
+    for (const variant of ['stalker', 'skywatcher', 'turret', 'decayed']) {
+      const category = `guardian-${variant}`
+      expect(categoryIcon('botw', category)).toBe(`i-hyrule:${category}`)
+      const points = catalog('botw').filter(point => point.category === category)
+      expect(points.length).toBeGreaterThan(0)
+      expect(points.every(point => pointIconName('botw', point) === category)).toBe(true)
+    }
+  })
   it('uses a different game icon for each Divine Beast and temple', () => {
     for (const [game, count] of [['botw', 4], ['totk', 5]] as const) {
       const names = catalog(game).filter(point => point.category === 'temple').map(point => pointIconName(game, point))

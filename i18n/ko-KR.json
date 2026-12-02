@@ -55,7 +55,11 @@
     "voice": "음성 기억",
     "weapon-unlock": "녹슬지 않은 무기 해금",
     "well": "우물",
-    "yiga": "이가단 설계도"
+    "yiga": "이가단 설계도",
+    "guardian-stalker": "가디언(보행형)",
+    "guardian-skywatcher": "가디언(비행형)",
+    "guardian-turret": "가디언(포대형)",
+    "guardian-decayed": "망가진 가디언"
   },
   "common": {
     "cancel": "취소",
