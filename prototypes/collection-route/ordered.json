@@ -3745,7 +3745,7 @@
       "pointId": "stable:Location_HyruleWestHatago"
     },
     {
-      "pointId": "shrine:Dungeon115"
+      "pointId": "shrine:Dungeon092"
     },
     {
       "pointId": "korok:K17"
@@ -4604,6 +4604,244 @@
     },
     {
       "pointId": "korok:H20"
+    },
+    {
+      "pointId": "korok:H34"
+    },
+    {
+      "pointId": "korok:H33"
+    },
+    {
+      "pointId": "talus:1684711544"
+    },
+    {
+      "pointId": "korok:H27"
+    },
+    {
+      "pointId": "chest:1766782611"
+    },
+    {
+      "pointId": "chest:1823339420"
+    },
+    {
+      "pointId": "korok:H54"
+    },
+    {
+      "pointId": "talus:189892196"
+    },
+    {
+      "pointId": "chest:1506497297"
+    },
+    {
+      "pointId": "chest:1510666715"
+    },
+    {
+      "pointId": "korok:H55"
+    },
+    {
+      "pointId": "chest:3763867057"
+    },
+    {
+      "pointId": "korok:H43"
+    },
+    {
+      "pointId": "korok:H44"
+    },
+    {
+      "pointId": "shrine:Dungeon086"
+    },
+    {
+      "pointId": "korok:H35"
+    },
+    {
+      "pointId": "korok:H28"
+    },
+    {
+      "pointId": "chest:1367988891"
+    },
+    {
+      "pointId": "korok:H36"
+    },
+    {
+      "pointId": "korok:H29"
+    },
+    {
+      "pointId": "talus:4087740554"
+    },
+    {
+      "pointId": "korok:H31"
+    },
+    {
+      "pointId": "korok:H30"
+    },
+    {
+      "pointId": "korok:H13"
+    },
+    {
+      "pointId": "chest:Dungeon018:4120858762"
+    },
+    {
+      "pointId": "shrine:Dungeon018"
+    },
+    {
+      "pointId": "chest:Dungeon088:262007905",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "shrine:Dungeon088"
+    },
+    {
+      "pointId": "korok:H01"
+    },
+    {
+      "pointId": "korok:H04"
+    },
+    {
+      "pointId": "korok:H12"
+    },
+    {
+      "pointId": "korok:H05"
+    },
+    {
+      "pointId": "shrine:Dungeon062"
+    },
+    {
+      "pointId": "lynel:3788100745"
+    },
+    {
+      "pointId": "lynel:329409903"
+    },
+    {
+      "pointId": "lynel:2378625228"
+    },
+    {
+      "pointId": "korok:H06"
+    },
+    {
+      "pointId": "korok:H14"
+    },
+    {
+      "pointId": "korok:H15"
+    },
+    {
+      "pointId": "korok:H22"
+    },
+    {
+      "pointId": "korok:H16"
+    },
+    {
+      "pointId": "chest:Dungeon116:2611637153"
+    },
+    {
+      "pointId": "shrine:Dungeon116"
+    },
+    {
+      "pointId": "korok:H37"
+    },
+    {
+      "pointId": "chest:Dungeon042:2081482182"
+    },
+    {
+      "pointId": "shrine:Dungeon042"
+    },
+    {
+      "pointId": "chest:2625230511"
+    },
+    {
+      "pointId": "quest:stalhorse-pictured"
+    },
+    {
+      "pointId": "korok:H52"
+    },
+    {
+      "pointId": "korok:H58"
+    },
+    {
+      "pointId": "korok:H62"
+    },
+    {
+      "pointId": "korok:H38"
+    },
+    {
+      "pointId": "korok:K10"
+    },
+    {
+      "pointId": "korok:K12"
+    },
+    {
+      "pointId": "korok:H59"
+    },
+    {
+      "pointId": "korok:H63"
+    },
+    {
+      "pointId": "korok:H68"
+    },
+    {
+      "pointId": "korok:R01"
+    },
+    {
+      "pointId": "korok:H71"
+    },
+    {
+      "pointId": "korok:R34"
+    },
+    {
+      "pointId": "korok:R28"
+    },
+    {
+      "pointId": "korok:R29"
+    },
+    {
+      "pointId": "korok:R20"
+    },
+    {
+      "pointId": "korok:R12"
+    },
+    {
+      "pointId": "shrine:Dungeon055"
+    },
+    {
+      "pointId": "korok:H73"
+    },
+    {
+      "pointId": "korok:R04"
+    },
+    {
+      "pointId": "korok:K22"
+    },
+    {
+      "pointId": "korok:K20"
+    },
+    {
+      "pointId": "korok:K21"
+    },
+    {
+      "pointId": "korok:K15"
+    },
+    {
+      "pointId": "korok:K14"
+    },
+    {
+      "pointId": "korok:K13"
+    },
+    {
+      "pointId": "korok:K09"
+    },
+    {
+      "pointId": "chest:Dungeon115:3962878289"
+    },
+    {
+      "pointId": "shrine:Dungeon115"
+    },
+    {
+      "pointId": "chest:186643694"
+    },
+    {
+      "pointId": "chest:1378726307"
+    },
+    {
+      "pointId": "quest:from-the-ground-up"
     }
   ]
 }
