@@ -1462,6 +1462,500 @@
     },
     {
       "pointId": "chest:1244520185"
+    },
+    {
+      "pointId": "chest:Dungeon040:3497573834"
+    },
+    {
+      "pointId": "chest:Dungeon040:1402060224"
+    },
+    {
+      "pointId": "chest:Dungeon040:616546705"
+    },
+    {
+      "pointId": "chest:Dungeon040:2202095126"
+    },
+    {
+      "pointId": "shrine:Dungeon040"
+    },
+    {
+      "pointId": "korok:C53"
+    },
+    {
+      "pointId": "korok:C47"
+    },
+    {
+      "pointId": "korok:C38"
+    },
+    {
+      "pointId": "hinox:851170738"
+    },
+    {
+      "pointId": "korok:C36"
+    },
+    {
+      "pointId": "chest:408756811"
+    },
+    {
+      "pointId": "chest:1833151420"
+    },
+    {
+      "pointId": "korok:C37"
+    },
+    {
+      "pointId": "guardian:4213135951"
+    },
+    {
+      "pointId": "korok:C39"
+    },
+    {
+      "pointId": "korok:C40"
+    },
+    {
+      "pointId": "korok:C41"
+    },
+    {
+      "pointId": "korok:C48"
+    },
+    {
+      "pointId": "chest:1243080332"
+    },
+    {
+      "pointId": "korok:C54"
+    },
+    {
+      "pointId": "chest:154457414"
+    },
+    {
+      "pointId": "chest:865093810"
+    },
+    {
+      "pointId": "chest:1780912248"
+    },
+    {
+      "pointId": "chest:468536599"
+    },
+    {
+      "pointId": "guardian:367948831"
+    },
+    {
+      "pointId": "korok:C49"
+    },
+    {
+      "pointId": "korok:C42"
+    },
+    {
+      "pointId": "korok:C43"
+    },
+    {
+      "pointId": "chest:406427291"
+    },
+    {
+      "pointId": "korok:C35"
+    },
+    {
+      "pointId": "memory:subdued-ceremony"
+    },
+    {
+      "pointId": "korok:C31"
+    },
+    {
+      "pointId": "chest:Dungeon073:628803076"
+    },
+    {
+      "pointId": "shrine:Dungeon073"
+    },
+    {
+      "pointId": "chest:2214788523"
+    },
+    {
+      "pointId": "chest:135294763"
+    },
+    {
+      "pointId": "korok:C62",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:2074155839"
+    },
+    {
+      "pointId": "korok:C63"
+    },
+    {
+      "pointId": "korok:C69"
+    },
+    {
+      "pointId": "memory:resolve-and-grief"
+    },
+    {
+      "pointId": "korok:C82"
+    },
+    {
+      "pointId": "korok:C83"
+    },
+    {
+      "pointId": "korok:C76"
+    },
+    {
+      "pointId": "korok:C75"
+    },
+    {
+      "pointId": "talus:3812413946"
+    },
+    {
+      "pointId": "korok:C84"
+    },
+    {
+      "pointId": "chest:2856675622"
+    },
+    {
+      "pointId": "korok:C77"
+    },
+    {
+      "pointId": "stable:Location_RiverSideHatago"
+    },
+    {
+      "pointId": "chest:26843095"
+    },
+    {
+      "pointId": "chest:3799975868"
+    },
+    {
+      "pointId": "korok:C65"
+    },
+    {
+      "pointId": "korok:C71"
+    },
+    {
+      "pointId": "chest:206270111"
+    },
+    {
+      "pointId": "korok:C64"
+    },
+    {
+      "pointId": "korok:C70"
+    },
+    {
+      "pointId": "korok:C55"
+    },
+    {
+      "pointId": "korok:C56"
+    },
+    {
+      "pointId": "chest:3623835588"
+    },
+    {
+      "pointId": "memory:despair"
+    },
+    {
+      "pointId": "korok:C51"
+    },
+    {
+      "pointId": "korok:C45"
+    },
+    {
+      "pointId": "guardian:3800503521"
+    },
+    {
+      "pointId": "hinox:3744176720"
+    },
+    {
+      "pointId": "guardian:1026285922"
+    },
+    {
+      "pointId": "korok:C50"
+    },
+    {
+      "pointId": "chest:2377598779"
+    },
+    {
+      "pointId": "korok:C44"
+    },
+    {
+      "pointId": "chest:1807902579"
+    },
+    {
+      "pointId": "korok:C34"
+    },
+    {
+      "pointId": "hinox:1266282060"
+    },
+    {
+      "pointId": "korok:C23"
+    },
+    {
+      "pointId": "korok:C18"
+    },
+    {
+      "pointId": "korok:C13"
+    },
+    {
+      "pointId": "talus:853217538"
+    },
+    {
+      "pointId": "korok:C06"
+    },
+    {
+      "pointId": "korok:C12"
+    },
+    {
+      "pointId": "korok:C19"
+    },
+    {
+      "pointId": "korok:C11"
+    },
+    {
+      "pointId": "korok:C09"
+    },
+    {
+      "pointId": "chest:Dungeon079:2855684808"
+    },
+    {
+      "pointId": "shrine:Dungeon079"
+    },
+    {
+      "pointId": "korok:C02"
+    },
+    {
+      "pointId": "hinox:1287559097"
+    },
+    {
+      "pointId": "korok:C05"
+    },
+    {
+      "pointId": "korok:C04"
+    },
+    {
+      "pointId": "korok:C10"
+    },
+    {
+      "pointId": "korok:C17"
+    },
+    {
+      "pointId": "korok:C28"
+    },
+    {
+      "pointId": "korok:C29"
+    },
+    {
+      "pointId": "korok:C33"
+    },
+    {
+      "pointId": "korok:C32"
+    },
+    {
+      "pointId": "chest:1337874741"
+    },
+    {
+      "pointId": "chest:1397757005"
+    },
+    {
+      "pointId": "korok:C16"
+    },
+    {
+      "pointId": "korok:C22"
+    },
+    {
+      "pointId": "chest:2290729921"
+    },
+    {
+      "pointId": "korok:C26"
+    },
+    {
+      "pointId": "chest:3047587072"
+    },
+    {
+      "pointId": "chest:3010491383"
+    },
+    {
+      "pointId": "korok:C08"
+    },
+    {
+      "pointId": "korok:C03"
+    },
+    {
+      "pointId": "korok:C01"
+    },
+    {
+      "pointId": "korok:C07"
+    },
+    {
+      "pointId": "talus:3869714669"
+    },
+    {
+      "pointId": "chest:Dungeon074:821435950"
+    },
+    {
+      "pointId": "shrine:Dungeon074"
+    },
+    {
+      "pointId": "korok:C14"
+    },
+    {
+      "pointId": "korok:C21"
+    },
+    {
+      "pointId": "korok:C20"
+    },
+    {
+      "pointId": "korok:C25"
+    },
+    {
+      "pointId": "korok:C30"
+    },
+    {
+      "pointId": "korok:C24"
+    },
+    {
+      "pointId": "korok:R27"
+    },
+    {
+      "pointId": "korok:R26"
+    },
+    {
+      "pointId": "chest:Dungeon004:3918894197"
+    },
+    {
+      "pointId": "shrine:Dungeon004"
+    },
+    {
+      "pointId": "tower:ridgeland-tower"
+    },
+    {
+      "pointId": "chest:Dungeon021:651697158"
+    },
+    {
+      "pointId": "chest:Dungeon021:1608635741"
+    },
+    {
+      "pointId": "shrine:Dungeon021"
+    },
+    {
+      "pointId": "korok:R08"
+    },
+    {
+      "pointId": "korok:R14"
+    },
+    {
+      "pointId": "korok:R15"
+    },
+    {
+      "pointId": "korok:R18"
+    },
+    {
+      "pointId": "korok:R24"
+    },
+    {
+      "pointId": "korok:R23"
+    },
+    {
+      "pointId": "korok:R22"
+    },
+    {
+      "pointId": "hinox:3627901807"
+    },
+    {
+      "pointId": "korok:R31"
+    },
+    {
+      "pointId": "korok:R17"
+    },
+    {
+      "pointId": "korok:R21"
+    },
+    {
+      "pointId": "stable:Location_TabantaBridgeHatago"
+    },
+    {
+      "pointId": "chest:Dungeon037:3658282587"
+    },
+    {
+      "pointId": "shrine:Dungeon037"
+    },
+    {
+      "pointId": "korok:R59",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:R71"
+    },
+    {
+      "pointId": "korok:R72"
+    },
+    {
+      "pointId": "korok:R63"
+    },
+    {
+      "pointId": "korok:R64"
+    },
+    {
+      "pointId": "korok:R65"
+    },
+    {
+      "pointId": "korok:R66"
+    },
+    {
+      "pointId": "korok:R67"
+    },
+    {
+      "pointId": "chest:3780012504"
+    },
+    {
+      "pointId": "korok:R73"
+    },
+    {
+      "pointId": "korok:R77"
+    },
+    {
+      "pointId": "korok:R78"
+    },
+    {
+      "pointId": "korok:R79"
+    },
+    {
+      "pointId": "korok:R74"
+    },
+    {
+      "pointId": "memory:to-mount-lanayru"
+    },
+    {
+      "pointId": "korok:R58"
+    },
+    {
+      "pointId": "korok:R49"
+    },
+    {
+      "pointId": "korok:R48"
+    },
+    {
+      "pointId": "korok:R56"
+    },
+    {
+      "pointId": "korok:R68"
+    },
+    {
+      "pointId": "korok:R55"
+    },
+    {
+      "pointId": "chest:3859239268"
+    },
+    {
+      "pointId": "korok:R62"
+    },
+    {
+      "pointId": "korok:R60"
+    },
+    {
+      "pointId": "chest:Dungeon058:718693766"
+    },
+    {
+      "pointId": "chest:Dungeon058:3819328534"
+    },
+    {
+      "pointId": "chest:Dungeon058:359699135"
+    },
+    {
+      "pointId": "shrine:Dungeon058"
     }
   ]
 }
