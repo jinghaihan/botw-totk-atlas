@@ -4391,6 +4391,220 @@
     },
     {
       "pointId": "korok:G16"
+    },
+    {
+      "pointId": "chest:3331856446"
+    },
+    {
+      "pointId": "chest:3719160080"
+    },
+    {
+      "pointId": "chest:854114284"
+    },
+    {
+      "pointId": "memory:urbosas-hand",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "temple:Electric_Relic"
+    },
+    {
+      "pointId": "quest:Electric_Relic",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "quest:medicinal-molduga"
+    },
+    {
+      "pointId": "quest:the-mystery-polluter"
+    },
+    {
+      "pointId": "quest:the-search-for-barta"
+    },
+    {
+      "pointId": "quest:the-thunder-helm"
+    },
+    {
+      "pointId": "shrine:Dungeon093"
+    },
+    {
+      "pointId": "minigame:mounted-obstacle-course",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "minigame:mounted-archery"
+    },
+    {
+      "pointId": "quest:curry-for-what-ails-you",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:H69"
+    },
+    {
+      "pointId": "korok:H70"
+    },
+    {
+      "pointId": "korok:H67"
+    },
+    {
+      "pointId": "tower:hebra-tower"
+    },
+    {
+      "pointId": "korok:H57"
+    },
+    {
+      "pointId": "korok:H61"
+    },
+    {
+      "pointId": "chest:2127983644"
+    },
+    {
+      "pointId": "talus:321907823"
+    },
+    {
+      "pointId": "korok:H66"
+    },
+    {
+      "pointId": "korok:H65"
+    },
+    {
+      "pointId": "chest:3463226373"
+    },
+    {
+      "pointId": "korok:H64"
+    },
+    {
+      "pointId": "chest:Dungeon104:2852596923"
+    },
+    {
+      "pointId": "shrine:Dungeon104"
+    },
+    {
+      "pointId": "korok:H56"
+    },
+    {
+      "pointId": "korok:H50"
+    },
+    {
+      "pointId": "korok:H47"
+    },
+    {
+      "pointId": "korok:H49"
+    },
+    {
+      "pointId": "korok:H48"
+    },
+    {
+      "pointId": "korok:H46"
+    },
+    {
+      "pointId": "korok:H45"
+    },
+    {
+      "pointId": "korok:H51"
+    },
+    {
+      "pointId": "chest:Dungeon052:2975470194"
+    },
+    {
+      "pointId": "shrine:Dungeon052"
+    },
+    {
+      "pointId": "korok:H60"
+    },
+    {
+      "pointId": "lynel:1423341458"
+    },
+    {
+      "pointId": "korok:H53"
+    },
+    {
+      "pointId": "korok:H41"
+    },
+    {
+      "pointId": "korok:H42"
+    },
+    {
+      "pointId": "chest:Dungeon051:4272783493"
+    },
+    {
+      "pointId": "chest:Dungeon051:2905879506"
+    },
+    {
+      "pointId": "shrine:Dungeon051"
+    },
+    {
+      "pointId": "korok:H40"
+    },
+    {
+      "pointId": "hinox:2009832062"
+    },
+    {
+      "pointId": "korok:H32"
+    },
+    {
+      "pointId": "korok:H23"
+    },
+    {
+      "pointId": "korok:H07"
+    },
+    {
+      "pointId": "korok:H08"
+    },
+    {
+      "pointId": "korok:H02"
+    },
+    {
+      "pointId": "korok:H03"
+    },
+    {
+      "pointId": "shrine:Dungeon118"
+    },
+    {
+      "pointId": "korok:H17"
+    },
+    {
+      "pointId": "korok:H24"
+    },
+    {
+      "pointId": "korok:H39"
+    },
+    {
+      "pointId": "korok:H25"
+    },
+    {
+      "pointId": "korok:H18"
+    },
+    {
+      "pointId": "korok:H26"
+    },
+    {
+      "pointId": "chest:Dungeon087:56897618"
+    },
+    {
+      "pointId": "shrine:Dungeon087"
+    },
+    {
+      "pointId": "korok:H27"
+    },
+    {
+      "pointId": "korok:H10"
+    },
+    {
+      "pointId": "korok:H09"
+    },
+    {
+      "pointId": "korok:H11"
+    },
+    {
+      "pointId": "korok:H21"
+    },
+    {
+      "pointId": "shrine:Dungeon046"
+    },
+    {
+      "pointId": "korok:H20"
     }
   ]
 }
