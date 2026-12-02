@@ -4842,6 +4842,124 @@
     },
     {
       "pointId": "quest:from-the-ground-up"
+    },
+    {
+      "pointId": "chest:Dungeon120:1562844085",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon120"
+    },
+    {
+      "pointId": "chest:Dungeon123:2785472328",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon123"
+    },
+    {
+      "pointId": "chest:Dungeon135:3694474462"
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon135"
+    },
+    {
+      "pointId": "chest:Dungeon122:4075460597",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon122"
+    },
+    {
+      "pointId": "chest:Dungeon127:1095169988",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon127"
+    },
+    {
+      "pointId": "chest:Dungeon128:1082925680",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon128"
+    },
+    {
+      "pointId": "chest:Dungeon129:3187836279",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon129"
+    },
+    {
+      "pointId": "rematch:Rito",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon132",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon131",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:Dungeon130:2937439544",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon130"
+    },
+    {
+      "pointId": "rematch:Goron",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:Dungeon126:1344934344",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon126"
+    },
+    {
+      "pointId": "chest:Dungeon124:1836215605",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon124"
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon125",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "rematch:Zora",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:Dungeon133:1178751663",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon133"
+    },
+    {
+      "pointId": "chest:Dungeon134:2056438385",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon134"
+    },
+    {
+      "pointId": "chest:Dungeon121:1235062787",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "dlc-shrine:Dungeon121"
+    },
+    {
+      "pointId": "rematch:Gerudo",
+      "jumpBefore": true
     }
   ]
 }
