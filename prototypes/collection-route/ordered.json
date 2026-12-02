@@ -3834,6 +3834,251 @@
     },
     {
       "pointId": "memory:the-master-sword"
+    },
+    {
+      "pointId": "quest:TrialSword"
+    },
+    {
+      "pointId": "shrine:Dungeon078",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "quest:a-freezing-rod",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:Dungeon001:3852730446",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "shrine:Dungeon001"
+    },
+    {
+      "pointId": "korok:G32"
+    },
+    {
+      "pointId": "korok:W08"
+    },
+    {
+      "pointId": "korok:W10"
+    },
+    {
+      "pointId": "stable:Location_GerudoHatago"
+    },
+    {
+      "pointId": "chest:3214244294"
+    },
+    {
+      "pointId": "korok:W15"
+    },
+    {
+      "pointId": "chest:Dungeon010:1396031621"
+    },
+    {
+      "pointId": "shrine:Dungeon010"
+    },
+    {
+      "pointId": "korok:W19"
+    },
+    {
+      "pointId": "korok:W31"
+    },
+    {
+      "pointId": "korok:W32"
+    },
+    {
+      "pointId": "chest:2218727311"
+    },
+    {
+      "pointId": "chest:2076156603"
+    },
+    {
+      "pointId": "tower:wasteland-tower"
+    },
+    {
+      "pointId": "korok:W33"
+    },
+    {
+      "pointId": "korok:W34"
+    },
+    {
+      "pointId": "korok:W27"
+    },
+    {
+      "pointId": "korok:W20"
+    },
+    {
+      "pointId": "korok:G36"
+    },
+    {
+      "pointId": "korok:W21"
+    },
+    {
+      "pointId": "korok:W26"
+    },
+    {
+      "pointId": "korok:W24"
+    },
+    {
+      "pointId": "talus:3273877672"
+    },
+    {
+      "pointId": "korok:W07"
+    },
+    {
+      "pointId": "talus:2827830463"
+    },
+    {
+      "pointId": "korok:W23"
+    },
+    {
+      "pointId": "korok:W11"
+    },
+    {
+      "pointId": "korok:W16"
+    },
+    {
+      "pointId": "korok:W12"
+    },
+    {
+      "pointId": "chest:3974488821"
+    },
+    {
+      "pointId": "korok:W14"
+    },
+    {
+      "pointId": "korok:G35"
+    },
+    {
+      "pointId": "korok:W30",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "guardian:3346995733"
+    },
+    {
+      "pointId": "korok:W38"
+    },
+    {
+      "pointId": "korok:W39"
+    },
+    {
+      "pointId": "talus:975119268"
+    },
+    {
+      "pointId": "korok:W46"
+    },
+    {
+      "pointId": "korok:W45"
+    },
+    {
+      "pointId": "korok:W41"
+    },
+    {
+      "pointId": "guardian:3559217329"
+    },
+    {
+      "pointId": "korok:W22"
+    },
+    {
+      "pointId": "korok:W48",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:W49"
+    },
+    {
+      "pointId": "korok:W50"
+    },
+    {
+      "pointId": "korok:W58"
+    },
+    {
+      "pointId": "chest:Dungeon103:3735012660"
+    },
+    {
+      "pointId": "shrine:Dungeon103"
+    },
+    {
+      "pointId": "korok:W54"
+    },
+    {
+      "pointId": "korok:W59"
+    },
+    {
+      "pointId": "korok:W64"
+    },
+    {
+      "pointId": "korok:W60"
+    },
+    {
+      "pointId": "korok:W53"
+    },
+    {
+      "pointId": "shrine:Dungeon090"
+    },
+    {
+      "pointId": "talus:372172601",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "memory:blades-of-the-yiga"
+    },
+    {
+      "pointId": "location:Location_Oasis"
+    },
+    {
+      "pointId": "quest:an-ice-guy"
+    },
+    {
+      "pointId": "chest:1152452426"
+    },
+    {
+      "pointId": "chest:3224206340"
+    },
+    {
+      "pointId": "chest:2317217745"
+    },
+    {
+      "pointId": "chest:528853506"
+    },
+    {
+      "pointId": "shrine:Dungeon060"
+    },
+    {
+      "pointId": "quest:GerudoTown",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "location:Location_Gerudo"
+    },
+    {
+      "pointId": "quest:tools-of-the-trade"
+    },
+    {
+      "pointId": "quest:the-secret-clubs-secret"
+    },
+    {
+      "pointId": "korok:W42"
+    },
+    {
+      "pointId": "korok:W17",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:G34"
+    },
+    {
+      "pointId": "chest:Dungeon032:2298702348"
+    },
+    {
+      "pointId": "chest:Dungeon032:1366576292"
+    },
+    {
+      "pointId": "chest:Dungeon032:2917484848"
+    },
+    {
+      "pointId": "shrine:Dungeon032"
     }
   ]
 }
