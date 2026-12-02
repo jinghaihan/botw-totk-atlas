@@ -2885,6 +2885,396 @@
     },
     {
       "pointId": "korok:A15"
+    },
+    {
+      "pointId": "korok:A14"
+    },
+    {
+      "pointId": "lab:Location_AncientLabo"
+    },
+    {
+      "pointId": "korok:A19"
+    },
+    {
+      "pointId": "korok:A22"
+    },
+    {
+      "pointId": "korok:A26"
+    },
+    {
+      "pointId": "korok:A20"
+    },
+    {
+      "pointId": "memory:slumbering-power"
+    },
+    {
+      "pointId": "chest:Dungeon084:1101189494"
+    },
+    {
+      "pointId": "shrine:Dungeon084"
+    },
+    {
+      "pointId": "korok:A21"
+    },
+    {
+      "pointId": "korok:A18"
+    },
+    {
+      "pointId": "lynel:1529588945"
+    },
+    {
+      "pointId": "korok:A13"
+    },
+    {
+      "pointId": "lynel:3396778219"
+    },
+    {
+      "pointId": "korok:A07"
+    },
+    {
+      "pointId": "korok:A04"
+    },
+    {
+      "pointId": "korok:A06"
+    },
+    {
+      "pointId": "hinox:1028264440"
+    },
+    {
+      "pointId": "korok:A03"
+    },
+    {
+      "pointId": "korok:A02"
+    },
+    {
+      "pointId": "chest:Dungeon102:1161464155"
+    },
+    {
+      "pointId": "shrine:Dungeon102"
+    },
+    {
+      "pointId": "chest:696414052"
+    },
+    {
+      "pointId": "korok:A05"
+    },
+    {
+      "pointId": "korok:A12"
+    },
+    {
+      "pointId": "korok:A11"
+    },
+    {
+      "pointId": "korok:A10"
+    },
+    {
+      "pointId": "korok:A24",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:A17"
+    },
+    {
+      "pointId": "korok:A09"
+    },
+    {
+      "pointId": "korok:A08"
+    },
+    {
+      "pointId": "chest:3277182306"
+    },
+    {
+      "pointId": "chest:Dungeon105:832725204"
+    },
+    {
+      "pointId": "shrine:Dungeon105"
+    },
+    {
+      "pointId": "chest:306589417"
+    },
+    {
+      "pointId": "chest:3048637654"
+    },
+    {
+      "pointId": "chest:3858828915"
+    },
+    {
+      "pointId": "korok:D54"
+    },
+    {
+      "pointId": "korok:L09"
+    },
+    {
+      "pointId": "korok:L27"
+    },
+    {
+      "pointId": "korok:L26"
+    },
+    {
+      "pointId": "korok:L30"
+    },
+    {
+      "pointId": "chest:2854121351"
+    },
+    {
+      "pointId": "chest:2492542738"
+    },
+    {
+      "pointId": "tower:lake-tower"
+    },
+    {
+      "pointId": "korok:L15"
+    },
+    {
+      "pointId": "korok:L14"
+    },
+    {
+      "pointId": "korok:L31"
+    },
+    {
+      "pointId": "chest:3715709569"
+    },
+    {
+      "pointId": "korok:L32"
+    },
+    {
+      "pointId": "chest:3559532458"
+    },
+    {
+      "pointId": "korok:L39"
+    },
+    {
+      "pointId": "chest:599080023"
+    },
+    {
+      "pointId": "korok:L40"
+    },
+    {
+      "pointId": "korok:L33"
+    },
+    {
+      "pointId": "korok:L16"
+    },
+    {
+      "pointId": "korok:L11"
+    },
+    {
+      "pointId": "korok:L10"
+    },
+    {
+      "pointId": "korok:L12"
+    },
+    {
+      "pointId": "korok:L04"
+    },
+    {
+      "pointId": "chest:632077327"
+    },
+    {
+      "pointId": "korok:L05"
+    },
+    {
+      "pointId": "korok:L06"
+    },
+    {
+      "pointId": "korok:L02"
+    },
+    {
+      "pointId": "korok:L01"
+    },
+    {
+      "pointId": "chest:1468292364"
+    },
+    {
+      "pointId": "chest:1254156027"
+    },
+    {
+      "pointId": "korok:L20"
+    },
+    {
+      "pointId": "korok:L17"
+    },
+    {
+      "pointId": "korok:L18"
+    },
+    {
+      "pointId": "korok:L13"
+    },
+    {
+      "pointId": "korok:L07"
+    },
+    {
+      "pointId": "korok:L19"
+    },
+    {
+      "pointId": "korok:L28"
+    },
+    {
+      "pointId": "korok:L35"
+    },
+    {
+      "pointId": "korok:L29"
+    },
+    {
+      "pointId": "korok:L34"
+    },
+    {
+      "pointId": "korok:L44"
+    },
+    {
+      "pointId": "korok:L43"
+    },
+    {
+      "pointId": "korok:L42"
+    },
+    {
+      "pointId": "korok:L38",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:L24"
+    },
+    {
+      "pointId": "korok:L25"
+    },
+    {
+      "pointId": "chest:Dungeon068:319620032"
+    },
+    {
+      "pointId": "shrine:Dungeon068"
+    },
+    {
+      "pointId": "korok:L08"
+    },
+    {
+      "pointId": "korok:L22"
+    },
+    {
+      "pointId": "korok:L23"
+    },
+    {
+      "pointId": "korok:L37",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:L21"
+    },
+    {
+      "pointId": "korok:L36"
+    },
+    {
+      "pointId": "talus:491623064"
+    },
+    {
+      "pointId": "korok:L41"
+    },
+    {
+      "pointId": "lynel:1819222204"
+    },
+    {
+      "pointId": "korok:L62"
+    },
+    {
+      "pointId": "chest:2748645519"
+    },
+    {
+      "pointId": "lynel:459804714"
+    },
+    {
+      "pointId": "hinox:2815854988"
+    },
+    {
+      "pointId": "korok:L68"
+    },
+    {
+      "pointId": "korok:L67"
+    },
+    {
+      "pointId": "chest:Dungeon069:1505890884"
+    },
+    {
+      "pointId": "shrine:Dungeon069"
+    },
+    {
+      "pointId": "korok:L69"
+    },
+    {
+      "pointId": "korok:L80"
+    },
+    {
+      "pointId": "korok:L81"
+    },
+    {
+      "pointId": "quest:hunt-for-the-giant-horse"
+    },
+    {
+      "pointId": "stable:Location_FaronHatago002"
+    },
+    {
+      "pointId": "chest:Dungeon054:2042129072"
+    },
+    {
+      "pointId": "chest:Dungeon054:393155234"
+    },
+    {
+      "pointId": "chest:Dungeon054:3705447709"
+    },
+    {
+      "pointId": "shrine:Dungeon054"
+    },
+    {
+      "pointId": "korok:L72"
+    },
+    {
+      "pointId": "korok:L64"
+    },
+    {
+      "pointId": "korok:L63"
+    },
+    {
+      "pointId": "korok:L47"
+    },
+    {
+      "pointId": "korok:L59"
+    },
+    {
+      "pointId": "korok:L50"
+    },
+    {
+      "pointId": "chest:2842888344"
+    },
+    {
+      "pointId": "korok:L48"
+    },
+    {
+      "pointId": "korok:L49"
+    },
+    {
+      "pointId": "korok:L60"
+    },
+    {
+      "pointId": "korok:L70"
+    },
+    {
+      "pointId": "korok:L71"
+    },
+    {
+      "pointId": "korok:L74"
+    },
+    {
+      "pointId": "korok:L76"
+    },
+    {
+      "pointId": "korok:L75"
+    },
+    {
+      "pointId": "chest:849119559"
+    },
+    {
+      "pointId": "location:secret-horse-god-malanya"
+    },
+    {
+      "pointId": "quest:the-horseback-hoodlums"
     }
   ]
 }
