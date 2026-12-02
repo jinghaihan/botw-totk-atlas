@@ -2302,6 +2302,318 @@
     },
     {
       "pointId": "stable:Location_RitoHatago"
+    },
+    {
+      "pointId": "location:Location_Rito"
+    },
+    {
+      "pointId": "korok:T15"
+    },
+    {
+      "pointId": "chest:Dungeon035:450234134"
+    },
+    {
+      "pointId": "chest:Dungeon035:4270154666"
+    },
+    {
+      "pointId": "chest:Dungeon035:2699775799"
+    },
+    {
+      "pointId": "shrine:Dungeon035"
+    },
+    {
+      "pointId": "memory:revalis-flap"
+    },
+    {
+      "pointId": "temple:Wind_Relic"
+    },
+    {
+      "pointId": "chest:1994756610"
+    },
+    {
+      "pointId": "quest:the-spark-of-romance"
+    },
+    {
+      "pointId": "quest:find-kheel"
+    },
+    {
+      "pointId": "quest:the-apple-of-my-eye"
+    },
+    {
+      "pointId": "korok:T14"
+    },
+    {
+      "pointId": "korok:T10"
+    },
+    {
+      "pointId": "korok:T17"
+    },
+    {
+      "pointId": "shrine-quest:recital-at-warblers-nest"
+    },
+    {
+      "pointId": "chest:Dungeon012:2875625519"
+    },
+    {
+      "pointId": "chest:Dungeon012:2260374746"
+    },
+    {
+      "pointId": "shrine:Dungeon012"
+    },
+    {
+      "pointId": "shrine-quest:the-ancient-rito-song"
+    },
+    {
+      "pointId": "chest:Dungeon008:3513544036"
+    },
+    {
+      "pointId": "shrine:Dungeon008"
+    },
+    {
+      "pointId": "korok:T03",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:2569362692"
+    },
+    {
+      "pointId": "korok:E45",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "stable:Location_DeathMountainHatago"
+    },
+    {
+      "pointId": "chest:Dungeon031:4073019342"
+    },
+    {
+      "pointId": "shrine:Dungeon031"
+    },
+    {
+      "pointId": "tower:eldin-tower"
+    },
+    {
+      "pointId": "korok:E44",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:E39"
+    },
+    {
+      "pointId": "chest:Dungeon002:2489506180"
+    },
+    {
+      "pointId": "shrine:Dungeon002"
+    },
+    {
+      "pointId": "korok:E34"
+    },
+    {
+      "pointId": "korok:E30"
+    },
+    {
+      "pointId": "korok:E38"
+    },
+    {
+      "pointId": "korok:E40"
+    },
+    {
+      "pointId": "korok:E41"
+    },
+    {
+      "pointId": "korok:E42"
+    },
+    {
+      "pointId": "korok:E43"
+    },
+    {
+      "pointId": "korok:E37"
+    },
+    {
+      "pointId": "korok:E36"
+    },
+    {
+      "pointId": "chest:Dungeon000:1061208573"
+    },
+    {
+      "pointId": "chest:Dungeon000:3853713592"
+    },
+    {
+      "pointId": "chest:Dungeon000:1015560256"
+    },
+    {
+      "pointId": "chest:Dungeon000:79753044"
+    },
+    {
+      "pointId": "shrine:Dungeon000"
+    },
+    {
+      "pointId": "korok:E32",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:E33"
+    },
+    {
+      "pointId": "guardian:1543401762"
+    },
+    {
+      "pointId": "korok:E29"
+    },
+    {
+      "pointId": "guardian:744877403"
+    },
+    {
+      "pointId": "korok:E28"
+    },
+    {
+      "pointId": "chest:1320534692"
+    },
+    {
+      "pointId": "korok:E27"
+    },
+    {
+      "pointId": "chest:Dungeon067:3617692800"
+    },
+    {
+      "pointId": "chest:Dungeon067:2541023350"
+    },
+    {
+      "pointId": "shrine:Dungeon067"
+    },
+    {
+      "pointId": "korok:E26"
+    },
+    {
+      "pointId": "talus:2112489205"
+    },
+    {
+      "pointId": "quest:fireproof-lizard-roundup"
+    },
+    {
+      "pointId": "korok:E19"
+    },
+    {
+      "pointId": "korok:E25"
+    },
+    {
+      "pointId": "korok:E24"
+    },
+    {
+      "pointId": "chest:4287160948"
+    },
+    {
+      "pointId": "chest:2166831310"
+    },
+    {
+      "pointId": "chest:2717641349"
+    },
+    {
+      "pointId": "location:Location_Goron"
+    },
+    {
+      "pointId": "korok:E15"
+    },
+    {
+      "pointId": "korok:E14"
+    },
+    {
+      "pointId": "korok:E13"
+    },
+    {
+      "pointId": "chest:Dungeon026:2775322850"
+    },
+    {
+      "pointId": "chest:Dungeon026:2783782463"
+    },
+    {
+      "pointId": "chest:Dungeon026:1306359972"
+    },
+    {
+      "pointId": "shrine:Dungeon026"
+    },
+    {
+      "pointId": "korok:E07",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:Dungeon028:4196993938"
+    },
+    {
+      "pointId": "chest:Dungeon028:3281368662"
+    },
+    {
+      "pointId": "chest:Dungeon028:304910307"
+    },
+    {
+      "pointId": "chest:Dungeon028:3826616279"
+    },
+    {
+      "pointId": "chest:Dungeon028:223462799"
+    },
+    {
+      "pointId": "chest:Dungeon028:1249330112"
+    },
+    {
+      "pointId": "shrine:Dungeon028"
+    },
+    {
+      "pointId": "korok:E16",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:607911630"
+    },
+    {
+      "pointId": "korok:E17"
+    },
+    {
+      "pointId": "korok:E10"
+    },
+    {
+      "pointId": "korok:E11"
+    },
+    {
+      "pointId": "talus:4143112243"
+    },
+    {
+      "pointId": "korok:E09"
+    },
+    {
+      "pointId": "korok:E06"
+    },
+    {
+      "pointId": "korok:E04"
+    },
+    {
+      "pointId": "hinox:3410381997"
+    },
+    {
+      "pointId": "korok:A01"
+    },
+    {
+      "pointId": "chest:303953733"
+    },
+    {
+      "pointId": "korok:E05"
+    },
+    {
+      "pointId": "shrine-quest:the-gut-check-challenge"
+    },
+    {
+      "pointId": "chest:Dungeon091:1597604003"
+    },
+    {
+      "pointId": "shrine:Dungeon091"
+    },
+    {
+      "pointId": "korok:E12"
+    },
+    {
+      "pointId": "chest:3728946584"
+    },
+    {
+      "pointId": "chest:2211088610"
     }
   ]
 }
