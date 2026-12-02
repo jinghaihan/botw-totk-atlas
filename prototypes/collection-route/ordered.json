@@ -1371,7 +1371,7 @@
       "jumpBefore": true
     },
     {
-      "pointId": "korok:R80"
+      "pointId": "korok:G29"
     },
     {
       "pointId": "korok:C88"
@@ -1873,7 +1873,7 @@
       "pointId": "shrine:Dungeon037"
     },
     {
-      "pointId": "korok:G23",
+      "pointId": "korok:R80",
       "jumpBefore": true
     },
     {
