@@ -1,9 +1,9 @@
 import type { CatalogPoint } from '@/domain/game'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { routeGeometry } from '../prototypes/collection-route/geometry'
-import route from '../prototypes/collection-route/ordered.json'
 import { indexHeroPath } from '../src/domain/hero-path-playback'
+import { routeGeometry } from '../src/games/collection-route/geometry'
+import route from '../src/games/collection-route/ordered.json'
 
 const catalog = JSON.parse(readFileSync(new URL('../public/catalogs/botw.json', import.meta.url), 'utf8')) as CatalogPoint[]
 

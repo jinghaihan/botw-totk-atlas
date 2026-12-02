@@ -17,6 +17,7 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 - Browse both maps without a save, or create a profile and mark progress by hand.
 - Track shrines, treasure chests, Koroks, quests, and other collection records. Updating a profile from a save preserves manual marks for points whose progress cannot be read from that save.
 - View shrine chest contents and mark each chest independently of shrine completion. Track records without map coordinates, such as compendium entries and recipes, from the collection page.
+- Follow a BOTW collection route from the current profile, with numbered objectives, shared completion marks, and step-by-step navigation.
 - Open linked objective guides from point details.
 - Check Lynel weapon types and arrows in point details, or search for them in the checklist.
 - Find overworld Guardian Stalkers, Skywatchers, Turrets, and Decayed Guardians in BOTW, with separate filters and manual completion marks.
@@ -25,11 +26,9 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 
 ## Development
 
-Run `pnpm install` and `pnpm dev`. The experimental collection-route preview is available at `/prototypes/collection-route/`. It shares profiles and completion marks with the main tracker. Planned connections are smoothed between existing objectives; recorded travel breaks use the Hero’s Path warp animation.
+Run `pnpm install` and `pnpm dev`. Select a BOTW profile and open **Route** from the main navigation. The route resumes at the first incomplete objective. Mark a point complete, then use **Next** to continue; selecting or playing the route never marks objectives automatically.
 
-The route covers all 900 Koroks, 120 base-game shrines, 16 DLC shrines, and 18 memories, alongside selected chests and other objectives. It uses the current BOTW profile and filters Master Mode encounters accordingly. Marking adjacent objectives complete turns their connecting route leg solid; selecting or playing the route does not change progress.
-
-The preview is developed on a feature branch and is not linked from the main interface.
+The route covers all 900 Koroks, 120 base-game shrines, 16 DLC shrines, and 18 memories, alongside selected chests and other objectives. It shares progress with the map and checklist and filters Master Mode encounters. Completed adjacent objectives have solid connecting legs; pending legs remain dashed. Smoothed connections show objective order rather than terrain navigation.
 
 ## Credits
 

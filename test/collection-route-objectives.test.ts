@@ -1,6 +1,6 @@
 import type { CatalogPoint } from '@/domain/game'
 import { describe, expect, it } from 'vitest'
-import { routeObjectives } from '../prototypes/collection-route/objectives'
+import { routeObjectives } from '../src/games/collection-route/objectives'
 
 const catalog: CatalogPoint[] = [
   { id: 'start', category: 'korok', name: 'Start', at: [0, 0] },
