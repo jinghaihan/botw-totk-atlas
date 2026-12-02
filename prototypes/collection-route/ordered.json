@@ -865,7 +865,7 @@
       "pointId": "korok:N21"
     },
     {
-      "pointId": "korok:N17"
+      "pointId": "korok:N39"
     },
     {
       "pointId": "korok:N31"
@@ -881,6 +881,277 @@
     },
     {
       "pointId": "korok:N19"
+    },
+    {
+      "pointId": "korok:N61",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:3557695569"
+    },
+    {
+      "pointId": "korok:N60"
+    },
+    {
+      "pointId": "chest:3246083737"
+    },
+    {
+      "pointId": "chest:3246815642"
+    },
+    {
+      "pointId": "korok:N62"
+    },
+    {
+      "pointId": "korok:N54"
+    },
+    {
+      "pointId": "korok:N63"
+    },
+    {
+      "pointId": "talus:3529818719"
+    },
+    {
+      "pointId": "korok:N56"
+    },
+    {
+      "pointId": "korok:N57"
+    },
+    {
+      "pointId": "korok:N55"
+    },
+    {
+      "pointId": "korok:N44"
+    },
+    {
+      "pointId": "korok:N40"
+    },
+    {
+      "pointId": "korok:N25"
+    },
+    {
+      "pointId": "korok:Z62"
+    },
+    {
+      "pointId": "korok:Z61"
+    },
+    {
+      "pointId": "chest:3759584426"
+    },
+    {
+      "pointId": "chest:1728252078"
+    },
+    {
+      "pointId": "chest:2553047599"
+    },
+    {
+      "pointId": "korok:Z56"
+    },
+    {
+      "pointId": "korok:N14"
+    },
+    {
+      "pointId": "korok:N17"
+    },
+    {
+      "pointId": "korok:N12"
+    },
+    {
+      "pointId": "chest:Dungeon117:993230"
+    },
+    {
+      "pointId": "shrine:Dungeon117"
+    },
+    {
+      "pointId": "korok:N24"
+    },
+    {
+      "pointId": "korok:N18"
+    },
+    {
+      "pointId": "chest:Dungeon112:2561429726",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "shrine:Dungeon112"
+    },
+    {
+      "pointId": "talus:1450825465",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "lynel:1288562591",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "talus:2367737901",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:68760609",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "tower:lanayru-tower"
+    },
+    {
+      "pointId": "korok:E45"
+    },
+    {
+      "pointId": "korok:Z12"
+    },
+    {
+      "pointId": "korok:Z02"
+    },
+    {
+      "pointId": "korok:Z03"
+    },
+    {
+      "pointId": "stable:Location_ForestHatago"
+    },
+    {
+      "pointId": "chest:4123439869"
+    },
+    {
+      "pointId": "location:Location_Cokiri"
+    },
+    {
+      "pointId": "chest:Dungeon022:944710900"
+    },
+    {
+      "pointId": "shrine:Dungeon022"
+    },
+    {
+      "pointId": "korok:Z60",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:932195220"
+    },
+    {
+      "pointId": "korok:Z50"
+    },
+    {
+      "pointId": "chest:Dungeon033:1852894353"
+    },
+    {
+      "pointId": "shrine:Dungeon033"
+    },
+    {
+      "pointId": "korok:Z49"
+    },
+    {
+      "pointId": "korok:Z48"
+    },
+    {
+      "pointId": "korok:Z47"
+    },
+    {
+      "pointId": "korok:Z37"
+    },
+    {
+      "pointId": "stable:Location_NorthHatelHatago"
+    },
+    {
+      "pointId": "chest:2958086101"
+    },
+    {
+      "pointId": "korok:C46"
+    },
+    {
+      "pointId": "chest:13508045"
+    },
+    {
+      "pointId": "korok:Z21"
+    },
+    {
+      "pointId": "chest:1019527254"
+    },
+    {
+      "pointId": "korok:Z11"
+    },
+    {
+      "pointId": "chest:Dungeon023:3463086557"
+    },
+    {
+      "pointId": "chest:Dungeon023:1274382149"
+    },
+    {
+      "pointId": "shrine:Dungeon023"
+    },
+    {
+      "pointId": "chest:246237684"
+    },
+    {
+      "pointId": "chest:655889537"
+    },
+    {
+      "pointId": "korok:Z30"
+    },
+    {
+      "pointId": "korok:Z39"
+    },
+    {
+      "pointId": "korok:Z38"
+    },
+    {
+      "pointId": "korok:Z40"
+    },
+    {
+      "pointId": "chest:1483366419"
+    },
+    {
+      "pointId": "chest:3758213647"
+    },
+    {
+      "pointId": "korok:Z41"
+    },
+    {
+      "pointId": "chest:Dungeon070:3032109463"
+    },
+    {
+      "pointId": "shrine:Dungeon070"
+    },
+    {
+      "pointId": "chest:2342074180"
+    },
+    {
+      "pointId": "chest:2026648602"
+    },
+    {
+      "pointId": "korok:Z23"
+    },
+    {
+      "pointId": "chest:971003604"
+    },
+    {
+      "pointId": "chest:2372027614"
+    },
+    {
+      "pointId": "chest:358523342"
+    },
+    {
+      "pointId": "location:Location_WhiteZora"
+    },
+    {
+      "pointId": "chest:1369310247"
+    },
+    {
+      "pointId": "lynel:1396251553"
+    },
+    {
+      "pointId": "korok:Z17"
+    },
+    {
+      "pointId": "korok:Z16"
+    },
+    {
+      "pointId": "chest:3933297202"
+    },
+    {
+      "pointId": "chest:Dungeon005:4248817833"
+    },
+    {
+      "pointId": "shrine:Dungeon005"
     }
   ]
 }
