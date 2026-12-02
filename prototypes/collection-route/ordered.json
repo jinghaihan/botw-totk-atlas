@@ -4079,6 +4079,318 @@
     },
     {
       "pointId": "shrine:Dungeon032"
+    },
+    {
+      "pointId": "chest:1009245369"
+    },
+    {
+      "pointId": "chest:30547543"
+    },
+    {
+      "pointId": "chest:199399775"
+    },
+    {
+      "pointId": "tower:gerudo-tower"
+    },
+    {
+      "pointId": "chest:1580711597"
+    },
+    {
+      "pointId": "korok:G30"
+    },
+    {
+      "pointId": "korok:G31"
+    },
+    {
+      "pointId": "korok:G33"
+    },
+    {
+      "pointId": "shrine:Dungeon076"
+    },
+    {
+      "pointId": "chest:2053491615"
+    },
+    {
+      "pointId": "chest:4100148598"
+    },
+    {
+      "pointId": "korok:G01",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:G04"
+    },
+    {
+      "pointId": "korok:G08"
+    },
+    {
+      "pointId": "korok:G07"
+    },
+    {
+      "pointId": "chest:Dungeon085:4153981767"
+    },
+    {
+      "pointId": "shrine:Dungeon085"
+    },
+    {
+      "pointId": "korok:G15"
+    },
+    {
+      "pointId": "korok:G20"
+    },
+    {
+      "pointId": "korok:G11"
+    },
+    {
+      "pointId": "talus:3900382371"
+    },
+    {
+      "pointId": "korok:G21"
+    },
+    {
+      "pointId": "korok:W01"
+    },
+    {
+      "pointId": "talus:2455625785"
+    },
+    {
+      "pointId": "chest:1087571833"
+    },
+    {
+      "pointId": "shrine:Dungeon043"
+    },
+    {
+      "pointId": "korok:G17"
+    },
+    {
+      "pointId": "korok:G10"
+    },
+    {
+      "pointId": "korok:G14"
+    },
+    {
+      "pointId": "korok:G24"
+    },
+    {
+      "pointId": "korok:G28"
+    },
+    {
+      "pointId": "chest:Dungeon030:2758576440"
+    },
+    {
+      "pointId": "shrine:Dungeon030"
+    },
+    {
+      "pointId": "korok:G26",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "talus:4007690024"
+    },
+    {
+      "pointId": "korok:G22"
+    },
+    {
+      "pointId": "korok:G27"
+    },
+    {
+      "pointId": "korok:G23"
+    },
+    {
+      "pointId": "korok:G19"
+    },
+    {
+      "pointId": "korok:G18"
+    },
+    {
+      "pointId": "talus:648092042"
+    },
+    {
+      "pointId": "korok:G13"
+    },
+    {
+      "pointId": "lynel:86620264"
+    },
+    {
+      "pointId": "korok:G12"
+    },
+    {
+      "pointId": "korok:G09"
+    },
+    {
+      "pointId": "korok:G06"
+    },
+    {
+      "pointId": "chest:Dungeon100:2835421124"
+    },
+    {
+      "pointId": "shrine:Dungeon100"
+    },
+    {
+      "pointId": "lynel:1309263371"
+    },
+    {
+      "pointId": "korok:G05"
+    },
+    {
+      "pointId": "korok:G03"
+    },
+    {
+      "pointId": "korok:G02"
+    },
+    {
+      "pointId": "quest:the-eighth-heroine",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "quest:the-forgotten-sword"
+    },
+    {
+      "pointId": "korok:W47",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:W25"
+    },
+    {
+      "pointId": "korok:W28"
+    },
+    {
+      "pointId": "shrine:Dungeon063"
+    },
+    {
+      "pointId": "korok:W09"
+    },
+    {
+      "pointId": "korok:W13"
+    },
+    {
+      "pointId": "korok:W18"
+    },
+    {
+      "pointId": "korok:W36"
+    },
+    {
+      "pointId": "molduga:3098676163"
+    },
+    {
+      "pointId": "shrine:Dungeon094"
+    },
+    {
+      "pointId": "molduga:3569739054"
+    },
+    {
+      "pointId": "korok:W51"
+    },
+    {
+      "pointId": "chest:Dungeon003:3284159718"
+    },
+    {
+      "pointId": "chest:Dungeon003:2441275272"
+    },
+    {
+      "pointId": "chest:Dungeon003:638977289"
+    },
+    {
+      "pointId": "shrine:Dungeon003"
+    },
+    {
+      "pointId": "fairy:Npc_DressFairy_03"
+    },
+    {
+      "pointId": "korok:W65"
+    },
+    {
+      "pointId": "korok:W55"
+    },
+    {
+      "pointId": "korok:W61"
+    },
+    {
+      "pointId": "molduga:3538536935"
+    },
+    {
+      "pointId": "korok:W66"
+    },
+    {
+      "pointId": "korok:W56"
+    },
+    {
+      "pointId": "molduga:494020159"
+    },
+    {
+      "pointId": "korok:W57"
+    },
+    {
+      "pointId": "korok:W67"
+    },
+    {
+      "pointId": "korok:W62"
+    },
+    {
+      "pointId": "korok:W68"
+    },
+    {
+      "pointId": "korok:W63"
+    },
+    {
+      "pointId": "korok:W52"
+    },
+    {
+      "pointId": "korok:W44"
+    },
+    {
+      "pointId": "korok:W35"
+    },
+    {
+      "pointId": "korok:W40"
+    },
+    {
+      "pointId": "shrine:Dungeon110"
+    },
+    {
+      "pointId": "korok:W37"
+    },
+    {
+      "pointId": "korok:W43"
+    },
+    {
+      "pointId": "korok:W29"
+    },
+    {
+      "pointId": "chest:Dungeon107:3717856843",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "shrine:Dungeon107"
+    },
+    {
+      "pointId": "korok:W06",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:W03"
+    },
+    {
+      "pointId": "korok:W05"
+    },
+    {
+      "pointId": "korok:W04"
+    },
+    {
+      "pointId": "korok:G25"
+    },
+    {
+      "pointId": "korok:W02"
+    },
+    {
+      "pointId": "chest:Dungeon036:962037740"
+    },
+    {
+      "pointId": "shrine:Dungeon036"
+    },
+    {
+      "pointId": "korok:G16"
     }
   ]
 }
