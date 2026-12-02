@@ -1858,7 +1858,7 @@
       "pointId": "korok:R31"
     },
     {
-      "pointId": "korok:R17"
+      "pointId": "korok:R30"
     },
     {
       "pointId": "korok:R21"
@@ -1873,20 +1873,20 @@
       "pointId": "shrine:Dungeon037"
     },
     {
-      "pointId": "korok:R59",
+      "pointId": "korok:G23",
       "jumpBefore": true
     },
     {
-      "pointId": "korok:R71"
+      "pointId": "korok:R76"
+    },
+    {
+      "pointId": "korok:R75"
     },
     {
       "pointId": "korok:R72"
     },
     {
       "pointId": "korok:R63"
-    },
-    {
-      "pointId": "korok:R64"
     },
     {
       "pointId": "korok:R65"
@@ -1925,7 +1925,7 @@
       "pointId": "korok:R49"
     },
     {
-      "pointId": "korok:R48"
+      "pointId": "korok:R57"
     },
     {
       "pointId": "korok:R56"
@@ -1956,6 +1956,352 @@
     },
     {
       "pointId": "shrine:Dungeon058"
+    },
+    {
+      "pointId": "hinox:1721655973"
+    },
+    {
+      "pointId": "korok:R61"
+    },
+    {
+      "pointId": "korok:R52"
+    },
+    {
+      "pointId": "chest:81579026"
+    },
+    {
+      "pointId": "korok:R53"
+    },
+    {
+      "pointId": "korok:R54"
+    },
+    {
+      "pointId": "korok:R70"
+    },
+    {
+      "pointId": "korok:R69"
+    },
+    {
+      "pointId": "korok:R47"
+    },
+    {
+      "pointId": "korok:R51"
+    },
+    {
+      "pointId": "korok:R64"
+    },
+    {
+      "pointId": "quest:the-royal-white-stallion"
+    },
+    {
+      "pointId": "chest:Dungeon020:2966651740"
+    },
+    {
+      "pointId": "shrine:Dungeon020"
+    },
+    {
+      "pointId": "korok:R38"
+    },
+    {
+      "pointId": "korok:R48"
+    },
+    {
+      "pointId": "korok:R42"
+    },
+    {
+      "pointId": "korok:R43"
+    },
+    {
+      "pointId": "korok:R44"
+    },
+    {
+      "pointId": "korok:R45"
+    },
+    {
+      "pointId": "korok:R25"
+    },
+    {
+      "pointId": "hinox:2472409077"
+    },
+    {
+      "pointId": "korok:R40"
+    },
+    {
+      "pointId": "korok:R39"
+    },
+    {
+      "pointId": "korok:R41"
+    },
+    {
+      "pointId": "korok:R37"
+    },
+    {
+      "pointId": "korok:R71"
+    },
+    {
+      "pointId": "korok:R59"
+    },
+    {
+      "pointId": "korok:R50"
+    },
+    {
+      "pointId": "talus:2763213354"
+    },
+    {
+      "pointId": "korok:R46"
+    },
+    {
+      "pointId": "korok:R36"
+    },
+    {
+      "pointId": "korok:R35"
+    },
+    {
+      "pointId": "korok:R33"
+    },
+    {
+      "pointId": "korok:R32"
+    },
+    {
+      "pointId": "lynel:3391176708",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:1610925690"
+    },
+    {
+      "pointId": "korok:R13"
+    },
+    {
+      "pointId": "korok:R17"
+    },
+    {
+      "pointId": "chest:345113310"
+    },
+    {
+      "pointId": "korok:R05"
+    },
+    {
+      "pointId": "korok:R02"
+    },
+    {
+      "pointId": "talus:3605751469"
+    },
+    {
+      "pointId": "korok:R03"
+    },
+    {
+      "pointId": "korok:R06"
+    },
+    {
+      "pointId": "korok:R09"
+    },
+    {
+      "pointId": "korok:R19",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:R16"
+    },
+    {
+      "pointId": "korok:R10"
+    },
+    {
+      "pointId": "korok:R11"
+    },
+    {
+      "pointId": "korok:R07"
+    },
+    {
+      "pointId": "memory:silent-princess"
+    },
+    {
+      "pointId": "korok:T34",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "fairy:Npc_DressFairy_02"
+    },
+    {
+      "pointId": "korok:T33"
+    },
+    {
+      "pointId": "korok:T31"
+    },
+    {
+      "pointId": "korok:T30"
+    },
+    {
+      "pointId": "tower:tabantha-tower"
+    },
+    {
+      "pointId": "korok:T24"
+    },
+    {
+      "pointId": "talus:464316212"
+    },
+    {
+      "pointId": "korok:T23"
+    },
+    {
+      "pointId": "korok:T26"
+    },
+    {
+      "pointId": "korok:T28"
+    },
+    {
+      "pointId": "korok:T29"
+    },
+    {
+      "pointId": "chest:2723142858"
+    },
+    {
+      "pointId": "korok:T27"
+    },
+    {
+      "pointId": "korok:T32"
+    },
+    {
+      "pointId": "korok:T37"
+    },
+    {
+      "pointId": "korok:T35"
+    },
+    {
+      "pointId": "memory:zeldas-resentment"
+    },
+    {
+      "pointId": "shrine:Dungeon083"
+    },
+    {
+      "pointId": "chest:484243667"
+    },
+    {
+      "pointId": "korok:T36"
+    },
+    {
+      "pointId": "chest:Dungeon059:2402635144"
+    },
+    {
+      "pointId": "chest:Dungeon059:889586639"
+    },
+    {
+      "pointId": "chest:Dungeon059:3147218512"
+    },
+    {
+      "pointId": "chest:Dungeon059:3055684308"
+    },
+    {
+      "pointId": "chest:Dungeon059:2150412173"
+    },
+    {
+      "pointId": "chest:Dungeon059:3495362814"
+    },
+    {
+      "pointId": "shrine:Dungeon059"
+    },
+    {
+      "pointId": "talus:2530932938"
+    },
+    {
+      "pointId": "korok:T25"
+    },
+    {
+      "pointId": "korok:T22"
+    },
+    {
+      "pointId": "korok:T18"
+    },
+    {
+      "pointId": "korok:H72"
+    },
+    {
+      "pointId": "korok:T19"
+    },
+    {
+      "pointId": "chest:2384741472"
+    },
+    {
+      "pointId": "korok:T21"
+    },
+    {
+      "pointId": "chest:4193667768"
+    },
+    {
+      "pointId": "korok:T20"
+    },
+    {
+      "pointId": "hinox:2853871544"
+    },
+    {
+      "pointId": "korok:T13"
+    },
+    {
+      "pointId": "korok:T16"
+    },
+    {
+      "pointId": "chest:3800808615"
+    },
+    {
+      "pointId": "chest:1574761993"
+    },
+    {
+      "pointId": "korok:T12"
+    },
+    {
+      "pointId": "chest:1769347722"
+    },
+    {
+      "pointId": "korok:T08"
+    },
+    {
+      "pointId": "korok:T07"
+    },
+    {
+      "pointId": "korok:T09"
+    },
+    {
+      "pointId": "chest:1149811241"
+    },
+    {
+      "pointId": "korok:T04"
+    },
+    {
+      "pointId": "chest:Dungeon053:699967431"
+    },
+    {
+      "pointId": "chest:Dungeon053:287351360"
+    },
+    {
+      "pointId": "shrine:Dungeon053"
+    },
+    {
+      "pointId": "korok:T02"
+    },
+    {
+      "pointId": "chest:554021750"
+    },
+    {
+      "pointId": "chest:1930134405"
+    },
+    {
+      "pointId": "korok:T01"
+    },
+    {
+      "pointId": "location:Location_HeburaLodge"
+    },
+    {
+      "pointId": "chest:1441938348"
+    },
+    {
+      "pointId": "korok:H55",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:T05"
+    },
+    {
+      "pointId": "stable:Location_RitoHatago"
     }
   ]
 }
