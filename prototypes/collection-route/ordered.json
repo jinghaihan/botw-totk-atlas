@@ -2614,6 +2614,292 @@
     },
     {
       "pointId": "chest:2211088610"
+    },
+    {
+      "pointId": "chest:2069325108"
+    },
+    {
+      "pointId": "chest:3951022814"
+    },
+    {
+      "pointId": "korok:E08"
+    },
+    {
+      "pointId": "chest:533479225"
+    },
+    {
+      "pointId": "chest:4077772247"
+    },
+    {
+      "pointId": "memory:daruks-mettle",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:E18"
+    },
+    {
+      "pointId": "chest:Dungeon064:3884443295"
+    },
+    {
+      "pointId": "shrine:Dungeon064"
+    },
+    {
+      "pointId": "temple:Fire_Relic"
+    },
+    {
+      "pointId": "chest:516117098"
+    },
+    {
+      "pointId": "shrine-quest:a-brothers-roast"
+    },
+    {
+      "pointId": "chest:Dungeon025:2928701109"
+    },
+    {
+      "pointId": "chest:Dungeon025:3410031031"
+    },
+    {
+      "pointId": "shrine:Dungeon025"
+    },
+    {
+      "pointId": "korok:E20"
+    },
+    {
+      "pointId": "talus:3180486693"
+    },
+    {
+      "pointId": "korok:E21"
+    },
+    {
+      "pointId": "korok:E22"
+    },
+    {
+      "pointId": "talus:1372356658"
+    },
+    {
+      "pointId": "korok:E23"
+    },
+    {
+      "pointId": "korok:E35"
+    },
+    {
+      "pointId": "korok:E31"
+    },
+    {
+      "pointId": "memory:a-premonition"
+    },
+    {
+      "pointId": "talus:2080410037",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:A50",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "hinox:1384742674"
+    },
+    {
+      "pointId": "korok:A45"
+    },
+    {
+      "pointId": "korok:A46"
+    },
+    {
+      "pointId": "korok:A40"
+    },
+    {
+      "pointId": "korok:A39"
+    },
+    {
+      "pointId": "korok:A41"
+    },
+    {
+      "pointId": "korok:A43"
+    },
+    {
+      "pointId": "korok:A42"
+    },
+    {
+      "pointId": "chest:2729324793"
+    },
+    {
+      "pointId": "tower:akkala-tower"
+    },
+    {
+      "pointId": "stable:Location_TamourHatago2"
+    },
+    {
+      "pointId": "chest:455907821"
+    },
+    {
+      "pointId": "shrine:Dungeon048"
+    },
+    {
+      "pointId": "korok:A25"
+    },
+    {
+      "pointId": "korok:A32"
+    },
+    {
+      "pointId": "korok:A31"
+    },
+    {
+      "pointId": "korok:A30"
+    },
+    {
+      "pointId": "quest:little-sisters-big-request"
+    },
+    {
+      "pointId": "korok:A37"
+    },
+    {
+      "pointId": "guardian:1347313845"
+    },
+    {
+      "pointId": "guardian:3458921750"
+    },
+    {
+      "pointId": "korok:A51"
+    },
+    {
+      "pointId": "korok:A52"
+    },
+    {
+      "pointId": "korok:A47"
+    },
+    {
+      "pointId": "chest:Dungeon075:1908915428"
+    },
+    {
+      "pointId": "shrine:Dungeon075"
+    },
+    {
+      "pointId": "korok:A49"
+    },
+    {
+      "pointId": "korok:A48"
+    },
+    {
+      "pointId": "fairy:Npc_DressFairy_01"
+    },
+    {
+      "pointId": "korok:A53"
+    },
+    {
+      "pointId": "chest:2664586440"
+    },
+    {
+      "pointId": "korok:A54"
+    },
+    {
+      "pointId": "korok:A55"
+    },
+    {
+      "pointId": "korok:A57"
+    },
+    {
+      "pointId": "korok:Z28"
+    },
+    {
+      "pointId": "korok:A56"
+    },
+    {
+      "pointId": "chest:184482119"
+    },
+    {
+      "pointId": "chest:2159174700"
+    },
+    {
+      "pointId": "chest:Dungeon077:3073200707"
+    },
+    {
+      "pointId": "shrine:Dungeon077"
+    },
+    {
+      "pointId": "chest:1367637753"
+    },
+    {
+      "pointId": "korok:Z09"
+    },
+    {
+      "pointId": "korok:Z10"
+    },
+    {
+      "pointId": "chest:1359342477"
+    },
+    {
+      "pointId": "korok:Z07"
+    },
+    {
+      "pointId": "korok:Z06"
+    },
+    {
+      "pointId": "korok:Z01"
+    },
+    {
+      "pointId": "shrine:Dungeon066"
+    },
+    {
+      "pointId": "korok:A38",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:A34"
+    },
+    {
+      "pointId": "korok:A44"
+    },
+    {
+      "pointId": "korok:A35"
+    },
+    {
+      "pointId": "korok:A36"
+    },
+    {
+      "pointId": "korok:A33"
+    },
+    {
+      "pointId": "shrine-quest:into-the-vortex"
+    },
+    {
+      "pointId": "chest:Dungeon109:883436885"
+    },
+    {
+      "pointId": "shrine:Dungeon109"
+    },
+    {
+      "pointId": "hinox:2519547405"
+    },
+    {
+      "pointId": "korok:A27"
+    },
+    {
+      "pointId": "korok:A28"
+    },
+    {
+      "pointId": "korok:A29"
+    },
+    {
+      "pointId": "stable:Location_TamourHatago"
+    },
+    {
+      "pointId": "korok:A23"
+    },
+    {
+      "pointId": "chest:Dungeon013:130001776"
+    },
+    {
+      "pointId": "shrine:Dungeon013"
+    },
+    {
+      "pointId": "chest:2782068585"
+    },
+    {
+      "pointId": "korok:A16"
+    },
+    {
+      "pointId": "korok:A15"
     }
   ]
 }
