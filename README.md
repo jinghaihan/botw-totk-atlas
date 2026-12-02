@@ -27,6 +27,8 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 
 Run `pnpm install` and `pnpm dev`. The experimental collection-route preview is available at `/prototypes/collection-route/`. It shares profiles and completion marks with the main tracker. Planned connections are smoothed between existing objectives; recorded travel breaks use the Hero’s Path warp animation.
 
+The route covers all 900 Koroks, 120 base-game shrines, 16 DLC shrines, and 18 memories, alongside selected chests and other objectives. It uses the current BOTW profile and filters Master Mode encounters accordingly. Marking adjacent objectives complete turns their connecting route leg solid; selecting or playing the route does not change progress.
+
 The preview is developed on a feature branch and is not linked from the main interface.
 
 ## Credits

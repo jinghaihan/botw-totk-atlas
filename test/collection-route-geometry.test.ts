@@ -54,6 +54,16 @@ describe('collection-route geometry', () => {
     expect(routeGeometry([[1, 2]]).playback).toEqual([[1, 2]])
   })
 
+  it('covers every Korok, shrine and memory in the BOTW catalog', () => {
+    const ids = new Set(route.items.map(item => item.pointId))
+    for (const category of ['korok', 'shrine', 'memory']) {
+      const objectives = catalog.filter(point => point.category === category)
+      expect(objectives.filter(point => !ids.has(point.id)).map(point => point.id)).toEqual([])
+    }
+    expect(catalog.filter(point => point.category === 'korok' && ids.has(point.id))).toHaveLength(900)
+    expect(catalog.filter(point => point.category === 'shrine' && ids.has(point.id))).toHaveLength(136)
+  })
+
   it('uses unique existing catalog IDs with valid map coordinates', () => {
     const byId = new Map(catalog.map(point => [point.id, point]))
     expect(new Set(route.items.map(item => item.pointId)).size).toBe(route.items.length)

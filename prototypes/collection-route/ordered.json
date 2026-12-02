@@ -768,6 +768,10 @@
       "pointId": "korok:N20"
     },
     {
+      "pointId": "memory:shelter-from-the-storm",
+      "jumpBefore": true
+    },
+    {
       "pointId": "korok:N08",
       "jumpBefore": true
     },
@@ -848,6 +852,9 @@
     },
     {
       "pointId": "chest:2112563469"
+    },
+    {
+      "pointId": "memory:return-of-calamity-ganon"
     },
     {
       "pointId": "lynel:1492521341"
@@ -1131,6 +1138,9 @@
     },
     {
       "pointId": "location:Location_WhiteZora"
+    },
+    {
+      "pointId": "memory:miphas-touch"
     },
     {
       "pointId": "chest:1369310247"
@@ -1750,7 +1760,7 @@
       "pointId": "chest:1397757005"
     },
     {
-      "pointId": "korok:C16"
+      "pointId": "korok:C26"
     },
     {
       "pointId": "korok:C22"
@@ -1759,7 +1769,7 @@
       "pointId": "chest:2290729921"
     },
     {
-      "pointId": "korok:C26"
+      "pointId": "korok:C15"
     },
     {
       "pointId": "chest:3047587072"
@@ -4959,6 +4969,198 @@
     },
     {
       "pointId": "rematch:Gerudo",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "quest:BalladOfHeroes",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "hinox:73882430",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:628080506"
+    },
+    {
+      "pointId": "korok:X01"
+    },
+    {
+      "pointId": "chest:1007253771"
+    },
+    {
+      "pointId": "chest:2430942843"
+    },
+    {
+      "pointId": "chest:2350905657"
+    },
+    {
+      "pointId": "chest:Dungeon089:1249779666"
+    },
+    {
+      "pointId": "shrine:Dungeon089"
+    },
+    {
+      "pointId": "chest:611155917"
+    },
+    {
+      "pointId": "chest:91802921"
+    },
+    {
+      "pointId": "chest:1467932802"
+    },
+    {
+      "pointId": "korok:X15"
+    },
+    {
+      "pointId": "chest:1584160939"
+    },
+    {
+      "pointId": "chest:1752241026"
+    },
+    {
+      "pointId": "korok:X23"
+    },
+    {
+      "pointId": "korok:X21"
+    },
+    {
+      "pointId": "korok:X19"
+    },
+    {
+      "pointId": "chest:1100553496"
+    },
+    {
+      "pointId": "chest:3754531071"
+    },
+    {
+      "pointId": "chest:1018768719"
+    },
+    {
+      "pointId": "chest:3835931569"
+    },
+    {
+      "pointId": "chest:199240618"
+    },
+    {
+      "pointId": "korok:X08"
+    },
+    {
+      "pointId": "chest:4201017484"
+    },
+    {
+      "pointId": "chest:3205722175"
+    },
+    {
+      "pointId": "korok:X09"
+    },
+    {
+      "pointId": "memory:father-and-daughter"
+    },
+    {
+      "pointId": "korok:X07"
+    },
+    {
+      "pointId": "korok:X13"
+    },
+    {
+      "pointId": "chest:479936489"
+    },
+    {
+      "pointId": "chest:1085667751"
+    },
+    {
+      "pointId": "korok:X02"
+    },
+    {
+      "pointId": "chest:3720073072"
+    },
+    {
+      "pointId": "korok:X11"
+    },
+    {
+      "pointId": "chest:1397214346"
+    },
+    {
+      "pointId": "chest:2896665769",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "chest:993561984"
+    },
+    {
+      "pointId": "chest:1761649191"
+    },
+    {
+      "pointId": "memory:zeldas-awakening",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "korok:C27"
+    },
+    {
+      "pointId": "korok:C16"
+    },
+    {
+      "pointId": "korok:X25"
+    },
+    {
+      "pointId": "korok:X24"
+    },
+    {
+      "pointId": "korok:X04"
+    },
+    {
+      "pointId": "korok:X20"
+    },
+    {
+      "pointId": "korok:X18"
+    },
+    {
+      "pointId": "korok:X17"
+    },
+    {
+      "pointId": "korok:X03"
+    },
+    {
+      "pointId": "lynel:2284947922"
+    },
+    {
+      "pointId": "korok:X22"
+    },
+    {
+      "pointId": "korok:X16"
+    },
+    {
+      "pointId": "lynel:3515533418"
+    },
+    {
+      "pointId": "korok:X12"
+    },
+    {
+      "pointId": "korok:X14"
+    },
+    {
+      "pointId": "korok:X10"
+    },
+    {
+      "pointId": "chest:2392017071"
+    },
+    {
+      "pointId": "chest:911152910"
+    },
+    {
+      "pointId": "korok:X05"
+    },
+    {
+      "pointId": "korok:X06"
+    },
+    {
+      "pointId": "korok:T06",
+      "jumpBefore": true
+    },
+    {
+      "pointId": "quest:GanonQuest",
       "jumpBefore": true
     }
   ]
