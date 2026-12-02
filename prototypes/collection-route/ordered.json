@@ -2294,8 +2294,7 @@
       "pointId": "chest:1441938348"
     },
     {
-      "pointId": "korok:H55",
-      "jumpBefore": true
+      "pointId": "korok:T11"
     },
     {
       "pointId": "korok:T05"
@@ -4586,7 +4585,7 @@
       "pointId": "shrine:Dungeon087"
     },
     {
-      "pointId": "korok:H27"
+      "pointId": "korok:H19"
     },
     {
       "pointId": "korok:H10"
