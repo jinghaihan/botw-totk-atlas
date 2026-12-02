@@ -1,22 +1,17 @@
 {
   "title": "旷野之息 · 收集路线",
   "chapter": "收集路线",
-  "subtitle": "初始台地 → 阿卡莱古代研究所",
   "previous": "上一个",
   "next": "下一个",
   "done": "已完成",
   "play": "播放路线顺序",
   "fit": "查看全程",
-  "hint": "按路线顺序，逐个探索已有点位。",
-  "profile": "使用档案",
-  "noProfile": "浏览路线 · 勾选后新建档案",
   "synced": "与地图、清单共用完成状态",
   "failure": "读取或保存失败，请重试。",
   "manual": "手动标记",
   "imported": "存档进度",
   "shrineChest": "神庙内宝箱",
   "toggle": "切换完成状态",
-  "profileName": "旷野之息",
   "undoPoint": "标为未完成",
   "markPoint": "标为已完成"
 }

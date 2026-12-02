@@ -12,25 +12,28 @@ import { resolveRows } from '@/domain/exploration'
 import { explorationIcons, pointIconName } from '@/games/category-icons'
 import { HeroPathLayer } from '@/games/hero-path-layer'
 import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
-import { createProfile, listAnnotations, listProfiles, putAnnotation } from '@/storage/profiles'
+import { db, listAnnotations, putAnnotation } from '@/storage/profiles'
 import { routeGeometry } from './geometry'
 import copy from './i18n/zh-CN.json'
 import route from './ordered.json'
 import 'leaflet/dist/leaflet.css'
 
+const props = defineProps<{ profile?: SaveProfile }>()
 const host = ref<HTMLElement>()
 const stops = ref<HTMLElement>()
 const catalog = shallowRef<CatalogPoint[]>([])
 const labels = ref<{ english: Record<string, string> }>({ english: {} })
-const profiles = shallowRef<SaveProfile[]>([])
-const profileId = ref('')
+const currentProfile = shallowRef<SaveProfile>()
 const annotations = shallowRef<PointAnnotation[]>([])
 const selected = ref(0)
 const showControls = ref(false)
 const lineVisible = ref(true)
 const busy = ref(false)
 const error = ref(false)
-const profile = computed(() => profiles.value.find(profile => profile.id === profileId.value))
+const profile = computed(() => {
+  const active = props.profile ?? currentProfile.value
+  return active?.game === 'botw' ? active : undefined
+})
 const byId = computed(() => new Map(catalog.value.map(point => [point.id, point])))
 const points = computed(() => route.items.map(item => byId.value.get(item.pointId)).filter((point): point is CatalogPoint => !!point))
 const rows = computed(() => resolveRows(profile.value?.snapshot, points.value, annotations.value))
@@ -64,35 +67,34 @@ function choose(index: number) {
     map?.panInside(worldToMap(position(point)), { paddingTopLeft: [380, 110], paddingBottomRight: [70, 100], animate: false })
   nextTick(() => stops.value?.querySelector('.selected')?.scrollIntoView({ block: 'nearest' }))
 }
-async function refreshProfiles() {
-  profiles.value = (await listProfiles()).filter(profile => profile.game === 'botw')
+async function refreshProfile() {
+  if (props.profile)
+    return
+  const id = localStorage.getItem('wilds-atlas:active-profile')
+  const active = id ? await db.profiles.get(id) : undefined
+  currentProfile.value = active?.game === 'botw' ? active : undefined
 }
 async function toggle(index: number) {
   const row = rows.value[index]
-  if (!row || busy.value)
+  const id = profile.value?.id
+  if (!row || !id || busy.value)
     return
   busy.value = true
   error.value = false
   try {
-    let id = profileId.value
-    if (!id) {
-      const created = await createProfile('botw', labels.value.english['Breath of the Wild'] ?? copy.profileName, 'normal')
-      await refreshProfiles()
-      id = profileId.value = created.id
-    }
     const status = row.status === 'incomplete' ? 'complete' : row.automatic === 'complete' ? 'incomplete' : undefined
     await putAnnotation({ profileId: id, pointId: row.point.id, status, updatedAt: new Date().toISOString() })
-    annotations.value = await listAnnotations(id)
+    if (profile.value?.id === id)
+      annotations.value = await listAnnotations(id)
   }
   catch { error.value = true }
   finally { busy.value = false }
 }
-watch(profileId, (id) => {
+watch(() => profile.value?.id, (id) => {
   unsubscribe?.()
   annotations.value = []
   if (!id)
     return
-  localStorage.setItem('wilds-atlas:active-profile', id)
   const subscription = liveQuery(() => listAnnotations(id)).subscribe({
     next: (value) => { annotations.value = value },
     error: () => { error.value = true },
@@ -177,9 +179,7 @@ onMounted(async () => {
   const [data, words] = await Promise.all([fetch('/catalogs/botw.json').then(response => response.json()), fetch('/labels/botw-zh-CN.json').then(response => response.json())])
   catalog.value = data
   labels.value = words
-  await refreshProfiles()
-  const active = localStorage.getItem('wilds-atlas:active-profile')
-  profileId.value = profiles.value.find(profile => profile.id === active)?.id ?? profiles.value[0]?.id ?? ''
+  await refreshProfile()
   await nextTick()
   const crs = { ...L.CRS.Simple, transformation: new L.Transformation(1 / 64, 93.75, -1 / 64, 78.125) }
   map = L.map(host.value!, { crs, center: [-1750, -850], zoom: 6, zoomSnap: 0, zoomAnimation: false, scrollWheelZoom: false, minZoom: 2, maxZoom: 9, zoomControl: false })
@@ -196,14 +196,14 @@ onMounted(async () => {
   drawMarkers()
   playback.seek(0)
   window.addEventListener('resize', fit)
-  window.addEventListener('focus', refreshProfiles)
+  window.addEventListener('focus', refreshProfile)
 })
 onBeforeUnmount(() => {
   unsubscribe?.()
   detach?.()
   map?.remove()
   window.removeEventListener('resize', fit)
-  window.removeEventListener('focus', refreshProfiles)
+  window.removeEventListener('focus', refreshProfile)
 })
 </script>
 
@@ -222,8 +222,7 @@ onBeforeUnmount(() => {
     </header>
     <aside class="study-sidebar ordered-sidebar">
       <div class="study-intro">
-        <span class="study-eyebrow">{{ copy.chapter }}</span><h1>{{ copy.subtitle }}</h1><p>{{ copy.hint }}</p>
-        <label class="ordered-profile"><span class="sr-only">{{ copy.profile }}</span><select v-model="profileId"><option value="">{{ copy.noProfile }}</option><option v-for="availableProfile in profiles" :key="availableProfile.id" :value="availableProfile.id">{{ availableProfile.name }}</option></select></label>
+        <span class="study-eyebrow">{{ copy.chapter }}</span>
         <div class="study-summary">
           <span><b>{{ done }} / {{ rows.length }}</b> {{ copy.done }}</span>
         </div><div class="study-progress">
@@ -238,7 +237,7 @@ onBeforeUnmount(() => {
           <button class="ordered-point" @click="choose(index)">
             <span class="step-number">{{ index + 1 }}</span><svg class="ordered-point-icon" viewBox="0 0 24 24" aria-hidden="true" v-html="explorationIcons.icons[pointIconName('botw', row.point)].body" /><span class="step-copy"><strong>{{ name(row.point) }}</strong><small v-if="row.point.interior || row.status === 'complete'"><span v-if="row.point.interior">{{ copy.shrineChest }}</span><span v-else-if="row.status === 'complete'">{{ row.annotation?.status ? copy.manual : copy.imported }}</span></small></span>
           </button>
-          <button class="icon-button ordered-toggle" :disabled="busy" :title="copy.toggle" :aria-label="`${row.status === 'complete' ? copy.undoPoint : copy.markPoint} · ${name(row.point)}`" @click="toggle(index)">
+          <button class="icon-button ordered-toggle" :disabled="busy || !profile" :title="copy.toggle" :aria-label="`${row.status === 'complete' ? copy.undoPoint : copy.markPoint} · ${name(row.point)}`" @click="toggle(index)">
             <span :class="row.status === 'complete' ? 'i-lucide:undo-2' : 'i-lucide:check'" />
           </button>
         </li>
@@ -335,21 +334,11 @@ onBeforeUnmount(() => {
   border-bottom: 1px solid #8f958d24;
 }
 .study-eyebrow {
+  display: block;
+  margin-bottom: 12px;
   font-size: 11px;
   letter-spacing: 2px;
   color: #bcb294;
-}
-.study-intro h1 {
-  font-size: 23px;
-  line-height: 1.4;
-  margin: 9px 0 8px;
-  letter-spacing: -0.7px;
-  color: #eeeadc;
-}
-.study-intro p {
-  font-size: 12px;
-  color: #a8afb4;
-  margin: 0 0 16px;
 }
 .study-summary {
   display: flex;
@@ -496,21 +485,6 @@ onBeforeUnmount(() => {
   right: auto;
   transform: translateX(-50%);
   width: min(460px, calc(100% - 420px));
-}
-.ordered-profile {
-  display: block;
-  margin: 0 0 16px;
-}
-.ordered-profile select {
-  width: 100%;
-  font: inherit;
-  font-size: 12px;
-  min-height: 32px;
-  background: #1a1e22;
-  border: 1px solid #b6b28a42;
-  border-radius: 5px;
-  padding: 4px 8px;
-  color: #d4d6cb;
 }
 .ordered-sidebar .study-intro > small {
   font-size: 10px;
