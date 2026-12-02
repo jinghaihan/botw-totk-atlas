@@ -23,8 +23,15 @@ Mark progress by hand, keep separate profiles for each playthrough, and find wha
 - Export and restore individual profiles or all profiles as JSON.
 - English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interfaces, with official localized game names where available.
 
+## Development
+
+Run `pnpm install` and `pnpm dev`. The experimental collection-route preview is available at `/prototypes/collection-route/`. It shares profiles and completion marks with the main tracker. Planned connections are smoothed between existing objectives; recorded travel breaks use the Hero’s Path warp animation.
+
+The preview is developed on a feature branch and is not linked from the main interface.
+
 ## Credits
 
+- [Ajiao's BOTW 100% collection walkthrough](https://www.bilibili.com/video/BV1pPpJ6QEUb) — reference for collection-route ordering, matched to the tracker's existing map points.
 - [jv-prado/hyrule-tracker](https://github.com/jv-prado/hyrule-tracker) and [LucieTheFool/boomerang-tracker](https://github.com/LucieTheFool/boomerang-tracker) contributors — community map metadata, adapted under the MIT license.
 - [ZeldaMods BOTW Object Map](https://objmap.zeldamods.org/) and [TOTK Object Map](https://objmap-totk.zeldamods.org/) — map imagery and game-data research.
 - [Zelda Dungeon maps](https://github.com/zeldadungeon/maps) and [botw-unexplored](https://github.com/lud99/botw-unexplored) — external Korok marker-ID references; walkthrough text and images remain on the external site.
