@@ -15,6 +15,7 @@ import { attachMapWheelZoom } from '@/games/map-wheel-zoom'
 import { db, listAnnotations, putAnnotation } from '@/storage/profiles'
 import { routeGeometry } from './geometry'
 import copy from './i18n/zh-CN.json'
+import { routeObjectives } from './objectives'
 import route from './ordered.json'
 import 'leaflet/dist/leaflet.css'
 
@@ -35,14 +36,15 @@ const profile = computed(() => {
   return active?.game === 'botw' ? active : undefined
 })
 const byId = computed(() => new Map(catalog.value.map(point => [point.id, point])))
-const points = computed(() => route.items.map(item => byId.value.get(item.pointId)).filter((point): point is CatalogPoint => !!point))
+const objectives = computed(() => routeObjectives(route.items, catalog.value, profile.value?.mode))
+const points = computed(() => objectives.value.map(objective => objective.point))
 const rows = computed(() => resolveRows(profile.value?.snapshot, points.value, annotations.value))
 const done = computed(() => rows.value.filter(row => row.status === 'complete').length)
 const name = (point: CatalogPoint) => point.category === 'korok' ? `${labels.value.english.Korok ?? 'Korok'} ${point.id.split(':')[1]}` : labels.value.english[point.name] ?? labels.value.english[point.name.replaceAll('\'', '’')] ?? point.name
 const position = (point: CatalogPoint): [number, number] => (point.at ?? byId.value.get(point.parentId ?? '')?.at ?? [0, 0]) as [number, number]
 const anchors = computed(() => points.value.map(position))
-const jumps = new Set(route.items.flatMap((item, index) => 'jumpBefore' in item && item.jumpBefore ? [index] : []))
-const geometry = computed(() => routeGeometry(anchors.value, jumps))
+const jumps = computed(() => new Set(objectives.value.flatMap((item, index) => item.jumpBefore ? [index] : [])))
+const geometry = computed(() => routeGeometry(anchors.value, jumps.value))
 const path = computed<HeroPath>(() => ({ segments: geometry.value.segments }))
 const offsets = computed(() => geometry.value.offsets)
 const playback = useHeroPathPlayback(() => path.value, () => showControls.value)
@@ -127,6 +129,19 @@ function drawMarkers() {
     marker.addTo(markers)
   }
 }
+function drawRoute() {
+  if (!map)
+    return
+  outline.clearLayers()
+  routeLegs.length = 0
+  for (const leg of geometry.value.legs) {
+    routeLegs.push(L.polyline(leg.points.map(worldToMap), { className: 'ordered-route-leg', color: '#94e8b0', weight: 3, opacity: 0.65, dashArray: '7 8', lineCap: 'round', lineJoin: 'round', smoothFactor: 0.2, interactive: false }).addTo(outline))
+  }
+  selected.value = Math.min(selected.value, Math.max(0, points.value.length - 1))
+  drawMarkers()
+  drawCompletion()
+}
+watch(geometry, drawRoute)
 function drawCompletion() {
   geometry.value.legs.forEach((leg, index) => {
     const complete = rows.value[leg.from]?.status === 'complete' && rows.value[leg.to]?.status === 'complete'
@@ -187,7 +202,7 @@ onMounted(async () => {
   map.createPane('hero-path').style.zIndex = '450'
   L.imageOverlay('https://objmap.zeldamods.org/game_files/maptex/base.png', [[-5000, -6000], [5000, 6000]], { pane: 'study-background', interactive: false }).addTo(map)
   L.tileLayer(tileUrl('botw', 'surface'), { maxZoom: 9, maxNativeZoom: 7, noWrap: true, attribution: 'Map imagery © Nintendo · ZeldaMods' }).addTo(map)
-  for (const leg of geometry.value.legs) routeLegs.push(L.polyline(leg.points.map(worldToMap), { className: 'ordered-route-leg', color: '#94e8b0', weight: 3, opacity: 0.65, dashArray: '7 8', lineCap: 'round', lineJoin: 'round', smoothFactor: 0.2, interactive: false }).addTo(outline))
+  drawRoute()
   outline.addTo(map)
   drawCompletion()
   markers.addTo(map)
